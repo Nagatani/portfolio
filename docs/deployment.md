@@ -7,8 +7,8 @@ Firebase Hosting（プロジェクト: `nagatani-profile`）で`dist/client`を�
 
 | トリガー | 実行内容 |
 | --- | --- |
-| `master`へのpush | ビルド→型チェック→ Firebase Hostingへデプロイ |
-| `master`向けのPR | ビルド→型チェック（デプロイしない） |
+| `master`へのpush | ビルド→型チェック→テスト→ Firebase Hostingへデプロイ |
+| `master`向けのPR | ビルド→型チェック→テスト（デプロイしない） |
 | 手動実行（workflow_dispatch） | `master`で実行した場合のみデプロイまで行う |
 
 ### ジョブの流れ
@@ -18,8 +18,9 @@ Firebase Hosting（プロジェクト: `nagatani-profile`）で`dist/client`を�
 3. `npm ci`
 4. `npm run build`
 5. `npm run check`（`.routify/`を参照するため、ビルドの後に実行）
-6. シークレット`GCLOUD_SERVICE_KEY`を復号し、ランナーの一時ディレクトリにサービスアカウントキーとして保存（`master`のみ）
-7. `npx firebase-tools@15 deploy --only hosting`でデプロイ（`master`のみ）
+6. `npm test`（失敗した場合はデプロイしない）
+7. シークレット`GCLOUD_SERVICE_KEY`を復号し、ランナーの一時ディレクトリにサービスアカウントキーとして保存（`master`のみ）
+8. `npx firebase-tools@15 deploy --only hosting`でデプロイ（`master`のみ）
 
 ### その他の設定
 

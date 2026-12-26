@@ -1,7 +1,7 @@
 name: CI
 
 on:
-  # master への push: ビルド → 型チェック → Firebase Hosting へデプロイ
+  # master への push: ビルド → 型チェック → テスト → Firebase Hosting へデプロイ
   push:
     branches: [master]
   # PR: チェックとビルドのみ（デプロイしない）
@@ -42,6 +42,10 @@ jobs:
 
       - name: Type check
         run: npm run check
+
+      # ビルド結果をランナーにある Chrome で開いて確認するため、ビルドの後に実行する
+      - name: Test
+        run: npm test
 
       # Base64 エンコードしたサービスアカウントキーを復元する（リポジトリ外の一時ディレクトリに置く）
       - name: Restore service account key

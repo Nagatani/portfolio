@@ -52,5 +52,6 @@ npx npm-check-updates
 ```sh
 npm run build
 npm run check
+npm test
 npm run preview   # トップページと記事ページを表示して確認
 ```

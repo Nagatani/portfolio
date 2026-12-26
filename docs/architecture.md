@@ -29,6 +29,8 @@
 ├── tsconfig.json
 ├── dist/client/                # ビルド出力先 ※gitignore
 ├── scripts/                    # 画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
+├── tests/                      # node:test によるテスト（development.md を参照）
+├── vendor/cheerio-shim/        # Routify 用の cheerio の最小代替（脆弱性のある依存を避けるため）
 ├── public/                     # 静的ファイル（ビルド時にそのまま dist/client へコピー）
 │   ├── images/                 # 画像（記事カバー、背景、プロフィール等）
 │   └── manifest.json / robots.txt / favicon.png / 404.svg

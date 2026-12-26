@@ -26,6 +26,7 @@ npm ci
 | `npm run preview` | ビルド結果をローカルで配信して確認。http://localhost:4173 |
 | `npm run image` | 画像をWebPに変換・縮小（[content.md](content.md#画像)を参照） |
 | `npm run check` | `svelte-check`による型チェック |
+| `npm test` | テストを実行（先に`npm run build`が必要） |
 
 ## 型チェックについて
 
@@ -33,6 +34,26 @@ npm ci
 `.routify/`がない状態（クローン直後など）で実行すると「モジュールが見つからない」というエラーになるため、先に`npm run build`か`npm run dev`を実行してください。
 
 現在、`src/pages/_footer.svelte`の未使用CSSセレクタ（`.footer p span`）について警告が1件出ますが、表示には影響しません。
+
+## テスト
+
+Node.js標準の`node:test`を使い、テスト用の依存パッケージは追加していません。
+
+```sh
+npm run build
+npm test
+```
+
+| ファイル | 確認すること |
+| --- | --- |
+| `tests/cheerio-shim.test.js` | `vendor/cheerio-shim`がRoutifyの期待どおりに動くこと |
+| `tests/content.test.js` | サイト内のリンク先と画像があること、記事に`title`と`description`があること |
+| `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
+
+記事を追加すると、自動的にテストの対象になります。
+Chromeが見つからない場合、`pages.test.js`はスキップされます（CIでは失敗になります）。標準以外の場所にある場合は、環境変数`CHROME_PATH`で指定してください。
+
+メニューの開閉などの操作は、テストの対象外です。
 
 ## 本番と同じ状態で確認する
 

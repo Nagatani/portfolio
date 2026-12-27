@@ -21,7 +21,7 @@
   {/each}
 </ul>
 
-<style lang="scss">
+<style>
 .project-list {
   list-style: none;
   margin: 0;
@@ -43,26 +43,26 @@
   p {
     margin: 0;
   }
-  // 説明の長さが違っても、カードの下端に揃える
-  &__languages {
-    margin-top: auto;
-  }
-  &__name,
-  &__meta {
-    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-  }
-  &__name {
-    overflow-wrap: anywhere;
-  }
-  &__description {
-    font-size: 0.8rem;
-    color: var(--body-color);
-  }
-  &__meta {
-    display: flex;
-    justify-content: flex-end;
-    font-size: 0.75rem;
-    color: var(--dark-054);
-  }
+}
+/* 説明の長さが違っても、カードの下端に揃える */
+.project-list__languages {
+  margin-top: auto;
+}
+.project-list__name,
+.project-list__meta {
+  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+}
+.project-list__name {
+  overflow-wrap: anywhere;
+}
+.project-list__description {
+  font-size: 0.8rem;
+  color: var(--body-color);
+}
+.project-list__meta {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.75rem;
+  color: var(--dark-054);
 }
 </style>

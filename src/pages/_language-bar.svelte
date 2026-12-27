@@ -28,7 +28,7 @@
 </ul>
 {/if}
 
-<style lang="scss">
+<style>
 .language-bar {
   display: flex;
   gap: 2px;
@@ -56,12 +56,12 @@
     margin: 0;
     white-space: nowrap;
   }
-  &__mark {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: .35em;
-    border-radius: 50%;
-  }
+}
+.language-names__mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: .35em;
+  border-radius: 50%;
 }
 </style>

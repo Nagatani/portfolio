@@ -1,4 +1,4 @@
-// Used to wrap content inside a nice box.
+/* Used to wrap content inside a nice box. */
 .content-box {
 	background-color: var(--bg-content-color);
 	max-width: var(--content-width);

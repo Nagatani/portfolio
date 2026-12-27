@@ -11,7 +11,7 @@
   </div>
 </div>
 
-<style lang="scss">
+<style>
 
 .top-hero {
   display:flex;
@@ -30,18 +30,6 @@
   background-position-y: 75%;
   background-repeat: no-repeat;
   background-attachment: fixed;
-
-  &__brand {
-    flex: 1;
-    text-align: center;
-    color: var(--bg-color);
-    font-size: 2.8rem;
-    writing-mode: vertical-rl;
-    letter-spacing: 0.05em;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
 
   .scroll-down-container {
     height: 100px;
@@ -84,33 +72,43 @@
       width: 50%;
       transform: skew(0deg, -30deg);
     }
+  }
+}
 
-    @keyframes move {
-      25% {
-        opacity: 1;
+.top-hero__brand {
+  flex: 1;
+  text-align: center;
+  color: var(--bg-color);
+  font-size: 2.8rem;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-      }
-      33% {
-        opacity: 1;
-        transform: translateY(30px);
-      }
-      67% {
-        opacity: 1;
-        transform: translateY(40px);
-      }
-      100% {
-        opacity: 0;
-        transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
-      }
-    }
+@keyframes move {
+  25% {
+    opacity: 1;
+
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+  67% {
+    opacity: 1;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
   }
 }
 
 @media screen and (max-width: 650px) {
-  .top-hero {
-    &__brand {
-      font-size: 1.8rem;
-    }
+  .top-hero__brand {
+    font-size: 1.8rem;
   }
 }
 </style>

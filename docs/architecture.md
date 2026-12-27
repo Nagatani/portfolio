@@ -7,7 +7,7 @@
 | UIフレームワーク | [Svelte 5](https://svelte.dev/)（TypeScript） |
 | ルーティング | `src/router.ts`（自作。`src/pages/`のファイル名をそのままURLにする） |
 | Markdownページ | [mdsvex](https://github.com/pngwn/MDsveX)（`.md`をSvelteコンポーネントとして扱う） |
-| スタイル | SCSS（`sass`、Viteが直接コンパイル） |
+| スタイル | 標準のCSS（入れ子を使用。古いブラウザ向けの展開はViteが行う） |
 | ビルド・開発サーバー | [Vite 8](https://vite.dev/) |
 | ホスティング | Firebase Hosting |
 | CI/CD | GitHub Actions |
@@ -34,19 +34,19 @@
 │   ├── images/                 # 画像（記事カバー、背景、プロフィール等）
 │   └── manifest.json / robots.txt / favicon.png / 404.svg
 └── src/
-    ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
+    ├── main.ts                 # エントリポイント（グローバル CSS を読み込み、App を body にマウント）
     ├── App.svelte              # 共通レイアウトの中に、表示中のページを描画
     ├── router.ts               # ルーター（URL とページの対応、ページ間の移動、スクロール位置の復元）
     ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）、LLM 向けの概要（llms.json）
     ├── release.ts              # 書籍の発売状況（執筆中・発売予定・発売）の表示
     ├── pages/                  # ルーティング対象（下記参照）
-    └── style/                  # グローバル SCSS（index.scss から各パーシャルを @use）
+    └── style/                  # グローバル CSS（index.css から各ファイルを @import）
 ```
 
 ## 処理の流れ
 
 1. ブラウザが`index.html`を読み込み、`src/main.ts`が実行される。
-2. `main.ts`がグローバルSCSS（`src/style/index.scss`）を読み込み、`App.svelte`を`<body>`にマウントする。
+2. `main.ts`がグローバルCSS（`src/style/index.css`）を読み込み、`App.svelte`を`<body>`にマウントする。
 3. `App.svelte`が`src/router.ts`を開始し、URLに対応する`src/pages/`内のコンポーネントを表示する。
 4. 全ページ共通で`_module.svelte`（ナビゲーション）が外側に描画される。
 

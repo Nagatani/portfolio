@@ -15,7 +15,6 @@
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tsconfig/svelte": "^5.0.8",
     "mdsvex": "^0.12.8",
-    "sass": "^1.106.1",
     "sharp": "^0.35.5",
     "svelte": "^5.57.2",
     "svelte-check": "^4.7.7",

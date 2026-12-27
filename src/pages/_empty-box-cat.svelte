@@ -105,10 +105,10 @@
   </g>
 </svg>
 
-<style lang="scss">
-$loop: 9s;
-
+<style>
 .cat {
+  /* 1周の長さ */
+  --loop: 9s;
   display: block;
   width: 100%;
   max-width: 480px;
@@ -116,71 +116,118 @@ $loop: 9s;
   overflow: visible;
 }
 
-.floor { fill: rgba(0, 0, 0, 0.12); }
-.fur { fill: #4a3f3b; }
-.fur-light { fill: #f3e7d8; }
-.patch { fill: #c97b3d; }
-.ear-inside, .nose, .pad { fill: #e29a94; }
-.eye { fill: #e8cf5a; }
-.pupil { fill: #1d1a19; }
-.glint { fill: #fff; }
-.tail { fill: none; stroke: #4a3f3b; stroke-width: 18; stroke-linecap: round; }
-.line { fill: none; stroke: #2b2523; stroke-width: 2; stroke-linecap: round; }
-.whiskers { stroke: #b9aca0; stroke-width: 1.5; }
+.floor { fill: rgba(0, 0, 0, 0.12);
+}
+.fur { fill: #4a3f3b;
+}
+.fur-light { fill: #f3e7d8;
+}
+.patch { fill: #c97b3d;
+}
+.ear-inside, .nose, .pad { fill: #e29a94;
+}
+.eye { fill: #e8cf5a;
+}
+.pupil { fill: #1d1a19;
+}
+.glint { fill: #fff;
+}
+.tail { fill: none; stroke: #4a3f3b; stroke-width: 18; stroke-linecap: round;
+}
+.line { fill: none; stroke: #2b2523; stroke-width: 2; stroke-linecap: round;
+}
+.whiskers { stroke: #b9aca0; stroke-width: 1.5;
+}
 
-.box-inside { fill: #7d5a35; }
-.box-front { fill: #cda06a; }
-.box-lid { fill: #dcb380; }
-.box-flap { fill: #dcb380; }
+.box-inside { fill: #7d5a35;
+}
+.box-front { fill: #cda06a;
+}
+.box-lid { fill: #dcb380;
+}
+.box-flap { fill: #dcb380;
+}
 .fish {
   fill: none;
   stroke: #8a6339;
   stroke-width: 2.5;
   stroke-linejoin: round;
-  circle { fill: #8a6339; stroke: none; }
+  circle { fill: #8a6339; stroke: none;
+  }
 }
-.dust { fill: #cfc6ba; opacity: 0; }
+.dust { fill: #cfc6ba; opacity: 0;
+}
 
 .words text {
   font-family: 'BIZ UDGothic', sans-serif;
   fill: var(--title-color);
 }
-.question { font-size: 40px; font-weight: 700; opacity: 0; }
-.rustle { font-size: 26px; font-weight: 700; opacity: 0; }
+.question { font-size: 40px; font-weight: 700; opacity: 0;
+}
+.rustle { font-size: 26px; font-weight: 700; opacity: 0;
+}
 .bubble {
-  path { fill: #fff; stroke: #2c3e50; stroke-width: 2; stroke-linejoin: round; }
-  text { font-size: 16px; }
+  path { fill: #fff; stroke: #2c3e50; stroke-width: 2; stroke-linejoin: round;
+  }
+  text { font-size: 16px;
+  }
 }
 
-// 回転・拡大の中心（viewBox の座標）
-.box { transform-origin: 200px 290px; }
-.rump { transform: translateY(180px); }
-.rump-wiggle { transform-origin: 200px 230px; }
-.tail { transform-origin: 200px 118px; }
-.foot-left { transform-origin: 150px 192px; }
-.foot-right { transform-origin: 250px 192px; }
-.head-tilt { transform-origin: 200px 165px; }
-.eyes { transform-origin: 200px 119px; }
-.dust, .dust circle { transform-box: fill-box; transform-origin: center; }
-.bubble { transform-origin: 268px 88px; }
+/* 回転・拡大の中心（viewBox の座標） */
+.box { transform-origin: 200px 290px;
+}
+.rump { transform: translateY(180px);
+}
+.rump-wiggle { transform-origin: 200px 230px;
+}
+.tail { transform-origin: 200px 118px;
+}
+.foot-left { transform-origin: 150px 192px;
+}
+.foot-right { transform-origin: 250px 192px;
+}
+.head-tilt { transform-origin: 200px 165px;
+}
+.eyes { transform-origin: 200px 119px;
+}
+.dust, .dust circle { transform-box: fill-box; transform-origin: center;
+}
+.bubble { transform-origin: 268px 88px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .box { animation: box $loop linear infinite; }
-  .head { animation: head $loop ease-in-out infinite; }
-  .head-tilt { animation: tilt $loop ease-in-out infinite; }
-  .pupils { animation: look $loop ease-in-out infinite; }
-  .eyes { animation: blink $loop linear infinite; }
-  .paws { animation: paws $loop linear infinite; }
-  .rump { animation: rump $loop ease-in-out infinite; }
-  .rump-wiggle { animation: wiggle .5s ease-in-out infinite alternate; }
-  .tail { animation: wag .35s ease-in-out infinite alternate; }
-  .foot-left { animation: kick .3s ease-in-out infinite alternate; }
-  .foot-right { animation: kick .3s ease-in-out -.3s infinite alternate; }
-  .question { animation: question $loop ease-out infinite; }
-  .rustle { animation: rustle $loop linear infinite; }
-  .rustle-right { animation-delay: .25s; }
-  .dust { animation: dust $loop ease-out infinite; }
-  .bubble { animation: bubble $loop ease-out infinite; }
+  .box { animation: box var(--loop) linear infinite;
+  }
+  .head { animation: head var(--loop) ease-in-out infinite;
+  }
+  .head-tilt { animation: tilt var(--loop) ease-in-out infinite;
+  }
+  .pupils { animation: look var(--loop) ease-in-out infinite;
+  }
+  .eyes { animation: blink var(--loop) linear infinite;
+  }
+  .paws { animation: paws var(--loop) linear infinite;
+  }
+  .rump { animation: rump var(--loop) ease-in-out infinite;
+  }
+  .rump-wiggle { animation: wiggle .5s ease-in-out infinite alternate;
+  }
+  .tail { animation: wag .35s ease-in-out infinite alternate;
+  }
+  .foot-left { animation: kick .3s ease-in-out infinite alternate;
+  }
+  .foot-right { animation: kick .3s ease-in-out -.3s infinite alternate;
+  }
+  .question { animation: question var(--loop) ease-out infinite;
+  }
+  .rustle { animation: rustle var(--loop) linear infinite;
+  }
+  .rustle-right { animation-delay: .25s;
+  }
+  .dust { animation: dust var(--loop) ease-out infinite;
+  }
+  .bubble { animation: bubble var(--loop) ease-out infinite;
+  }
 }
 
 @keyframes head {

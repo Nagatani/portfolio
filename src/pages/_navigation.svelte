@@ -60,18 +60,18 @@
   </button>
 </nav>
 
-<style lang="scss">
+<style>
 .navbar {
-  // 紙の大きさ（中心から角までの距離）。画面をすべて覆えるよう十分大きくする
+  /* 紙の大きさ（中心から角までの距離）。画面をすべて覆えるよう十分大きくする */
   --paper-r: 220vmax;
-  // 紙の傾き。左（反時計回り）へ45度。メニューの文字も一緒に傾く
+  /* 紙の傾き。左（反時計回り）へ45度。メニューの文字も一緒に傾く */
   --paper-angle: -45deg;
-  // 画面の角からのぞいている三角形の辺の長さ（閉じているとき／開いているとき）
+  /* 画面の角からのぞいている三角形の辺の長さ（閉じているとき／開いているとき） */
   --paper-peek: 220px;
   --paper-open: 760px;
-  // 紙の端（左下側の辺）から、メニューを書き始める位置までの距離
+  /* 紙の端（左下側の辺）から、メニューを書き始める位置までの距離 */
   --menu-offset: 150px;
-  // メニューを紙の辺に沿って右下方向へずらす量（画面の角を通る対角線が基準）
+  /* メニューを紙の辺に沿って右下方向へずらす量（画面の角を通る対角線が基準） */
   --menu-shift: 0px;
 
   position: fixed;
@@ -97,13 +97,13 @@
     position: relative;
     z-index: 5;
     text-shadow: 1px -1px 0 #ffffff33;
-    &__text {
-      font-size: 1.6rem;
-      line-height: 1;
-    }
-    &__description {
-      font-size: .8rem;
-    }
+  }
+  .logo__text {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .logo__description {
+    font-size: .8rem;
   }
 
   &::before {
@@ -138,9 +138,9 @@
   }
 }
 
-// 紺色の紙：45度傾けた大きな正方形の中心を、画面右上の角から斜め外側へずらして置く。
-// 中心のずらし量 k に対して、画面にのぞく三角形の辺の長さは (paper-r - 2k) になる。
-// 左へ45度傾けると、紙の「左の辺」が画面の左下を向く。メニューはこの辺に沿って書く。
+/* 紺色の紙：45度傾けた大きな正方形の中心を、画面右上の角から斜め外側へずらして置く。
+   中心のずらし量 k に対して、画面にのぞく三角形の辺の長さは (paper-r - 2k) になる。
+   左へ45度傾けると、紙の「左の辺」が画面の左下を向く。メニューはこの辺に沿って書く。 */
 .menu-paper {
   --peek: var(--paper-peek);
   --k: calc((var(--paper-r) - var(--peek)) / 2);
@@ -160,7 +160,7 @@
     0 3px 6px rgba(0, 0, 0, 0.16),
     0 3px 6px rgba(0, 0, 0, 0.23);
   transform: translate(var(--k), calc(var(--k) * -1)) rotate(var(--paper-angle));
-  // 閉じるときは素早く引っ込める
+  /* 閉じるときは素早く引っ込める */
   transition:
     transform .45s cubic-bezier(.55, 0, .7, .2),
     box-shadow .45s;
@@ -215,21 +215,21 @@
   }
 }
 
-// 閉じているときにボタンへ乗せると、紙の角が少しめくれて出てくる
+/* 閉じているときにボタンへ乗せると、紙の角が少しめくれて出てくる */
 .navbar:not(.navbar--open):has(.menu-trigger:hover) .menu-paper {
   --peek: calc(var(--paper-peek) + 16px);
   transition: transform .3s ease-out;
 }
 
-// 紙に書かれたメニュー。紙の左の辺の中央から、紙の内側へ menu-offset だけ入った位置に書く。
-// 紙と一緒に傾いているので、文字は右上がりに読み、項目は右下へ向かって並ぶ。
+/* 紙に書かれたメニュー。紙の左の辺の中央から、紙の内側へ menu-offset だけ入った位置に書く。
+   紙と一緒に傾いているので、文字は右上がりに読み、項目は右下へ向かって並ぶ。 */
 .menu-inner {
   position: absolute;
   top: calc(50% + var(--menu-shift));
   left: var(--menu-offset);
   transform: translateY(-50%);
   pointer-events: none;
-  // 閉じたあと、紙が引っ込み終わってから見えなくする
+  /* 閉じたあと、紙が引っ込み終わってから見えなくする */
   visibility: hidden;
   transition: visibility 0s .45s;
   font-family: 'BIZ UDPMincho', serif;
@@ -251,7 +251,7 @@
     padding: .5rem 0 0;
   }
 
-  // 項目を増やすと両端が画面からはみ出しやすい。8 項目で収まるように詰めている
+  /* 項目を増やすと両端が画面からはみ出しやすい。8 項目で収まるように詰めている */
   li {
     margin: .3rem 0;
     line-height: 1.3;
@@ -277,14 +277,14 @@
   }
 }
 
-// ---- 開いているとき ----
+/* ---- 開いているとき ---- */
 .navbar--open {
   .menu-paper {
     --peek: var(--paper-open);
     box-shadow:
       0 10px 20px rgba(0, 0, 0, 0.19),
       0 6px 6px rgba(0, 0, 0, 0.23);
-    // 開くときは、勢いよく滑り込んでふわっと止まる
+    /* 開くときは、勢いよく滑り込んでふわっと止まる */
     transition:
       transform .7s cubic-bezier(.16, 1, .3, 1),
       box-shadow .7s;
@@ -319,11 +319,11 @@
 @media screen and (max-width: 650px) {
   .navbar {
     --paper-peek: 150px;
-    // スマホでは画面全体を覆う
+    /* スマホでは画面全体を覆う */
     --paper-open: calc(100vw + 100vh);
-    // 紙が画面全体を覆うため、メニューの中心が「横は画面の中央、縦は画面の52%」に
-    // 来るよう、紙の辺からの距離とずらす量を画面の幅・高さから計算している
-    // （左上のロゴや画面の端にかからないよう、幅360〜600pxで確認済み）
+    /* 紙が画面全体を覆うため、メニューの中心が「横は画面の中央、縦は画面の52%」に
+       来るよう、紙の辺からの距離とずらす量を画面の幅・高さから計算している
+       （左上のロゴや画面の端にかからないよう、幅360〜600pxで確認済み） */
     --menu-offset: calc(33.9vh + 13.6vw);
     --menu-shift: calc(36.8vh - 35.4vw);
 
@@ -347,7 +347,7 @@
     }
   }
 
-  // 斜めに書くと横幅を取るため、文字の大きさを画面幅に合わせる（リンクは幅390pxで約21px）
+  /* 斜めに書くと横幅を取るため、文字の大きさを画面幅に合わせる（リンクは幅390pxで約21px） */
   .menu-inner {
     font-size: min(5vw, 24px);
 
@@ -372,7 +372,7 @@
   }
 }
 
-// 動きを減らす設定の環境では、アニメーションをほぼ無くす
+/* 動きを減らす設定の環境では、アニメーションをほぼ無くす */
 @media (prefers-reduced-motion: reduce) {
   .menu-paper,
   .navbar--open .menu-paper,

@@ -12,7 +12,7 @@
   </div>
 </div>
 
-<style lang="scss">
+<style>
 .name-card {
   height: 125vh;
   background: #fff;

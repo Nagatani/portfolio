@@ -2,6 +2,7 @@
 title: About Research & Development
 cover_image: /images/article/wonderlane-6jA6eVsRJ6Q-unsplash.webp
 description: "研究・開発のこと"
+related: writing
 ---
 
 ## 何研究してるの？

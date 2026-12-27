@@ -39,7 +39,7 @@
   }
 
   small {
-    color: var(--dark-054);
+    color: var(--dark-060);
   }
 }
 </style>

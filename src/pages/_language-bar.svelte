@@ -50,7 +50,7 @@
   padding: 0;
   font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
   font-size: 0.65rem;
-  color: var(--dark-054);
+  color: var(--dark-060);
 
   li {
     margin: 0;

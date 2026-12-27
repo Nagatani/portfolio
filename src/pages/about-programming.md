@@ -2,6 +2,7 @@
 title: About Programming
 description: プログラミングスキル及びその他のこと
 cover_image: "/images/article/tai-bui-wjK7o1j7F-Y-unsplash.webp"
+related: projects
 ---
 
 かれこれ20年以上やってるけど、自信なんてものはない。  

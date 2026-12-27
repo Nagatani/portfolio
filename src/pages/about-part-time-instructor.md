@@ -2,6 +2,7 @@
 title: About Part-time Instructor
 cover_image: /images/article/ksenia-obukhova-BWfJvlISbmk-unsplash.webp
 description: "大学の非常勤講師や、高校の実習教科指導のこと"
+related: books
 ---
 
 人にものを教えるのは本当にわからん、と思いながら、かれこれ十数年。

@@ -1,13 +1,17 @@
 <script lang="ts">
+  import type { ComponentProps } from "svelte";
   export let title;
   export let description;
   export let cover_image = "";
+  /** 記事の後に載せるもの。省略すると何も載せない */
+  export let related: ComponentProps<Related>["type"] | "" = "";
 
   // 前のページのタイトルを引き継がないよう、毎回サイト名から組み立てる
   $: document.title = `${title} - ${SITE_TITLE}`;
 
   import { SITE_TITLE } from "../site";
   import NameCard from "./_namecard.svelte";
+  import Related from "./_related.svelte";
   import Footer from "./_footer.svelte";
 </script>
 
@@ -29,10 +33,14 @@
     <slot />
   </div>
 </article>
+<!-- 記事の右下に、少し重ねて置いた名刺 -->
+<section class="article-namecard" aria-label="名刺">
+  <NameCard small />
+</section>
+{#if related}
+<Related type={related} />
+{/if}
 </main>
-<aside aria-label="名刺">
-  <NameCard />
-</aside>
 <Footer />
 
 <style>
@@ -40,7 +48,7 @@
 .post-card {
   width: 100%;
   max-width: var(--content-width);
-  margin: 8rem auto 2rem;
+  margin: 8rem auto 0;
   position: relative;
 }
 
@@ -100,7 +108,23 @@
 }
 
 .post-card__content {
-  padding: calc(var(--space) / 3);
+  /* 下は、重ねる名刺が本文にかからないように空ける */
+  padding: calc(var(--space) / 3) calc(var(--space) / 3) 5rem;
+}
+
+.article-namecard {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  max-width: var(--content-width);
+  margin: -3.5rem auto 3rem;
+  /* 名刺の横の空いた部分で、記事を選べなくならないようにする */
+  pointer-events: none;
+
+  :global(.namecard) {
+    pointer-events: auto;
+    transform: translateX(3rem) rotate(-5deg);
+  }
 }
 
 .post-card__image {
@@ -131,6 +155,14 @@
   /* 画像がないと、見出しが固定ヘッダーの下に隠れるため */
   .post-card__header.post-card__header--no-image {
     padding-top: 7rem;
+  }
+
+  .article-namecard {
+    margin-inline: 1.25rem;
+
+    :global(.namecard) {
+      transform: rotate(-5deg);
+    }
   }
 }
 

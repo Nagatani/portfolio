@@ -3,7 +3,7 @@
   import BookList from "./_book-list.svelte";
 </script>
 
-<Article title="Books" description="書籍">
+<Article title="Books" description="書籍" related="posts">
   <BookList />
   <p class="note">講義の様子は<a href="/about-part-time-instructor">非常勤講師のこと</a>、講義のために作ったツールは<a href="/projects">つくったもの</a>にあります。</p>
 </Article>

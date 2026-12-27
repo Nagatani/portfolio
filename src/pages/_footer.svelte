@@ -17,7 +17,7 @@
   svg {
     position: relative;
     display: block;
-    width: calc(100% + 1.3px);
+    width: 100%;
     height: 148px;
     transform: rotateY(180deg);
   }

@@ -32,7 +32,8 @@
 .portal {
   width: var(--content-width);
   max-width: 90%;
-  margin: 0 auto;
+  // セクションの間隔。_posts.svelte と揃える
+  margin: 7rem auto 0;
 
   &--wide {
     width: 1200px;

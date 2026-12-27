@@ -1,6 +1,6 @@
 ---
 title: About Part-time Instructor
-cover_image: /images/article/priscilla-du-preez-Q7wGvnbuwj0-unsplash.webp
+cover_image: /images/article/ksenia-obukhova-BWfJvlISbmk-unsplash.webp
 description: "大学の非常勤講師や、高校の実習教科指導のこと"
 ---
 
@@ -39,6 +39,3 @@ description: "大学の非常勤講師や、高校の実習教科指導のこと
 
 <br>
 <br>
-
-----
-<small><span>Cover Photo by <a href="https://unsplash.com/@priscilladupreez?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Priscilla Du Preez</a> on <a href="https://unsplash.com/s/photos/teach?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span></small>

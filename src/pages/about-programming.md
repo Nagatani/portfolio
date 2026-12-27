@@ -1,7 +1,7 @@
 ---
 title: About Programming
 description: プログラミングスキル及びその他のこと
-cover_image: "/images/article/fatos-bytyqi-Agx5_TLsIf4-unsplash.webp"
+cover_image: "/images/article/tai-bui-wjK7o1j7F-Y-unsplash.webp"
 ---
 
 かれこれ20年以上やってるけど、自信なんてものはない。  
@@ -42,6 +42,3 @@ cover_image: "/images/article/fatos-bytyqi-Agx5_TLsIf4-unsplash.webp"
 
 <br>
 <br>
-
-----
-<small><span>Photo by <a href="https://unsplash.com/@fatosi?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Fatos Bytyqi</a> on <a href="https://unsplash.com/s/photos/programming?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span></small>

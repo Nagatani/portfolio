@@ -1,6 +1,6 @@
 ---
 title: About Research & Development
-cover_image: /images/article/fabio-oyXis2kALVg-unsplash.webp
+cover_image: /images/article/wonderlane-6jA6eVsRJ6Q-unsplash.webp
 description: "研究・開発のこと"
 ---
 
@@ -25,6 +25,3 @@ description: "研究・開発のこと"
 
 <br>
 <br>
-
-----
-<small><span>Photo by <a href="https://unsplash.com/@fabioha?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">fabio</a> on <a href="https://unsplash.com/s/photos/ai?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a></span></small>

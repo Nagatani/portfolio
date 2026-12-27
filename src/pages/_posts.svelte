@@ -1,9 +1,9 @@
 <script lang="ts">
   import { isActive } from "../router";
   const links = [
-    ['/about-programming', 'About Programming', 'プログラミングのこと', '/images/article/fatos-bytyqi-Agx5_TLsIf4-unsplash-thumb.webp', 'プログラミングなんもわからん'],
-    ['/about-part-time-instructor', 'About Part-time Instructor', '非常勤講師のこと', '/images/article/priscilla-du-preez-Q7wGvnbuwj0-unsplash-thumb.webp', '人にもの教えるの本当にわからん'],
-    ['/about-research-and-development', 'About R&D', '研究・開発のこと', '/images/article/fabio-oyXis2kALVg-unsplash-thumb.webp', '進捗はありません！！１']
+    ['/about-programming', 'About Programming', 'プログラミングのこと', '/images/article/tai-bui-wjK7o1j7F-Y-unsplash-thumb.webp', 'プログラミングなんもわからん'],
+    ['/about-part-time-instructor', 'About Part-time Instructor', '非常勤講師のこと', '/images/article/ksenia-obukhova-BWfJvlISbmk-unsplash-thumb.webp', '人にもの教えるの本当にわからん'],
+    ['/about-research-and-development', 'About R&D', '研究・開発のこと', '/images/article/wonderlane-6jA6eVsRJ6Q-unsplash-thumb.webp', '進捗はありません！！１']
   ]
 </script>
 

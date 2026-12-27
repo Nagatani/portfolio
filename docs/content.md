@@ -24,7 +24,7 @@
    frontmatterの`cover_image`には`/images/article/<名前>.webp`を指定します。
 3. 必要に応じて導線を追加する。
    - トップページのカード: `src/pages/_posts.svelte`の`links`（パス、英題、和題、サムネイル、一言）。サムネイルには`/images/article/<名前>-thumb.webp`を指定します
-   - ナビゲーションメニュー: `src/pages/_module.svelte`の`links`（パス、表示名）
+   - ナビゲーションメニュー: `src/pages/_module.svelte`の`groups`のうち、内容の近いグループの`links`（パス、表示名）
 
 ### frontmatterの項目
 

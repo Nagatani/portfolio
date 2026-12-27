@@ -1,6 +1,7 @@
 <script>
   import { isActive } from "../router";
-  export let links;
+  export let groups;
+  export let contact;
 
   let open = false;
   let trigger;
@@ -55,14 +56,17 @@
   -->
   <div class="menu-paper">
     <div id="global-menu" class="menu-inner" inert={!open}>
-      <p class="menu-inner__title">もう少し詳しいこと</p>
-      <ul>
-        {#each links as [path, name]}
+      {#each groups as { title, links }, i (title)}
+      <p class="menu-inner__title" id="menu-group-{i}">{title}</p>
+      <ul aria-labelledby="menu-group-{i}">
+        {#each links as [path, name] (path)}
         <li>
           <a href={path} class:active={$isActive(path)} aria-current={$isActive(path) ? 'page' : undefined} on:click={close}>{name}</a>
         </li>
         {/each}
       </ul>
+      {/each}
+      <a class="menu-inner__contact" href={contact[0]} class:active={$isActive(contact[0])} aria-current={$isActive(contact[0]) ? 'page' : undefined} on:click={close}>{contact[1]}</a>
     </div>
   </div>
 
@@ -75,13 +79,16 @@
   --paper-r: 220vmax;
   /* 紙の傾き。左（反時計回り）へ45度。メニューの文字も一緒に傾く */
   --paper-angle: -45deg;
+  /* メニューの文字の大きさと1行の高さ。下の位置と紙の大きさも、これに合わせて変わる。
+     項目を増やして画面からはみ出すときは、文字の大きさか行の高さを小さくする */
+  --menu-size: min(24px, 100vh / 26.5);
+  --menu-row: 2em;
+  /* メニューの中心の位置（画面の右端からと、上端からの距離） */
+  --menu-x: max(var(--menu-size) * 14.5, 24vw);
+  --menu-y: calc(var(--menu-size) * 14);
   /* 画面の角からのぞいている三角形の辺の長さ（閉じているとき／開いているとき） */
   --paper-peek: 220px;
-  --paper-open: 760px;
-  /* 紙の端（左下側の辺）から、メニューを書き始める位置までの距離 */
-  --menu-offset: 150px;
-  /* メニューを紙の辺に沿って右下方向へずらす量（画面の角を通る対角線が基準） */
-  --menu-shift: 0px;
+  --paper-open: calc(var(--menu-x) + var(--menu-y) + var(--menu-size) * 13.5);
 
   position: fixed;
   top: 0;
@@ -230,13 +237,15 @@
   transition: transform .3s ease-out;
 }
 
-/* 紙に書かれたメニュー。紙の左の辺の中央から、紙の内側へ menu-offset だけ入った位置に書く。
+/* 紙に書かれたメニュー。開いたときに、中心が menu-x と menu-y の位置に来るように置く
+   （画面の角からの距離を、45度傾いた紙の上での位置に直している）。
    紙と一緒に傾いているので、文字は右上がりに読み、項目は右下へ向かって並ぶ。 */
 .menu-inner {
   position: absolute;
-  top: calc(50% + var(--menu-shift));
-  left: var(--menu-offset);
-  transform: translateY(-50%);
+  top: calc(50% + (var(--menu-y) - var(--menu-x)) * .7071);
+  left: calc((var(--paper-open) - var(--menu-x) - var(--menu-y)) * .7071);
+  transform: translate(-50%, -50%);
+  font-size: var(--menu-size);
   pointer-events: none;
   /* 閉じたあと、紙が引っ込み終わってから見えなくする */
   visibility: hidden;
@@ -246,43 +255,84 @@
   .menu-inner__title {
     color: var(--light-070);
     font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-    font-size: 1rem;
+    font-size: .7em;
     font-weight: normal;
     line-height: 1.6;
     margin: 0;
-    padding: 0 0 .75rem;
+    padding: 0 0 .35em;
     border-bottom: 1px dashed var(--light-030);
   }
 
   ul {
     list-style: none;
     margin: 0;
-    padding: .5rem 0 0;
+    padding: .25em 0 .9em;
   }
 
-  /* 項目を増やすと両端が画面からはみ出しやすい。8 項目で収まるように詰めている */
   li {
-    margin: .3rem 0;
-    line-height: 1.3;
+    margin: 0;
   }
 
   a {
+    /* 文字だけでなく、行全体を押せるようにする */
+    display: block;
+    line-height: var(--menu-row);
     color: var(--bg-color);
-    font-size: 1.15rem;
     text-decoration: none;
     white-space: nowrap;
 
-    &::before {
-      content: "→ ";
-      content: "→ " / "";
-      color: var(--light-030);
+    &:focus-visible {
+      outline: 2px solid var(--bg-color);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
-
     &:hover,
     &:focus-visible,
     &.active {
       text-decoration: underline;
       text-underline-offset: .3em;
+    }
+  }
+
+  li a {
+    /* content の / の後ろは読み上げる文字。飾りなので空にする */
+    &::before {
+      content: "→";
+      content: "→" / "";
+      display: inline-block;
+      margin-right: .5em;
+      color: var(--light-030);
+      transition: transform .25s ease-out, color .25s;
+    }
+    /* 選ぼうとしている項目の矢印が、明るくなって前に進む */
+    &:hover::before,
+    &:focus-visible::before {
+      color: var(--bg-color);
+      transform: translateX(.3em);
+    }
+    &.active::before {
+      color: var(--bg-color);
+    }
+  }
+
+  .menu-inner__contact {
+    width: fit-content;
+    margin-top: .3em;
+    padding: 0 1.2em;
+    border: 1px solid var(--light-070);
+    border-radius: 999px;
+    transition: background-color .25s, color .25s;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--bg-color);
+      color: #2c3e50;
+      text-decoration: none;
+      /* サイト共通の、リンクを薄くする指定を打ち消す */
+      opacity: 1;
+    }
+    &:focus-visible {
+      border-radius: 999px;
     }
   }
 }
@@ -331,11 +381,13 @@
     --paper-peek: 150px;
     /* スマホでは画面全体を覆う */
     --paper-open: calc(100vw + 100vh);
-    /* 紙が画面全体を覆うため、メニューの中心が「横は画面の中央、縦は画面の52%」に
-       来るよう、紙の辺からの距離とずらす量を画面の幅・高さから計算している
-       （左上のロゴや画面の端にかからないよう、幅360〜600pxで確認済み） */
-    --menu-offset: calc(33.9vh + 13.6vw);
-    --menu-shift: calc(36.8vh - 35.4vw);
+    /* 紙が画面全体を覆うので、メニューは画面の中央に置く。
+       斜めに書くと横幅を取るため、文字の大きさは画面の幅に合わせる */
+    --menu-size: min(24px, 4.6vw, 100vh / 22);
+    --menu-row: 1.9em;
+    /* 左端に来る小見出しのほうが張り出すので、わずかに右へ寄せて左右の余白を揃える */
+    --menu-x: 48.5vw;
+    --menu-y: 52vh;
 
     .logo {
       padding: 0;
@@ -354,21 +406,6 @@
 
     span:nth-of-type(2) {
       top: 12px;
-    }
-  }
-
-  /* 斜めに書くと横幅を取るため、文字の大きさを画面幅に合わせる（リンクは幅390pxで約21px） */
-  .menu-inner {
-    font-size: min(5vw, 24px);
-
-    .menu-inner__title {
-      font-size: .9em;
-    }
-    li {
-      margin: .5em 0;
-    }
-    a {
-      font-size: 1.1em;
     }
   }
 
@@ -392,6 +429,13 @@
   }
   .menu-inner {
     transition-delay: 0s !important;
+  }
+  .menu-inner a,
+  .menu-inner a::before {
+    transition: none !important;
+  }
+  .menu-inner li a::before {
+    transform: none !important;
   }
 }
 </style>

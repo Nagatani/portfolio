@@ -12,6 +12,7 @@ import { REPO, articles, frontMatter, read } from './helpers/site.js';
 const SITE_TITLE = read(path.join(REPO, 'src/site.ts')).match(/SITE_TITLE = "(.+)"/)[1];
 
 const portal = JSON.parse(read(path.join(REPO, 'src/data/portal.json')));
+const sources = JSON.parse(read(path.join(REPO, 'src/data/portal-sources.json')));
 const books = JSON.parse(read(path.join(REPO, 'src/data/books.json')));
 
 const chrome = [
@@ -89,6 +90,10 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		assert.equal(textOf(html, 'main')?.includes('猫のように生きたい'), true);
 		assert.match(html, /<nav class="navbar/);
 		assert.match(html, /<ul class="activity-list/);
+		for (const { site, description } of sources.feeds) {
+			assert.ok(html.includes(`href="${site}"`), `${site} へのリンクがありません`);
+			assert.ok(html.includes(description));
+		}
 	});
 
 	for (const { file, url } of articles) {

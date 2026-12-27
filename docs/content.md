@@ -61,6 +61,7 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 | 項目 | 内容 |
 | --- | --- |
 | `feeds` | ブログのフィード（RSS 2.0またはAtom）。`name`が記事の横に表示される |
+| `feeds[].site` / `label` / `description` | トップページに表示する、ブログのURL・種類・説明 |
 | `projects` | 載せるGitHubリポジトリ。並び順がそのまま表示順になる |
 | `projects[].description` | GitHubの説明文の代わりに表示する文（省略可） |
 | `activity.limit` | 「最近さわっているもの」に載せる件数 |

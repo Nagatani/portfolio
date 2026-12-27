@@ -1,7 +1,19 @@
 {
   "feeds": [
-    { "name": "techlog", "url": "https://nagatani.github.io/techlog/feed.xml" },
-    { "name": "Memorandum", "url": "https://nagatani.github.io/rss.xml" }
+    {
+      "name": "techlog",
+      "url": "https://nagatani.github.io/techlog/feed.xml",
+      "site": "https://nagatani.github.io/techlog/",
+      "label": "技術ブログ",
+      "description": "作ったツールや、試してみた技術のことを書いています。"
+    },
+    {
+      "name": "Memorandum",
+      "url": "https://nagatani.github.io/rss.xml",
+      "site": "https://nagatani.github.io/",
+      "label": "日記的なブログ",
+      "description": "買ったもの、読んだ本、コーヒーやカメラのことなど、雑多なメモ帳です。"
+    }
   ],
   "projects": [
     { "repo": "Nagatani/Demitasse", "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM" },

@@ -77,6 +77,7 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |
 | `_portal.svelte` | トップページの「最近書いたもの」「書籍」「つくったもの」「最近さわっているもの」 |
 | `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍・最近の活動の一覧。トップと各一覧ページで使用 |
+| `_blog-links.svelte` | トップページの、各ブログへのリンクと説明 |
 | `_language-bar.svelte` | 作品で使っている言語の割合（言語ごとの色もここで定義） |
 | `_posts.svelte` | トップページの記事カード一覧 |
 | `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページの下部で使用 |

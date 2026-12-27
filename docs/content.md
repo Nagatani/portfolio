@@ -104,6 +104,7 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 - 色・余白・幅などのデザイントークンは`src/style/variables.css`のCSSカスタムプロパティで管理しています。
 - グローバルスタイル（`src/style/index.css`）は`src/main.ts`でimportしています。
 - カードの見た目とマウスを乗せたときの動きは`src/style/card.css`にまとめ、ブログへのリンク・作品・記事のカードで共有しています。
+- カードの文字はコマンドに見立てています。記事は`cat`と`echo`、ブログは`curl -I`で確かめて`open`、作品は`file`で確かめて実行、という流れです。プロンプトなどの飾りには`aria-hidden`を付け、読み上げられないようにします。
 - コンポーネント固有のスタイルは各`.svelte`ファイル内の`<style>`に、標準のCSSで書きます。入れ子は使えますが、Sassの`&__name`のような書き方と`//`のコメントは使えません。
 - フォントは`index.html`でGoogle Fonts（Azeret Mono / BIZ UDGothic / BIZ UDPMincho）を読み込んでいます。
 

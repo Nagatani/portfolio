@@ -65,22 +65,42 @@
   p {
     font-family: 'BIZ UDPMincho', serif;
   }
-  h3::before,
-  h3::after,
-  h4::before,
-  h4::after {
-    color: var(--dark-026);
+}
+
+/* ---- ターミナルに見立てたカード（ブログと作品） ---- */
+
+.card__body {
+  .card__command,
+  .card__output {
+    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+    /* file の fi などが、合字でつながらないようにする */
+    font-variant-ligatures: none;
+    line-height: 1.5;
   }
-  h3::before {
-    content: "# cat '";
+}
+/* プロンプトやヘッダー名などの飾り。読み上げの対象から外すため、HTML では aria-hidden を付ける */
+.card__body .card__muted {
+  color: var(--dark-026);
+}
+/* 入力待ちのカーソル。マウスを乗せるか、キーボードで選ぶと点滅する */
+.card__cursor {
+  display: inline-block;
+  width: .6em;
+  height: 1.1em;
+  margin-left: .15em;
+  vertical-align: text-bottom;
+  background: var(--dark-026);
+}
+.card:hover .card__cursor,
+.card:has(.card__link:focus-visible) .card__cursor {
+  background: var(--dark-054);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .card__cursor,
+  .card:has(.card__link:focus-visible) .card__cursor {
+    animation: card-cursor 1s steps(1) infinite;
   }
-  h3::after {
-    content: ".md'";
-  }
-  h4::before {
-    content: "$ echo '";
-  }
-  h4::after {
-    content: "'";
-  }
+}
+@keyframes card-cursor {
+  50% { opacity: 0; }
 }

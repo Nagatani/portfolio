@@ -101,9 +101,9 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 
 ## スタイル
 
-- 色・余白・幅などのデザイントークンは`src/style/_variables.scss`のCSSカスタムプロパティで管理しています。
-- グローバルスタイル（`src/style/index.scss`）は`src/main.ts`でimportしています。
-- コンポーネント固有のスタイルは各`.svelte`ファイル内の`<style lang="scss">`に書きます。
+- 色・余白・幅などのデザイントークンは`src/style/variables.css`のCSSカスタムプロパティで管理しています。
+- グローバルスタイル（`src/style/index.css`）は`src/main.ts`でimportしています。
+- コンポーネント固有のスタイルは各`.svelte`ファイル内の`<style>`に、標準のCSSで書きます。入れ子は使えますが、Sassの`&__name`のような書き方と`//`のコメントは使えません。
 - フォントは`index.html`でGoogle Fonts（Azeret Mono / BIZ UDGothic / BIZ UDPMincho）を読み込んでいます。
 
 ## LLMに読ませる概要

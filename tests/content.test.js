@@ -33,7 +33,7 @@ test('サイト内のリンク先と画像が存在する', () => {
 	const files = [
 		path.join(REPO, 'index.html'),
 		path.join(REPO, 'public/manifest.json'),
-		...listFiles(path.join(REPO, 'src'), ['.svelte', '.md', '.scss'])
+		...listFiles(path.join(REPO, 'src'), ['.svelte', '.md', '.css'])
 	];
 	const found = files.flatMap((file) =>
 		internalPaths(file).map((target) => ({ file: path.relative(REPO, file), target }))

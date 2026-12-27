@@ -11,7 +11,7 @@
   {/each}
 </ul>
 
-<style lang="scss">
+<style>
 .blog-links {
   list-style: none;
   display: grid;
@@ -29,17 +29,17 @@
   p {
     margin: 0;
   }
-  &__name {
-    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+}
+.blog-links__name {
+  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
 
-    span {
-      margin-left: .5em;
-      font-size: 0.75rem;
-      color: var(--dark-054);
-    }
+  span {
+    margin-left: .5em;
+    font-size: 0.75rem;
+    color: var(--dark-054);
   }
-  &__description {
-    font-size: 0.8rem;
-  }
+}
+.blog-links__description {
+  font-size: 0.8rem;
 }
 </style>

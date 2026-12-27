@@ -21,7 +21,7 @@
   {/each}
 </ul>
 
-<style lang="scss">
+<style>
 .activity-list {
   list-style: none;
   margin: 0;
@@ -42,11 +42,11 @@
     flex-shrink: 0;
     color: var(--dark-054);
   }
-  &__description {
-    margin: 0;
-    font-family: 'BIZ UDPMincho', serif;
-    font-size: 0.75rem;
-    color: var(--dark-054);
-  }
+}
+.activity-list__description {
+  margin: 0;
+  font-family: 'BIZ UDPMincho', serif;
+  font-size: 0.75rem;
+  color: var(--dark-054);
 }
 </style>

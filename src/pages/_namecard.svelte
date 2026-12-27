@@ -48,7 +48,7 @@
 </div>
 
 
-<style lang="scss">
+<style>
 .namecard {	
 	margin: var(--space) auto;
 	position: relative;
@@ -65,113 +65,110 @@
   
 	display: flex;
 	justify-content: flex-start;
-	
-	&__image-container {
-		position: relative;
-		width: 40%;
-	}
-	&__image {
-		position: relative;
-		height: 100%;
-		object-fit: cover;
-		object-position: 20% 50%;
-		line-height: 0;
-		display: block;
-	}
+}
 
-	&__info {
-		width: 60%;
-		padding: 1rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		position: relative;
+.namecard__image-container {
+	position: relative;
+	width: 40%;
+}
+.namecard__image {
+	position: relative;
+	height: 100%;
+	object-fit: cover;
+	object-position: 20% 50%;
+	line-height: 0;
+	display: block;
+}
 
+.namecard__info {
+	width: 60%;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	position: relative;
+
+	color: var(--body-color);
+	h2 {
+  	text-shadow: -1px 1px 0 rgba(255, 255, 255, 1);
 		color: var(--body-color);
-		h2 {
-    	text-shadow: -1px 1px 0 rgba(255, 255, 255, 1);
-			color: var(--body-color);
-			font-size: 1.5rem;
-			margin: 0;
-			line-height: 1.5;
-		}
-	}
-	
-	&__intro {
-		font-size: .7rem;
+		font-size: 1.5rem;
 		margin: 0;
+		line-height: 1.5;
 	}
+}
 
+.namecard__intro {
+	font-size: .7rem;
+	margin: 0;
+}
 
-	&__links {
-		position: absolute;
-		bottom: 1rem;
+.namecard__links {
+	position: absolute;
+	bottom: 1rem;
+	margin: 0;
+	padding-top: 1rem;
+	font-size: .8rem;
+  text-shadow: -1px 1px 0 rgba(255, 255, 255, 1);
+	ul {
 		margin: 0;
-		padding-top: 1rem;
-		font-size: .8rem;
-    text-shadow: -1px 1px 0 rgba(255, 255, 255, 1);
-		ul {
+		padding: 0;
+		list-style: none;
+		li {
 			margin: 0;
-			padding: 0;
-			list-style: none;
-			li {
-				margin: 0;
-				line-height: 1.8;
-				a {
-					color: var(--body-color);
-  				font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-					transition: all .3s;
-					text-decoration: none;
-					&:hover {
-						color: #2c3e50;
-						text-decoration: underline;
-					}
-					span {
-						position: relative;
-						top: 6px;
-					}
+			line-height: 1.8;
+			a {
+				color: var(--body-color);
+				font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+				transition: all .3s;
+				text-decoration: none;
+				&:hover {
+					color: #2c3e50;
+					text-decoration: underline;
+				}
+				span {
+					position: relative;
+					top: 6px;
 				}
 			}
 		}
 	}
-	&__snsicons {
-		position: absolute;
-		bottom: calc(1rem - 8px);
-		right: 1rem;
-		text-align: right;
-		margin: 0;
-		padding: 0;
-		img {
-			box-sizing: content-box;
-			line-height: 1;
-			width: 40px;
-			height: 40px;
-			border-radius: 100%;
-			padding: 0 4px;
-		}
+}
+.namecard__snsicons {
+	position: absolute;
+	bottom: calc(1rem - 8px);
+	right: 1rem;
+	text-align: right;
+	margin: 0;
+	padding: 0;
+	img {
+		box-sizing: content-box;
+		line-height: 1;
+		width: 40px;
+		height: 40px;
+		border-radius: 100%;
+		padding: 0 4px;
 	}
 }
 
 @media screen and (max-width: 800px) {
-	.namecard {
-		&__info {
-			padding: .5rem;
-			justify-content: flex-start;
-			h2 {
-				font-size: 1rem;
-			}
+	.namecard__info {
+		padding: .5rem;
+		justify-content: flex-start;
+		h2 {
+			font-size: 1rem;
 		}
-		&__links {
-			bottom: .5rem;
-			font-size: 0.5rem;
-			svg {
-				width: 20px;
-				height: 20px;
-			}
+	}
+	.namecard__links {
+		bottom: .5rem;
+		font-size: 0.5rem;
+		svg {
+			width: 20px;
+			height: 20px;
 		}
-		&__snsicons {
-			display: none;
-		}
+	}
+	.namecard__snsicons {
+		display: none;
 	}
 }
 </style>

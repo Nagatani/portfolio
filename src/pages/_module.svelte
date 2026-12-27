@@ -13,7 +13,3 @@
 
 <Navigation links={ links } />
 <slot/>
-
-<style lang="scss">
-  
-</style>

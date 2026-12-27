@@ -6,7 +6,7 @@
   <p class="caption-name">ナガタニ　ヒデヒロ</p>
 </div>
 
-<style lang="scss">
+<style>
 .lead {
   min-height: 100vh;
   display:flex;

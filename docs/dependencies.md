@@ -8,7 +8,6 @@
 | `vite` | 8系 | |
 | `@sveltejs/vite-plugin-svelte` | 7系 | Vite 8に対応する系列 |
 | `mdsvex` | 0.12系 | Markdownページ用 |
-| `sass` | 1系 | |
 | `typescript` | 6系 | 最新は7系ですが、`svelte-check`が未対応 |
 | `svelte-check` | 4系 | |
 
@@ -28,6 +27,7 @@ TypeScript 7はGo製の新しいコンパイラで、従来のコンパイラAPI
 | --- | --- | --- |
 | `@roxi/routify` | `src/router.ts` | 使っていたのはページの一覧作成、リンク、現在地の判定だけだったため。間接的な依存を含めて28個減り、Viteの版の制約と`cheerio`の代替（`vendor/cheerio-shim`）も不要になった |
 | `tslib` | なし | 使っていなかったため |
+| `sass` | 標準のCSS | 使っていた機能の大半（入れ子、変数）が標準のCSSで書けるようになったため。間接的な依存を含めて9個減った |
 
 ## 2026年10月の更新で変えたこと（Routifyは、その後取り外し済み）
 

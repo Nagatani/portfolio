@@ -21,7 +21,7 @@
   {/each}
 </ul>
 
-<style lang="scss">
+<style>
 .book-list {
   list-style: none;
   margin: 0;
@@ -35,22 +35,22 @@
   p {
     margin: 0;
   }
-  &__title {
-    color: var(--title-color);
-  }
-  &__meta {
-    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-    font-size: 0.75rem;
-    color: var(--dark-054);
-  }
-  &__description {
-    font-size: 0.8rem;
-  }
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.25rem;
-    font-size: 0.8rem;
-  }
+}
+.book-list__title {
+  color: var(--title-color);
+}
+.book-list__meta {
+  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+  font-size: 0.75rem;
+  color: var(--dark-054);
+}
+.book-list__description {
+  font-size: 0.8rem;
+}
+.book-list__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  font-size: 0.8rem;
 }
 </style>

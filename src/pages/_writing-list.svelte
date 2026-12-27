@@ -19,7 +19,7 @@
   {/each}
 </ul>
 
-<style lang="scss">
+<style>
 .writing-list {
   list-style: none;
   margin: 0;
@@ -33,14 +33,14 @@
   p {
     margin: 0;
   }
-  &__meta {
-    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-    font-size: 0.75rem;
-    color: var(--dark-054);
-  }
-  &__summary {
-    font-size: 0.8rem;
-    color: var(--dark-054);
-  }
+}
+.writing-list__meta {
+  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+  font-size: 0.75rem;
+  color: var(--dark-054);
+}
+.writing-list__summary {
+  font-size: 0.8rem;
+  color: var(--dark-054);
 }
 </style>

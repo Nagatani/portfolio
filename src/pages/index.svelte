@@ -20,6 +20,3 @@
   
 </main>
 <Footer />
-
-<style lang="scss">
-</style>

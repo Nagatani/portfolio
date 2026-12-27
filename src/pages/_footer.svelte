@@ -11,7 +11,7 @@
   </footer>
 </div>
 
-<style lang="scss">
+<style>
 .footer-container {
   background: #2C3E50;
   svg {
@@ -27,7 +27,6 @@
   }
 }
 
-
 .footer {
   color: var(--bg-color);
   min-height: 20vh;
@@ -42,35 +41,27 @@
   > span {
     margin: 0 .35em;
   }
+}
 
-  p {
-    span {
-      font-size: 3rem;
-      display: inline-block;
-      line-height: 1;
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5em 2em;
+  margin-bottom: 1.5em;
+
+  a {
+    color: var(--bg-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
+}
 
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .5em 2em;
-    margin-bottom: 1.5em;
-
-    a {
-      color: var(--bg-color);
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  &__copyright {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-size: .75rem;
-  }
+.footer__copyright {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: .75rem;
 }
 </style>

@@ -12,7 +12,7 @@
   <small>{ to }</small>
 </p>
 
-<style lang="scss">
+<style>
 .mail-button {
   display: flex;
   flex-direction: column;

@@ -29,10 +29,6 @@ npm ci
 | `npm run check` | `svelte-check`による型チェック |
 | `npm test` | テストを実行（先に`npm run build`が必要） |
 
-## 型チェックについて
-
-現在、`src/pages/_footer.svelte`の未使用CSSセレクタ（`.footer p span`）について警告が1件出ますが、表示には影響しません。
-
 ## テスト
 
 Node.js標準の`node:test`を使い、テスト用の依存パッケージは追加していません。

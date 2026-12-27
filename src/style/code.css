@@ -42,7 +42,6 @@ pre[class*="language-"] {
 	hyphens: none;
 }
 
-
 @media print {
 	code[class*="language-"],
 	pre[class*="language-"] {

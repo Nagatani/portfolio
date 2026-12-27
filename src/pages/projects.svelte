@@ -4,5 +4,6 @@
 </script>
 
 <Article title="Projects" description="つくったもの">
+  <p>最近の活動内容のみに絞っています。</p>
   <ProjectList />
 </Article>

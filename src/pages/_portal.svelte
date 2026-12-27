@@ -19,9 +19,9 @@
 </section>
 
 <section class="portal portal--wide">
-  <h4>つくったもの</h4>
+  <h4>最近つくって公開しているもの</h4>
   <ProjectList limit={6} />
-  <p class="portal__more"><a href="/projects">つくったものをすべて見る</a></p>
+  <p class="portal__more"><a href="/projects">もうちょっと公開されているものを見る</a></p>
 </section>
 
 <section class="portal">

@@ -24,7 +24,7 @@ npm ci
 | `npm run dev` | Vite開発サーバーを起動（`0.0.0.0`で待ち受け、HMRあり）。http://localhost:5173 |
 | `npm run build` | 本番ビルド。`dist/client/`に出力 |
 | `npm run preview` | ビルド結果をローカルで配信して確認。http://localhost:4173 |
-| `npm run fetch` | ブログの新着と作品の情報を取得（[content.md](content.md#書いたものつくったもの)を参照） |
+| `npm run fetch` | ブログの新着と作品の情報を取得（[content.md](content.md#書いたものつくったもの最近の活動)を参照） |
 | `npm run image` | 画像をWebPに変換・縮小（[content.md](content.md#画像)を参照） |
 | `npm run check` | `svelte-check`による型チェック |
 | `npm test` | テストを実行（先に`npm run build`が必要） |
@@ -50,6 +50,7 @@ npm test
 | `tests/cheerio-shim.test.js` | `vendor/cheerio-shim`がRoutifyの期待どおりに動くこと |
 | `tests/content.test.js` | サイト内のリンク先と画像があること、記事に`title`と`description`があること |
 | `tests/fetch-portal.test.js` | ブログと作品の情報を正しく変換できること、取得に失敗しても前回の内容が残ること（通信はしない） |
+| `tests/timeline.test.js` | 年表の並び順と、発売日の前後で表示が切り替わること |
 | `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
 
 記事を追加すると、自動的にテストの対象になります。

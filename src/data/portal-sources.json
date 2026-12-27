@@ -16,5 +16,10 @@
     { "repo": "Nagatani/bare", "description": "依存ゼロ、Rustだけで書いた最小限の静的サイトジェネレーター" },
     { "repo": "Nagatani/Mailpress" },
     { "repo": "Nagatani/ogp-peek" }
-  ]
+  ],
+  "activity": {
+    "user": "Nagatani",
+    "limit": 8,
+    "exclude": ["portfolio", "nagatani.github.io", "techlog"]
+  }
 }

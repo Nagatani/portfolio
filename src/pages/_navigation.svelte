@@ -251,8 +251,10 @@
     padding: .5rem 0 0;
   }
 
+  // 項目を増やすと両端が画面からはみ出しやすい。8 項目で収まるように詰めている
   li {
-    margin: .6rem 0;
+    margin: .3rem 0;
+    line-height: 1.3;
   }
 
   a {
@@ -353,7 +355,7 @@
       font-size: .9em;
     }
     li {
-      margin: .9em 0;
+      margin: .5em 0;
     }
     a {
       font-size: 1.1em;

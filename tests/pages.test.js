@@ -74,10 +74,13 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 
 	for (const { file, url } of articles) {
 		test(url, async () => {
-			const { title, description } = frontMatter(file);
+			const { title, description, related } = frontMatter(file);
 			const html = await render(url);
 			assert.equal(textOf(html, 'title'), `${title} - ${SITE_TITLE}`);
 			assert.equal(textOf(html, 'h1'), title);
+			assert.match(html, /class="namecard [^"]*namecard--small/);
+			// 記事の後の関連コンテンツ（class="related" か、記事カードの class="posts"）
+			assert.equal(/<section class="(related|posts)\b/.test(html), Boolean(related));
 			assert.equal(textOf(html.slice(html.indexOf('post-title__description') - 10), 'p'), description);
 			assert.match(html, /<header class="navbar/);
 		});

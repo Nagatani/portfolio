@@ -1,4 +1,9 @@
-<div class="namecard">
+<script lang="ts">
+  /** 記事に添える小さい名刺にする */
+  export let small = false;
+</script>
+
+<div class="namecard" class:namecard--small={small}>
   <div class="namecard__info">
     <div>
       <p class="namecard__intro">猫になって静かに暮らしたいプログラマ</p>
@@ -171,6 +176,51 @@
 	}
 	.namecard__snsicons {
 		display: none;
+	}
+}
+
+/* 記事に添える小さい名刺 */
+.namecard.namecard--small {
+	width: 380px;
+	max-width: 80vw;
+	margin: 0;
+
+	.namecard__info {
+		padding: .5rem .75rem;
+		justify-content: flex-start;
+	}
+	.namecard__intro {
+		font-size: .5rem;
+	}
+	.namecard__name {
+		font-size: .95rem;
+	}
+	.namecard__links {
+		bottom: .4rem;
+		padding-top: 0;
+		font-size: .55rem;
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+		a span {
+			top: 3px;
+		}
+	}
+	.namecard__snsicons {
+		display: none;
+	}
+}
+@media screen and (max-width: 650px) {
+	.namecard.namecard--small {
+		width: 320px;
+		.namecard__info {
+			padding: .4rem .5rem;
+		}
+		/* 狭い画面でも、名前が1行に収まるようにする */
+		.namecard__name {
+			font-size: min(.8rem, 4.2vw);
+		}
 	}
 }
 </style>

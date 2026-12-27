@@ -3,6 +3,6 @@
   import WritingList from "./_writing-list.svelte";
 </script>
 
-<Article title="Writing" description="ブログに書いたもの">
+<Article title="Writing" description="ブログに書いたもの" related="projects">
   <WritingList />
 </Article>

@@ -69,15 +69,16 @@
 | `[...404].svelte` | 存在しないURLを開いたときのページ |
 | `_empty-box-cat.svelte` | 404ページの、箱の中を探すねこのアニメーション（SVGとCSSのみ） |
 | `_module.svelte` | 全ページ共通レイアウト（ナビゲーションのリンク一覧を定義） |
-| `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image`を使用） |
+| `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image` / `related`を使用）。記事の右下に小さい名刺を重ね、その後に関連コンテンツを載せる |
+| `_related.svelte` | 記事の後に載せる関連コンテンツ（作品・書籍・ブログの新着・記事カード） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |
 | `_portal.svelte` | トップページの「最近書いたもの」「書籍」「最近つくって公開しているもの」「最近さわっているもの」 |
 | `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍・最近の活動の一覧。トップと各一覧ページで使用 |
 | `_blog-links.svelte` | トップページの、各ブログへのリンクと説明 |
 | `_language-bar.svelte` | 作品で使っている言語の割合（言語ごとの色もここで定義） |
-| `_posts.svelte` | トップページの記事カード一覧 |
-| `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページの下部で使用 |
+| `_posts.svelte` | 記事カード一覧。トップと、記事の関連コンテンツで使用 |
+| `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページで使用（記事では`small`で小さくする） |
 | `_footer.svelte` | フッター（お仕事のご依頼・プライバシーポリシーへのリンク） |
 | `_mail-button.svelte` | 件名・本文入りのメール作成画面を開くボタン（`work.md`で使用） |
 

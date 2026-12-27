@@ -1,6 +1,7 @@
 ---
 title: Work Requests
 description: "お仕事のご依頼について"
+related: posts
 ---
 
 <script>

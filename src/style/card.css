@@ -1,0 +1,86 @@
+/* トップページなどで使う、紙のカード。
+   カード自体を <a class="card"> にするか、中のリンクに card__link を付けると、カード全体を押せる */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0;
+  text-decoration: none;
+  box-shadow: 0 .1rem 1rem rgba(0, 0, 0, 0.1);
+  border-radius: 1em;
+  background: linear-gradient(to bottom, #FFFFFF, #ECE9E6);
+  transition: opacity .2s;
+
+  &:hover {
+    transition:
+      transform 0.5s linear,
+      box-shadow 0.5s linear;
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.5);
+    opacity: .8;
+  }
+
+  /* カードごと薄くなるので、中のリンクは重ねて薄くしない */
+  a:not(.button):hover {
+    opacity: 1;
+  }
+
+  .card__link {
+    color: inherit;
+    text-decoration: none;
+
+    /* リンクの範囲をカード全体に広げる */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  /* card__link とは別に押せるリンク */
+  .card__sub-link {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.card__body {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  h3,
+  h4,
+  p {
+    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
+    font-size: 0.75rem;
+    margin: 0;
+    padding: 0;
+    color: var(--dark-054);
+    overflow-wrap: anywhere;
+  }
+  p {
+    font-family: 'BIZ UDPMincho', serif;
+  }
+  h3::before,
+  h3::after,
+  h4::before,
+  h4::after {
+    color: var(--dark-026);
+  }
+  h3::before {
+    content: "# cat '";
+  }
+  h3::after {
+    content: ".md'";
+  }
+  h4::before {
+    content: "$ echo '";
+  }
+  h4::after {
+    content: "'";
+  }
+}

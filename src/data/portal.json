@@ -265,6 +265,11 @@
       "date": "2026-12-27"
     },
     {
+      "name": "techbook-elixir-primer",
+      "url": "https://github.com/Nagatani/techbook-elixir-primer",
+      "date": "2026-12-27"
+    },
+    {
       "name": "techbook-java-primer",
       "url": "https://github.com/Nagatani/techbook-java-primer",
       "date": "2026-12-26"
@@ -287,11 +292,6 @@
     {
       "name": "Letforge",
       "url": "https://github.com/Nagatani/Letforge",
-      "date": "2026-12-26"
-    },
-    {
-      "name": "Trellislet",
-      "url": "https://github.com/Nagatani/Trellislet",
       "date": "2026-12-26"
     }
   ]

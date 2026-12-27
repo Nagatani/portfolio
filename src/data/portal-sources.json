@@ -20,6 +20,6 @@
   "activity": {
     "user": "Nagatani",
     "limit": 8,
-    "exclude": ["portfolio", "nagatani.github.io", "techlog", "techbook-elixir-primer", "book-nodejs-primer"]
+    "exclude": ["portfolio", "nagatani.github.io", "techlog"]
   }
 }

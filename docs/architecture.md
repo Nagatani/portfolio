@@ -37,7 +37,7 @@
 └── src/
     ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
     ├── App.svelte              # Routify の Router
-    ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍・教材（books.json）
+    ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）
     ├── timeline.ts             # ブログ・作品・書籍を 1 本の年表にまとめる処理
     ├── pages/                  # ルーティング対象（下記参照）
     └── style/                  # グローバル SCSS（index.scss から各パーシャルを @use）
@@ -66,7 +66,7 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `about-research-and-development.md` | `/about-research-and-development`（研究・開発のこと） |
 | `writing.svelte` | `/writing`（ブログに書いたものの一覧） |
 | `projects.svelte` | `/projects`（つくったものの一覧） |
-| `books.svelte` | `/books`（書籍・教材の一覧） |
+| `books.svelte` | `/books`（書籍の一覧） |
 | `timeline.svelte` | `/timeline`（最近の活動と、種類で絞り込める年表） |
 | `work.md` | `/work`（お仕事のご依頼。メールボタンで依頼項目入りのメールを作成） |
 | `privacy-policy.md` | `/privacy-policy`（プライバシーポリシー） |
@@ -74,8 +74,8 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image`を使用） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |
-| `_portal.svelte` | トップページの「最近書いたもの」「書籍・教材」「つくったもの」「最近さわっているもの」 |
-| `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍と教材・最近の活動の一覧。トップと各一覧ページで使用 |
+| `_portal.svelte` | トップページの「最近書いたもの」「書籍」「つくったもの」「最近さわっているもの」 |
+| `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍・最近の活動の一覧。トップと各一覧ページで使用 |
 | `_posts.svelte` | トップページの記事カード一覧 |
 | `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページの下部で使用 |
 | `_footer.svelte` | フッター（お仕事のご依頼・プライバシーポリシーへのリンク） |

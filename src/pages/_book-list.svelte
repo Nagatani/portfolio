@@ -1,20 +1,16 @@
 <script lang="ts">
   import books from "../data/books.json";
   import { releaseLabel } from "../timeline";
-
-  // "book" を指定すると書籍だけを表示する。省略するとすべて表示する
-  export let kind = "";
-
-  $: items = books.filter((book) => !kind || book.kind === kind);
 </script>
 
 <ul class="book-list">
-  {#each items as { title, description, released, links } (title)}
+  {#each books as { title, description, released, links } (title)}
   <li>
     <p class="book-list__title">{title}</p>
-    {#if released}
-    <p class="book-list__meta"><time datetime={released}>{released}</time> {releaseLabel(released)}</p>
-    {/if}
+    <p class="book-list__meta">
+      {#if released}<time datetime={released}>{released}</time>{/if}
+      {releaseLabel(released)}
+    </p>
     <p class="book-list__description">{description}</p>
     <p class="book-list__links">
       {#each links as { label, url } (url)}

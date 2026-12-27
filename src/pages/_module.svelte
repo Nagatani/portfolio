@@ -3,7 +3,7 @@
   const links = [
     ['/writing', '書いたもの'],
     ['/projects', 'つくったもの'],
-    ['/books', '書籍・教材'],
+    ['/books', '書籍'],
     ['/timeline', 'これまでの活動'],
     ['/about-programming', 'プログラミングのこと'],
     ['/about-part-time-instructor', '非常勤講師のこと'],

@@ -13,9 +13,8 @@
 </section>
 
 <section class="portal">
-  <h4>書籍・教材</h4>
-  <BookList kind="book" />
-  <p class="portal__more"><a href={$url("/books")}>書籍・教材をすべて見る</a></p>
+  <h4>書籍</h4>
+  <BookList />
 </section>
 
 <section class="portal portal--wide">

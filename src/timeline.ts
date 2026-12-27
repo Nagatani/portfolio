@@ -19,10 +19,13 @@ type Book = { title: string; released: string; links: { url: string }[] };
 export const today = (now = new Date()) =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(now);
 
-export const releaseLabel = (released: string, current = today()) =>
-  released > current ? "発売予定" : "発売";
+/** 発売日が空の書籍は「執筆中」とする */
+export const releaseLabel = (released: string, current = today()) => {
+  if (!released) return "執筆中";
+  return released > current ? "発売予定" : "発売";
+};
 
-/** 新しい順の年表を作る。日付のない書籍・教材は載せない */
+/** 新しい順の年表を作る。発売日の決まっていない書籍は載せない */
 export const buildTimeline = (
   portal: { posts: Post[]; projects: Project[] },
   books: Book[],

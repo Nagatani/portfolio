@@ -52,5 +52,25 @@
     display: block;
     object-fit: cover;
   }
+
+  /* ファイルの中身を確かめ、タイトルを出力するコマンドに見立てる */
+  h3::before,
+  h3::after,
+  h4::before,
+  h4::after {
+    color: var(--dark-026);
+  }
+  h3::before {
+    content: "# cat '";
+  }
+  h3::after {
+    content: ".md'";
+  }
+  h4::before {
+    content: "$ echo '";
+  }
+  h4::after {
+    content: "'";
+  }
 }
 </style>

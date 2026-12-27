@@ -12,10 +12,12 @@
   {#each projects as { name, url, repo, languages, description } (repo)}
   <li class="card">
     <div class="card__body">
-      <h3 class="project-list__name"><a class="card__link" href={url}>{name}</a></h3>
-      <p>{description}</p>
+      <!-- 中身を確かめてから実行するコマンドに見立てる -->
+      <h3 class="project-list__name card__command"><span class="card__muted" aria-hidden="true">$ file</span> {name}</h3>
+      <p class="card__output"><span class="card__muted" aria-hidden="true">{name}:</span> {description}</p>
       <div class="project-list__languages"><LanguageBar {languages} /></div>
-      <p class="project-list__meta">
+      <p class="project-list__run card__command">
+        <span><a class="card__link" href={url}><span class="card__muted" aria-hidden="true">$ ./</span>{name}</a><span class="card__cursor" aria-hidden="true"></span></span>
         <a class="card__sub-link" href={repo} aria-label={`${name}のソースコード（GitHub）`}>GitHub</a>
       </p>
     </div>
@@ -36,8 +38,10 @@
 .project-list__languages {
   margin-top: auto;
 }
-.project-list__meta {
-  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-  align-self: flex-end;
+.project-list__run {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
 }
 </style>

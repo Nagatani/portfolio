@@ -28,7 +28,7 @@ export const buildContent = ({ llms, books, portal, sources }) => {
 			paragraphs,
 			items: [
 				...(lists[list] ?? []),
-				...items.map(({ text, path: pathname }) => ({ text, url: ORIGIN + pathname }))
+				...items.map(({ text, path: pathname }) => (pathname ? { text, url: ORIGIN + pathname } : { text }))
 			]
 		}))
 	};

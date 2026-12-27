@@ -69,6 +69,8 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `books.svelte` | `/books`（書籍の一覧） |
 | `work.md` | `/work`（お仕事のご依頼。メールボタンで依頼項目入りのメールを作成） |
 | `privacy-policy.md` | `/privacy-policy`（プライバシーポリシー） |
+| `[...404].svelte` | 存在しないURLを開いたときのページ |
+| `_empty-box-cat.svelte` | 404ページの、箱の中を探すねこのアニメーション（SVGとCSSのみ） |
 | `_module.svelte` | 全ページ共通レイアウト（ナビゲーションのリンク一覧を定義） |
 | `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image`を使用） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |

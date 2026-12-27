@@ -117,6 +117,9 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 	}
 
 	test('存在しない URL では 404 を表示する', async () => {
-		assert.match(textOf(await render('/no-such-page'), 'h1') ?? '', /404/);
+		const html = await render('/no-such-page');
+		assert.equal(textOf(html, 'title'), `ページが見つかりません - ${SITE_TITLE}`);
+		assert.match(textOf(html, 'h1') ?? '', /404/);
+		assert.match(html, /<svg class="cat/);
 	});
 });

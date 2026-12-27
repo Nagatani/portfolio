@@ -5,8 +5,7 @@
 | パッケージ | バージョン | 備考 |
 | --- | --- | --- |
 | `svelte` | 5系 | 既存コンポーネントはSvelte 4の書き方（`export let`、`$:`、`<slot>`）のまま動作しています |
-| `@roxi/routify` | 3系 | Vite専用 |
-| `vite` | 7系 | 最新は8系ですが、Routifyが未対応 |
+| `vite` | 7系 | 最新は8系。更新予定 |
 | `@sveltejs/vite-plugin-svelte` | 6系 | Vite 7に対応する系列 |
 | `mdsvex` | 0.12系 | Markdownページ用 |
 | `sass` | 1系 | |
@@ -15,17 +14,22 @@
 
 ## バージョンを固定している理由
 
-### Viteを7系に留めている
-
-Routify 3.6のpeer依存は`vite`が`^7.0.0`まで、`@sveltejs/vite-plugin-svelte`が`^6.0.0`までです。
-Routifyが対応したら、`vite@8`と`@sveltejs/vite-plugin-svelte@7`へ上げられます。
-
 ### TypeScriptを6系に留めている
 
 TypeScript 7はGo製の新しいコンパイラで、従来のコンパイラAPIを提供していません。
 `svelte-check`はTypeScriptのコンパイラAPIを使うため、peer依存が`^5.0.0 || ^6.0.0`になっています。
 
-## 2026年10月の更新で変えたこと
+## 依存を増やさない方針
+
+依存の依存が多いパッケージは、使っている機能が小さければ自作に置き換えます。
+自作すること自体は目的ではないため、Markdownの解析（`mdsvex`）や画像変換（`sharp`）のように、自作の負担が大きいものは使い続けます。
+
+| 外したもの | 代わり | 理由 |
+| --- | --- | --- |
+| `@roxi/routify` | `src/router.ts` | 使っていたのはページの一覧作成、リンク、現在地の判定だけだったため。間接的な依存を含めて28個減り、Viteの版の制約と`cheerio`の代替（`vendor/cheerio-shim`）も不要になった |
+| `tslib` | なし | 使っていなかったため |
+
+## 2026年10月の更新で変えたこと（Routifyは、その後取り外し済み）
 
 | 変更前 | 変更後 | 理由 |
 | --- | --- | --- |

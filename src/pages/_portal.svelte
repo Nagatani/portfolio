@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { url } from "@roxi/routify";
   import WritingList from "./_writing-list.svelte";
   import BlogLinks from "./_blog-links.svelte";
   import ActivityList from "./_activity-list.svelte";
@@ -11,7 +10,7 @@
   <h4>最近書いたもの</h4>
   <BlogLinks />
   <WritingList limit={5} />
-  <p class="portal__more"><a href={$url("/writing")}>書いたものをすべて見る</a></p>
+  <p class="portal__more"><a href="/writing">書いたものをすべて見る</a></p>
 </section>
 
 <section class="portal">
@@ -22,7 +21,7 @@
 <section class="portal portal--wide">
   <h4>つくったもの</h4>
   <ProjectList limit={6} />
-  <p class="portal__more"><a href={$url("/projects")}>つくったものをすべて見る</a></p>
+  <p class="portal__more"><a href="/projects">つくったものをすべて見る</a></p>
 </section>
 
 <section class="portal">

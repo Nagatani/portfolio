@@ -31,9 +31,6 @@ npm ci
 
 ## 型チェックについて
 
-`npm run check`は、ビルド時に生成される`.routify/routes.default.js`を参照します。
-`.routify/`がない状態（クローン直後など）で実行すると「モジュールが見つからない」というエラーになるため、先に`npm run build`か`npm run dev`を実行してください。
-
 現在、`src/pages/_footer.svelte`の未使用CSSセレクタ（`.footer p span`）について警告が1件出ますが、表示には影響しません。
 
 ## テスト
@@ -47,17 +44,17 @@ npm test
 
 | ファイル | 確認すること |
 | --- | --- |
-| `tests/cheerio-shim.test.js` | `vendor/cheerio-shim`がRoutifyの期待どおりに動くこと |
 | `tests/content.test.js` | サイト内のリンク先と画像があること、記事に`title`と`description`があること |
 | `tests/fetch-portal.test.js` | ブログと作品の情報を正しく変換できること、取得に失敗しても前回の内容が残ること（通信はしない） |
 | `tests/release.test.js` | 書籍の表示が、発売日の前後で切り替わること |
 | `tests/llms-text.test.js` | LLM向けの概要が正しく出力され、連絡先や料金を含まないこと |
+| `tests/navigation.test.js` | リンク・戻る・進む・再読み込みでのページの切り替えと、スクロール位置 |
 | `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
 
 記事を追加すると、自動的にテストの対象になります。
-Chromeが見つからない場合、`pages.test.js`はスキップされます（CIでは失敗になります）。標準以外の場所にある場合は、環境変数`CHROME_PATH`で指定してください。
+Chromeが見つからない場合、`pages.test.js`と`navigation.test.js`はスキップされます（CIでは失敗になります）。標準以外の場所にある場合は、環境変数`CHROME_PATH`で指定してください。
 
-メニューの開閉などの操作は、テストの対象外です。
+メニューの開閉は、テストの対象外です。
 
 ## 本番と同じ状態で確認する
 

@@ -1,9 +1,5 @@
-<script context="module" lang="ts">
-  // 存在しない URL を開いたときのページ
-  export const load = () => ({ status: 404, error: "ページが見つかりません" });
-</script>
-
 <script lang="ts">
+  // 存在しない URL を開いたときのページ
   import { SITE_TITLE } from "../site";
   import EmptyBoxCat from "./_empty-box-cat.svelte";
   import Footer from "./_footer.svelte";

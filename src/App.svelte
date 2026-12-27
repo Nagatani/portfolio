@@ -1,6 +1,12 @@
 <script lang="ts">
-  import { Router } from "@roxi/routify";
-  import routes from "../.routify/routes.default.js";
+  import Layout from "./pages/_module.svelte";
+  import { page, startRouter } from "./router";
+
+  startRouter();
 </script>
 
-<Router {routes} />
+<Layout>
+  {#if $page}
+  <svelte:component this={$page.component} />
+  {/if}
+</Layout>

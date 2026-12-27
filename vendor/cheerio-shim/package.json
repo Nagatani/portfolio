@@ -1,8 +1,0 @@
-{
-  "name": "cheerio",
-  "version": "0.0.0",
-  "description": "@roxi/routify 専用の cheerio 最小代替（本物の cheerio ではない）",
-  "private": true,
-  "type": "module",
-  "main": "index.js"
-}

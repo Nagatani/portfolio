@@ -7,6 +7,9 @@ on:
   # PR: チェックとビルドのみ（デプロイしない）
   pull_request:
     branches: [master]
+  # 毎日 5:17（日本時間）: ブログの新着と作品の情報を取り込んでデプロイ
+  schedule:
+    - cron: '17 20 * * *'
   # Actions 画面から手動実行（master で実行した場合のみデプロイ）
   workflow_dispatch:
 
@@ -35,6 +38,13 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # 定期実行では、取得に失敗したらデプロイせず、公開中の内容を残す。
+      # それ以外では、失敗した分だけリポジトリにある portal.json の内容を使って続行する
+      - name: Fetch blog posts and projects
+        run: npm run fetch -- ${{ github.event_name == 'schedule' && '--strict' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       # 型チェックはビルド時に生成される .routify/ を参照するため、ビルドの後に実行する
       - name: Build

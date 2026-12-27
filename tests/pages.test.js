@@ -11,6 +11,8 @@ import { REPO, articles, frontMatter, read } from './helpers/site.js';
 
 const SITE_TITLE = read(path.join(REPO, 'src/site.ts')).match(/SITE_TITLE = "(.+)"/)[1];
 
+const portal = JSON.parse(read(path.join(REPO, 'src/data/portal.json')));
+
 const chrome = [
 	process.env.CHROME_PATH,
 	'/usr/bin/google-chrome',
@@ -95,6 +97,20 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 			assert.equal(textOf(html, 'h1'), title);
 			assert.equal(textOf(html, 'h2'), description);
 			assert.match(html, /<nav class="navbar/);
+		});
+	}
+
+	for (const [url, title, list, items] of [
+		['/writing', 'Writing', 'writing-list', portal.posts],
+		['/projects', 'Projects', 'project-list', portal.projects]
+	]) {
+		test(url, async () => {
+			const html = await render(url);
+			assert.equal(textOf(html, 'title'), `${title} - ${SITE_TITLE}`);
+			assert.equal(textOf(html, 'h1'), title);
+			const [content] = html.match(new RegExp(`<ul class="${list}[\\s\\S]*?</ul>`)) ?? [''];
+			assert.ok(items.length > 0);
+			assert.equal(content.match(/<li\b/g)?.length, items.length);
 		});
 	}
 

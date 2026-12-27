@@ -51,6 +51,22 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 - `src/pages/work.md`: 対応できるお仕事、お受けできないお仕事、お引き受けの条件、依頼時に伝えてほしい項目、料金の目安。メールボタンの本文テンプレートは同じファイルの`<script>`内の`body`で定義しています。依頼項目を変えるときは、本文の一覧と`body`の両方を更新してください。
 - `src/pages/privacy-policy.md`: 個人情報の取り扱い。アクセス解析やフォームなど、閲覧者の情報を扱う仕組みを追加したときは、内容を見直して「制定日」の下に改定日を追記してください。
 
+## 書いたもの・つくったもの
+
+`/writing`、`/projects`とトップページの一覧は、`src/data/portal.json`を表示しています。
+このファイルは`npm run fetch`で生成するため、直接編集しません。公開サイトの内容は毎日の定期実行で更新されます（[deployment.md](deployment.md#ブログと作品の自動更新)を参照）。
+
+表示する対象は`src/data/portal-sources.json`で指定します。
+
+| 項目 | 内容 |
+| --- | --- |
+| `feeds` | ブログのフィード（RSS 2.0またはAtom）。`name`が記事の横に表示される |
+| `projects` | 載せるGitHubリポジトリ。並び順がそのまま表示順になる |
+| `projects[].description` | GitHubの説明文の代わりに表示する文（省略可） |
+
+作品のリンク先は、GitHubのリポジトリに設定したWebサイトのURLです。未設定ならリポジトリを開きます。
+変更したら`npm run fetch`を実行し、更新された`portal.json`もコミットしてください。
+
 ## トップページを編集する
 
 トップページ（`src/pages/index.svelte`）は以下の部品を上から順に並べています。
@@ -60,6 +76,7 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 | `_hero.svelte` | 背景画像とキャッチコピー |
 | `_lead.svelte` | 自己紹介文（縦書き） |
 | `_paper.svelte` | 名刺セクション（`_namecard.svelte`を表示） |
+| `_portal.svelte` | 最近書いたもの（5件）、つくったもの（6件） |
 | `_posts.svelte` | 記事カード一覧 |
 | `_footer.svelte` | フッター |
 

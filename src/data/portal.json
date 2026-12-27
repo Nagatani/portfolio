@@ -1,0 +1,244 @@
+{
+  "posts": [
+    {
+      "title": "私はLeanで定理証明がしたいがすべてが分からん",
+      "url": "https://nagatani.github.io/techlog/posts/clueless-about-lean-theorem-proving.html",
+      "date": "2026-12-19",
+      "summary": "分からんなりにAIに聞いたりして、自分でもちょっとだけ書いてみた。",
+      "source": "techlog"
+    },
+    {
+      "title": "怠惰に作るモバイル向けアプリ",
+      "url": "https://nagatani.github.io/techlog/posts/lazy-mobile-app-pwa.html",
+      "date": "2026-11-26",
+      "summary": "適当にAIに作らせた簡単なアプリをいちいちストア申請するの面倒くさくね？という話",
+      "source": "techlog"
+    },
+    {
+      "title": "NFCタグの活用方法を考える - その2",
+      "url": "https://nagatani.github.io/techlog/posts/thinking-about-ways2use-NFC-tags-2.html",
+      "date": "2026-11-05",
+      "summary": "盗難自体を防ぐことはできないので、盗難をした人へできる限りの意趣返しをしたい",
+      "source": "techlog"
+    },
+    {
+      "title": "NFCタグの活用方法を考える - その1",
+      "url": "https://nagatani.github.io/techlog/posts/thinking-about-ways2use-NFC-tags-1.html",
+      "date": "2026-11-04",
+      "summary": "指輪型NFCタグを面白がって買ったけど何にも活用できていなかった話",
+      "source": "techlog"
+    },
+    {
+      "title": "SSGを自作した話",
+      "url": "https://nagatani.github.io/techlog/posts/my-new-ssg.html",
+      "date": "2026-11-03",
+      "summary": "誰でもフルスクラッチでツールを作る時代の話",
+      "source": "techlog"
+    },
+    {
+      "title": "Hello, World!!",
+      "url": "https://nagatani.github.io/techlog/posts/hello-world.html",
+      "date": "2026-11-02",
+      "summary": "技術ブログ始めました",
+      "source": "techlog"
+    },
+    {
+      "title": "2025年買ってよかったものと、そうでないもの",
+      "url": "https://nagatani.github.io/memo/2025-best-worst-buys/",
+      "date": "2025-12-31",
+      "summary": "人のを見るのが好きだけど、たまには自分で書いてみるかーという気持ち。",
+      "source": "Memorandum"
+    },
+    {
+      "title": "新しいエスプレッソマシン（手動）を買った",
+      "url": "https://nagatani.github.io/memo/202512-buy-my-new-gear/",
+      "date": "2025-12-18",
+      "summary": "Flair GO",
+      "source": "Memorandum"
+    },
+    {
+      "title": "ブログをNext.jsからAstroに移行した",
+      "url": "https://nagatani.github.io/memo/first-post/",
+      "date": "2025-12-14",
+      "summary": "ブログをNext.jsからAstroに移行した話",
+      "source": "Memorandum"
+    },
+    {
+      "title": "片手鍋でコーヒー豆を焙煎する作業メモ",
+      "url": "https://nagatani.github.io/memo/working-notes-for-roasting-coffee-beans-in-a-one-handed-pan/",
+      "date": "2023-05-01",
+      "summary": "記録しておかないと分からんくなる",
+      "source": "Memorandum"
+    },
+    {
+      "title": "npmプロジェクトのライブラリバージョンアップメモ",
+      "url": "https://nagatani.github.io/memo/version-up-procedure-for-lib-managed-by-npm/",
+      "date": "2023-04-30",
+      "summary": "毎回忘れるので備忘録",
+      "source": "Memorandum"
+    },
+    {
+      "title": "最近のCSSで使える新しい技術についてそろそろまとめておきたいという話",
+      "url": "https://nagatani.github.io/memo/talk-about-wanting-to-summarize-new-css-techniques/",
+      "date": "2023-04-29",
+      "summary": "情報は追っかけているけど、実際にどういう場面で活用できるのかなどを自分のためにまとめたい気持ちがある",
+      "source": "Memorandum"
+    },
+    {
+      "title": "Marp用のスライドテーマCSSと変換のためのプロジェクト作った",
+      "url": "https://nagatani.github.io/memo/create-marp-theme-for-lecture/",
+      "date": "2023-04-22",
+      "summary": "パワポのファイルが壊れるのが耐えられなかったので、今までのパワポ資料をすべてMarkdownで書くように変換しているところ",
+      "source": "Memorandum"
+    },
+    {
+      "title": "最近読んだ本 2022-09",
+      "url": "https://nagatani.github.io/memo/202209-read-books/",
+      "date": "2022-09-29",
+      "summary": "最近読んだ本をまとめただけのやつ",
+      "source": "Memorandum"
+    },
+    {
+      "title": "ハーフサイズのフィルムカメラ試写",
+      "url": "https://nagatani.github.io/memo/taken-photo-in-gifu-gujoh/",
+      "date": "2022-09-11",
+      "summary": "ハーフサイズ、撮れる写真枚数が倍になるのでお得",
+      "source": "Memorandum"
+    },
+    {
+      "title": "フィルムカメラでの撮影行ってきた話と自宅でモノクロ現像",
+      "url": "https://nagatani.github.io/memo/monochrome-film-developed/",
+      "date": "2022-09-05",
+      "summary": "撮影技術的な、もともとない腕がさらに落ちたことだったり現像楽しいってこと",
+      "source": "Memorandum"
+    },
+    {
+      "title": "モノクロフィルムを自宅で現像する準備ができたので写真を撮りに行きたいって話",
+      "url": "https://nagatani.github.io/memo/want-to-go-take-monochrome-photo/",
+      "date": "2022-07-28",
+      "summary": "準備したらしたで、流行病のおかげでまたいけないという愚痴でもある",
+      "source": "Memorandum"
+    },
+    {
+      "title": "Mistel BAROCCO MD770 RGB BTのキーキャップ変えた",
+      "url": "https://nagatani.github.io/memo/md770-change-keycaps/",
+      "date": "2022-06-18",
+      "summary": "気分転換には良い。スペースバーだけサイズがなかったが、これだけ別で買うのもな……という状況",
+      "source": "Memorandum"
+    },
+    {
+      "title": "WebサイトもWebアプリもViteがおすすめって話",
+      "url": "https://nagatani.github.io/memo/recommend-vite/",
+      "date": "2022-06-10",
+      "summary": "今更感たっぷりだけどあえて書くね",
+      "source": "Memorandum"
+    },
+    {
+      "title": "いつも使ってるブックマークレット(過去記事の再掲)",
+      "url": "https://nagatani.github.io/memo/talk-about-bookmarklet/",
+      "date": "2022-06-09",
+      "summary": "以前のサイトで書いていたChromeのブックマークレットの記事を再掲します",
+      "source": "Memorandum"
+    },
+    {
+      "title": "新規投稿用のファイルを作成するやつ",
+      "url": "https://nagatani.github.io/memo/create_new_post/",
+      "date": "2022-06-05",
+      "summary": "新規投稿を作成するときの日付入力がめんどいので作った",
+      "source": "Memorandum"
+    },
+    {
+      "title": "サイトをNext.jsで作り直した",
+      "url": "https://nagatani.github.io/memo/changed_blog_to_next_js/",
+      "date": "2022-06-03",
+      "summary": "Next.jsをそこまで使っていなかったので、ここらでなんか作っておくか。という気持ち",
+      "source": "Memorandum"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Demitasse",
+      "url": "https://nagatani.github.io/Demitasse/",
+      "repo": "https://github.com/Nagatani/Demitasse",
+      "language": "Rust",
+      "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM"
+    },
+    {
+      "name": "lectern",
+      "url": "https://github.com/Nagatani/lectern/releases/latest",
+      "repo": "https://github.com/Nagatani/lectern",
+      "language": "TypeScript",
+      "description": "Markdown で講義資料を書き、ライブプレビューしながら HTML / PDF（A4 文書・16:9 スライド）に書き出せるデスクトップアプリ。KaTeX 数式・Mermaid 図・カスタム CSS テーマ対応（Rust + Tauri v2 / macOS・Windows）"
+    },
+    {
+      "name": "beampop",
+      "url": "https://github.com/Nagatani/beampop/releases/latest",
+      "repo": "https://github.com/Nagatani/beampop",
+      "language": "JavaScript",
+      "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ"
+    },
+    {
+      "name": "Letforge",
+      "url": "https://nagatani.github.io/Letforge/",
+      "repo": "https://github.com/Nagatani/Letforge",
+      "language": "TypeScript",
+      "description": "UI・アイコン・効果音が連動するデザインシステム環境。必要な分だけコピーできる CLI と統合ハブ付き"
+    },
+    {
+      "name": "image-editor",
+      "url": "https://nagatani.github.io/image-editor/",
+      "repo": "https://github.com/Nagatani/image-editor",
+      "language": "TypeScript",
+      "description": "ReactとRust/WebAssemblyで作った、ブラウザで動く画像編集ツール"
+    },
+    {
+      "name": "Caissa",
+      "url": "https://caissa.fly.dev/",
+      "repo": "https://github.com/Nagatani/Caissa",
+      "language": "Elixir",
+      "description": "Elixir / Phoenix で構築されたボードゲーム基盤"
+    },
+    {
+      "name": "Trellislet",
+      "url": "https://nagatani.github.io/Trellislet/",
+      "repo": "https://github.com/Nagatani/Trellislet",
+      "language": "TypeScript",
+      "description": "外部 UI ライブラリに依存しない、コピペで使える UI コンポーネント集（React / @layer CSS / Web Components）"
+    },
+    {
+      "name": "Glyphlet",
+      "url": "https://nagatani.github.io/Glyphlet/",
+      "repo": "https://github.com/Nagatani/Glyphlet",
+      "language": "TypeScript",
+      "description": "統一ルールで描いた SVG アイコン 108 種とイラスト 10 種。検索・カスタマイズ・コピーができるカタログアプリ付き"
+    },
+    {
+      "name": "Plucklet",
+      "url": "https://nagatani.github.io/Plucklet/",
+      "repo": "https://github.com/Nagatani/Plucklet",
+      "language": "TypeScript",
+      "description": "Web Audio API だけで UI 効果音を合成する、ゼロ依存の TypeScript モジュールとプレイグラウンド"
+    },
+    {
+      "name": "bare",
+      "url": "https://nagatani.github.io/bare/",
+      "repo": "https://github.com/Nagatani/bare",
+      "language": "Rust",
+      "description": "依存ゼロ、Rustだけで書いた最小限の静的サイトジェネレーター"
+    },
+    {
+      "name": "Mailpress",
+      "url": "https://mailpress.nagatani.app/",
+      "repo": "https://github.com/Nagatani/Mailpress",
+      "language": "TypeScript",
+      "description": "museのメールアドレスからエッセイ書かせたかったので作った"
+    },
+    {
+      "name": "ogp-peek",
+      "url": "https://ogp-peek.vercel.app/",
+      "repo": "https://github.com/Nagatani/ogp-peek",
+      "language": "JavaScript",
+      "description": "OGPをチェックするツール"
+    }
+  ]
+}

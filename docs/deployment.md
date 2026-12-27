@@ -9,6 +9,7 @@ Firebase Hosting（プロジェクト: `nagatani-profile`）で`dist/client`を�
 | --- | --- |
 | `master`へのpush | ビルド→型チェック→テスト→ Firebase Hostingへデプロイ |
 | `master`向けのPR | ビルド→型チェック→テスト（デプロイしない） |
+| 毎日5:17ごろ（日本時間） | ブログ・作品の情報を取得し直し、`master`と同じ手順でデプロイ |
 | 手動実行（workflow_dispatch） | `master`で実行した場合のみデプロイまで行う |
 
 ### ジョブの流れ
@@ -16,11 +17,21 @@ Firebase Hosting（プロジェクト: `nagatani-profile`）で`dist/client`を�
 1. リポジトリをチェックアウト
 2. `.node-version`のNode.jsをセットアップ（npmキャッシュあり）
 3. `npm ci`
-4. `npm run build`
-5. `npm run check`（`.routify/`を参照するため、ビルドの後に実行）
-6. `npm test`（失敗した場合はデプロイしない）
-7. シークレット`GCLOUD_SERVICE_KEY`を復号し、ランナーの一時ディレクトリにサービスアカウントキーとして保存（`master`のみ）
-8. `npx firebase-tools@15 deploy --only hosting`でデプロイ（`master`のみ）
+4. `npm run fetch`（ブログ・作品の情報を取得）
+5. `npm run build`
+6. `npm run check`（`.routify/`を参照するため、ビルドの後に実行）
+7. `npm test`（失敗した場合はデプロイしない）
+8. シークレット`GCLOUD_SERVICE_KEY`を復号し、ランナーの一時ディレクトリにサービスアカウントキーとして保存（`master`のみ）
+9. `npx firebase-tools@15 deploy --only hosting`でデプロイ（`master`のみ）
+
+### ブログと作品の自動更新
+
+取得した内容はデプロイに使うだけで、リポジトリの`portal.json`には書き戻しません。取得に失敗したときの動作は次のとおりです。
+
+- **定期実行**: デプロイせずに失敗として終了します。公開中の内容がそのまま残ります。
+- **それ以外**: 失敗した分だけリポジトリの`portal.json`の内容を使い、デプロイを続けます。
+
+公開リポジトリに60日間動きがないと、GitHubが定期実行を自動で止めます。その場合はActionsの画面から有効に戻してください。
 
 ### その他の設定
 

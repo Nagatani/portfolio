@@ -26,7 +26,6 @@
 <section class="portal">
   <h4>最近さわっているもの</h4>
   <ActivityList />
-  <p class="portal__more"><a href={$url("/timeline")}>これまでの活動を年表で見る</a></p>
 </section>
 
 <style lang="scss">

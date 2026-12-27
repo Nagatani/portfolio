@@ -1,6 +1,6 @@
 <script lang="ts">
   import books from "../data/books.json";
-  import { releaseLabel } from "../timeline";
+  import { releaseLabel } from "../release";
 </script>
 
 <ul class="book-list">

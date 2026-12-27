@@ -54,3 +54,17 @@ test('記事に title と description がある', () => {
 		assert.ok(description, `${name}: description がありません`);
 	}
 });
+
+test('作品の登録内容に、漏れや重複がない', () => {
+	const { projects } = JSON.parse(read(path.join(REPO, 'src/data/portal-sources.json')));
+	for (const { repo, name, url, description } of projects) {
+		// リポジトリが非公開の作品は repo を書かず、代わりに 3 つの項目を書く
+		if (!repo) assert.ok(name && url && description, `name、url、description が必要です: ${name ?? url}`);
+		if (url) assert.match(url, /^https:\/\//);
+	}
+	const portal = JSON.parse(read(path.join(REPO, 'src/data/portal.json')));
+	for (const key of ['name', 'url']) {
+		const values = portal.projects.map((project) => project[key]);
+		assert.deepEqual(values.filter((value, index) => values.indexOf(value) !== index), []);
+	}
+});

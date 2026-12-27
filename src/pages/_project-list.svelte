@@ -11,7 +11,7 @@
 </script>
 
 <ul class="project-list">
-  {#each projects as { name, url, repo, languages, description } (repo)}
+  {#each projects as { name, url, repo, languages, description } (url)}
   <li class="card">
     <div class="card__body">
       <!-- 中身を確かめてから実行するコマンドに見立てる -->
@@ -20,7 +20,11 @@
       <div class="project-list__languages"><LanguageBar {languages} /></div>
       <p class="project-list__run card__command">
         <span><a class="card__link" href={url}><span class="card__muted" aria-hidden="true">$ ./</span>{name}</a><span class="card__cursor" aria-hidden="true"></span></span>
+        {#if repo}
         <a class="card__sub-link" href={repo} aria-label={`${name}のソースコード（GitHub）`}>GitHub</a>
+        {:else}
+        <span>ソースは非公開</span>
+        {/if}
       </p>
     </div>
   </li>

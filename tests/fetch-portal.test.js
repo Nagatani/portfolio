@@ -1,7 +1,7 @@
 // ブログのフィードと GitHub の情報を、正しく変換・統合できることを確認する（通信はしない）
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collect, parseFeed, toActivity, toLanguages, toProject } from '../scripts/fetch-portal.mjs';
+import { collect, parseFeed, toActivity, toLanguages, toProject, toService } from '../scripts/fetch-portal.mjs';
 
 test('RSS を読み取り、日付を日本時間にする', () => {
 	const xml = `<rss><channel><title>Blog</title><link>https://example.com/</link>
@@ -37,7 +37,29 @@ test('作品は公開 URL を優先し、なければ GitHub にリンクする'
 	const customized = toProject({ ...repository, homepage: 'https://app.example.com/' }, { description: '上書き' });
 	assert.equal(customized.url, 'https://app.example.com/');
 	assert.equal(customized.description, '上書き');
+	assert.equal(toProject(repository, { url: 'https://example.com/demo/' }).url, 'https://example.com/demo/');
 	assert.equal(toProject({ ...repository, private: true }), null);
+});
+
+test('リポジトリが非公開の作品は、直接書いた情報だけで載せる', async () => {
+	const service = { name: 'app', url: 'https://app.example.com/', description: '説明' };
+	const expected = { ...service, repo: null, languages: [] };
+	assert.deepEqual(toService(service), expected);
+	assert.deepEqual(toService({ ...service, languages: { Rust: 3, CSS: 1 } }).languages, [
+		{ name: 'Rust', percent: 75 },
+		{ name: 'CSS', percent: 25 }
+	]);
+	assert.throws(() => toService({ ...service, url: 'http://app.example.com/' }), /https/);
+	assert.throws(() => toService({ ...service, description: '' }), /description/);
+
+	// GitHub には問い合わせず、書いた順に並べる
+	const { data, failures } = await collect(
+		{ feeds: [], projects: [service, { repo: 'me/a' }], activity: {} },
+		{ posts: [], projects: [], activity: [] },
+		{ loadProject: async ({ repo }) => ({ repo }), loadActivity: async () => [] }
+	);
+	assert.deepEqual(data.projects, [expected, { repo: 'me/a' }]);
+	assert.deepEqual(failures, []);
 });
 
 test('言語の割合を多い順にし、5 番目以降と 1% 未満を「その他」にまとめる', () => {

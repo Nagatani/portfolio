@@ -37,10 +37,10 @@
 .writing-list__meta {
   font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
   font-size: 0.75rem;
-  color: var(--dark-054);
+  color: var(--dark-060);
 }
 .writing-list__summary {
   font-size: 0.8rem;
-  color: var(--dark-054);
+  color: var(--dark-060);
 }
 </style>

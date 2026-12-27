@@ -40,13 +40,13 @@
   }
   time {
     flex-shrink: 0;
-    color: var(--dark-054);
+    color: var(--dark-060);
   }
 }
 .activity-list__description {
   margin: 0;
   font-family: 'BIZ UDPMincho', serif;
   font-size: 0.75rem;
-  color: var(--dark-054);
+  color: var(--dark-060);
 }
 </style>

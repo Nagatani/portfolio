@@ -68,7 +68,7 @@
     font-size: 0.75rem;
     margin: 0;
     padding: 0;
-    color: var(--dark-054);
+    color: var(--dark-060);
     overflow-wrap: anywhere;
   }
   p {
@@ -102,7 +102,7 @@
 }
 .card:hover .card__cursor,
 .card:has(.card__link:focus-visible) .card__cursor {
-  background: var(--dark-054);
+  background: var(--dark-060);
 }
 @media (prefers-reduced-motion: no-preference) {
   .card:hover .card__cursor,

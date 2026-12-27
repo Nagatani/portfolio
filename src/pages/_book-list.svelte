@@ -48,7 +48,7 @@
 .book-list__meta {
   font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
   font-size: 0.75rem;
-  color: var(--dark-054);
+  color: var(--dark-060);
 }
 .book-list__description {
   font-size: 0.8rem;

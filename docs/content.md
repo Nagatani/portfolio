@@ -63,7 +63,9 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 | --- | --- |
 | `feeds` | ブログのフィード（RSS 2.0またはAtom）。`name`が記事の横に表示される |
 | `feeds[].site` / `label` / `description` | トップページに表示する、ブログのURL・種類・説明 |
-| `projects` | 載せるGitHubリポジトリ。並び順がそのまま表示順になる |
+| `projects` | 載せる作品。並び順がそのまま表示順になり、トップページには先頭の6件が載る |
+| `projects[].repo` | GitHubの公開リポジトリ（`Nagatani/xxx`）。非公開のものは、下の「リポジトリが非公開の作品」の書き方にする |
+| `projects[].url` | GitHubに設定したWebサイトの代わりに開くURL（省略可） |
 | `projects[].description` | GitHubの説明文の代わりに表示する文（省略可） |
 | `activity.limit` | 「最近さわっているもの」に載せる件数 |
 | `activity.exclude` | 「最近さわっているもの」に載せないリポジトリ名 |
@@ -73,8 +75,29 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 
 作品のリンク先は、GitHubのリポジトリに設定したWebサイトのURLです。未設定ならリポジトリを開きます。
 言語の割合は、GitHubのLanguagesと同じ集計（ファイルのバイト数）です。5番目以降と1%未満の言語は「その他」にまとめます。
+
+### リポジトリが非公開の作品
+
+リポジトリは非公開でも、公開しているサービスは`repo`を書かずに登録します。GitHubには問い合わせず、書いた内容だけを表示します。
+カードの「GitHub」のリンクは「ソースは非公開」に変わります。
+
+```json
+{
+  "name": "サービス名",
+  "url": "https://example.com/",
+  "description": "何ができるサービスか",
+  "languages": { "TypeScript": 80, "CSS": 20 }
+}
+```
+
+- `name`、`url`（`https`のみ）、`description`は必須です。
+- `languages`は省略できます。言語ごとの量の比で割合を計算するので、合計は100でなくてもかまいません。`gh api repos/Nagatani/<リポジトリ名>/languages`の結果をそのまま貼ることもできます。
+- このファイルは公開リポジトリにあるため、公開したくないリポジトリ名やURLは書かないでください。
+
+### 反映する
+
 変更したら`npm run fetch`を実行し、更新された`portal.json`もコミットしてください。
-認証なしではGitHub APIを1時間に60回までしか使えず、1回の実行で約25回使います。繰り返し実行するときは、`GITHUB_TOKEN=$(gh auth token) npm run fetch`のようにトークンを渡してください。
+認証なしではGitHub APIを1時間に60回までしか使えず、1回の実行で約50回使います。繰り返し実行するときは、`GITHUB_TOKEN=$(gh auth token) npm run fetch`のようにトークンを渡してください。
 
 ## 書籍
 

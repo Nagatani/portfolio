@@ -70,7 +70,7 @@
 | `_empty-box-cat.svelte` | 404ページの、箱の中を探すサビねこと、横で見守るキジトラのアニメーション（SVGとCSSのみ） |
 | `_cat-face.svelte` | うちのねこ2匹（サビねことキジトラ）の顔。404ページとフッターで使用 |
 | `_module.svelte` | 全ページ共通レイアウト（ナビゲーションのリンク一覧を定義） |
-| `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image` / `related`を使用）。記事の右下に小さい名刺を重ね、その後に関連コンテンツを載せる |
+| `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image` / `related`を使用）。`wide`を付けると横幅を全部使う（`/projects`）。記事の右下に小さい名刺を重ね、その後に関連コンテンツを載せる |
 | `_related.svelte` | 記事の後に載せる関連コンテンツ（作品・書籍・ブログの新着・記事カード） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |

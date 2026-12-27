@@ -163,11 +163,11 @@
       "languages": [
         {
           "name": "Rust",
-          "percent": 96.5
+          "percent": 96.6
         },
         {
           "name": "JavaScript",
-          "percent": 2.7
+          "percent": 2.6
         },
         {
           "name": "その他",
@@ -431,6 +431,258 @@
         }
       ],
       "description": "OGPをチェックするツール"
+    },
+    {
+      "name": "wasm-exam-app",
+      "url": "https://github.com/Nagatani/wasm-exam-app",
+      "repo": "https://github.com/Nagatani/wasm-exam-app",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "percent": 92.6
+        },
+        {
+          "name": "JavaScript",
+          "percent": 2.3
+        },
+        {
+          "name": "CSS",
+          "percent": 2.1
+        },
+        {
+          "name": "Java",
+          "percent": 1.5
+        },
+        {
+          "name": "その他",
+          "percent": 1.5
+        }
+      ],
+      "description": "ブラウザで受験・採点するプログラミング試験／演習システム。C / Java / JavaScript / TypeScript / Python をブラウザ内（WebAssembly）で実行し、本採点は隔離した judge コンテナで行う自己ホスト型"
+    },
+    {
+      "name": "wood-cutting-optimizer",
+      "url": "https://nagatani.github.io/wood-cutting-optimizer/",
+      "repo": "https://github.com/Nagatani/wood-cutting-optimizer",
+      "languages": [
+        {
+          "name": "Rust",
+          "percent": 30
+        },
+        {
+          "name": "Python",
+          "percent": 25.3
+        },
+        {
+          "name": "TypeScript",
+          "percent": 22.6
+        },
+        {
+          "name": "Lean",
+          "percent": 9.5
+        },
+        {
+          "name": "その他",
+          "percent": 12.6
+        }
+      ],
+      "description": "木材をどう切り分ければ無駄が少ないかを計算する、Rust製・外部依存ゼロの最適化エンジン"
+    },
+    {
+      "name": "webnfc-vault",
+      "url": "https://nagatani.github.io/webnfc-vault/",
+      "repo": "https://github.com/Nagatani/webnfc-vault",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 59.9
+        },
+        {
+          "name": "HTML",
+          "percent": 28.8
+        },
+        {
+          "name": "CSS",
+          "percent": 11.3
+        }
+      ],
+      "description": "NFCタグを「物理鍵」にして、ブラウザだけでデータを暗号化・復号するデモ"
+    },
+    {
+      "name": "VoxPuppet",
+      "url": "https://github.com/Nagatani/VoxPuppet",
+      "repo": "https://github.com/Nagatani/VoxPuppet",
+      "languages": [
+        {
+          "name": "Rust",
+          "percent": 38
+        },
+        {
+          "name": "TypeScript",
+          "percent": 30.7
+        },
+        {
+          "name": "HTML",
+          "percent": 15.8
+        },
+        {
+          "name": "Python",
+          "percent": 10.7
+        },
+        {
+          "name": "その他",
+          "percent": 4.8
+        }
+      ],
+      "description": "声に合わせて口が動き、マウスを目で追う、OBS Studio連携のアバター配信ツール（Rust + Tauri v2）"
+    },
+    {
+      "name": "Visual-Bar-Timer",
+      "url": "https://github.com/Nagatani/Visual-Bar-Timer",
+      "repo": "https://github.com/Nagatani/Visual-Bar-Timer",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 72.1
+        },
+        {
+          "name": "CSS",
+          "percent": 18.4
+        },
+        {
+          "name": "HTML",
+          "percent": 8
+        },
+        {
+          "name": "Rust",
+          "percent": 1.6
+        }
+      ],
+      "description": "残り時間が目盛りで一目でわかる、20分割バーのタイマー。Web版とデスクトップ版（Tauri v2）がある"
+    },
+    {
+      "name": "university-attendance-app",
+      "url": "https://github.com/Nagatani/university-attendance-app",
+      "repo": "https://github.com/Nagatani/university-attendance-app",
+      "languages": [
+        {
+          "name": "Kotlin",
+          "percent": 100
+        }
+      ],
+      "description": "学生証をタッチするだけで講義の出席を記録できる、Androidタブレット向けアプリ"
+    },
+    {
+      "name": "kounatteta",
+      "url": "https://nagatani.github.io/kounatteta/",
+      "repo": "https://github.com/Nagatani/kounatteta",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 79.8
+        },
+        {
+          "name": "CSS",
+          "percent": 10.5
+        },
+        {
+          "name": "HTML",
+          "percent": 9.7
+        }
+      ],
+      "description": "状況図示を補助するツール"
+    },
+    {
+      "name": "Chiiin",
+      "url": "https://nagatani.github.io/Chiiin/",
+      "repo": "https://github.com/Nagatani/Chiiin",
+      "languages": [
+        {
+          "name": "CSS",
+          "percent": 37.9
+        },
+        {
+          "name": "JavaScript",
+          "percent": 36
+        },
+        {
+          "name": "HTML",
+          "percent": 26.1
+        }
+      ],
+      "description": "電子レンジのあたため時間を、ワット数に合わせて変換するツール。スマホのホーム画面にも追加できる"
+    },
+    {
+      "name": "thermal-receipt-printer",
+      "url": "https://github.com/Nagatani/thermal-receipt-printer",
+      "repo": "https://github.com/Nagatani/thermal-receipt-printer",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 71.8
+        },
+        {
+          "name": "HTML",
+          "percent": 13.4
+        },
+        {
+          "name": "CSS",
+          "percent": 10.4
+        },
+        {
+          "name": "PowerShell",
+          "percent": 4.4
+        }
+      ],
+      "description": "USB接続の感熱レシートプリンタへ、Webブラウザから直接印刷できるシステム"
+    },
+    {
+      "name": "voxnote",
+      "url": "https://github.com/Nagatani/voxnote",
+      "repo": "https://github.com/Nagatani/voxnote",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 100
+        }
+      ],
+      "description": "ボイスレコーダーの音声を取り込み、文字起こしと要約を自動で行うツール（Node.js + Gemini API）"
+    },
+    {
+      "name": "M5Tab5-SmartClock",
+      "url": "https://github.com/Nagatani/M5Tab5-SmartClock",
+      "repo": "https://github.com/Nagatani/M5Tab5-SmartClock",
+      "languages": [
+        {
+          "name": "C++",
+          "percent": 90.7
+        },
+        {
+          "name": "C",
+          "percent": 9.3
+        }
+      ],
+      "description": "M5Stack Tab5とLLM Moduleを組み合わせた、時計とニュースの端末"
+    },
+    {
+      "name": "vr180-player",
+      "url": "https://nagatani.github.io/vr180-player/",
+      "repo": "https://github.com/Nagatani/vr180-player",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "percent": 74
+        },
+        {
+          "name": "CSS",
+          "percent": 14
+        },
+        {
+          "name": "HTML",
+          "percent": 12
+        }
+      ],
+      "description": "VR180形式の動画再生をそれっぽく行う動画プレイヤー"
     }
   ],
   "activity": [
@@ -449,7 +701,7 @@
     {
       "name": "techbook-elixir-primer",
       "url": "https://github.com/Nagatani/techbook-elixir-primer",
-      "description": "",
+      "description": "執筆中『他言語経験者のためのElixir入門』",
       "date": "2026-12-27"
     },
     {
@@ -461,7 +713,7 @@
     {
       "name": "techbook-java-primer-support",
       "url": "https://github.com/Nagatani/techbook-java-primer-support",
-      "description": "",
+      "description": "『大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java』の履修者向けに、 「教科書のどこを読めばよいか」と「TA・講師にどう質問すればよいか」だけを案内するサポートアプリ",
       "date": "2026-12-26"
     },
     {

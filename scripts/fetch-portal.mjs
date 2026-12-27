@@ -88,15 +88,26 @@ export const toLanguages = (bytes) => {
 };
 
 /** GitHub API の応答を作品の情報に変換する。公開されていないものは null */
-export const toProject = (repository, { description, languages = {} } = {}) => {
+export const toProject = (repository, { url, description, languages = {} } = {}) => {
 	if (!repository || repository.private) return null;
 	return {
 		name: repository.name,
-		url: isHttps(repository.homepage) ? repository.homepage : repository.html_url,
+		url: url ?? (isHttps(repository.homepage) ? repository.homepage : repository.html_url),
 		repo: repository.html_url,
 		languages: toLanguages(languages),
 		description: description ?? repository.description ?? ''
 	};
+};
+
+/**
+ * portal-sources.json に直接書いた作品（リポジトリが非公開のサービスなど）を、作品の情報に変換する。
+ * languages は、GitHub の Languages API と同じ { 言語名: 量 } の形
+ */
+export const toService = ({ name, url, description, languages = {} }) => {
+	if (!name || !isHttps(url) || !description) {
+		throw new Error('repo のない作品には、name、url（https）、description が必要です');
+	}
+	return { name, url, repo: null, languages: toLanguages(languages), description };
 };
 
 /** GitHub API のリポジトリ一覧から、最近更新したものを新しい順に取り出す */
@@ -139,13 +150,13 @@ const requestGitHub = (pathname) => {
 	});
 };
 
-const fetchProject = async ({ repo, description }) => {
+const fetchProject = async ({ repo, url, description }) => {
 	const response = await requestGitHub(`/repos/${repo}`);
 	// 削除または非公開にしたものは、前回の内容を残さず一覧から外す
 	if (!response.ok) return null;
 	const languages = await requestGitHub(`/repos/${repo}/languages`);
 	if (!languages.ok) throw new Error(`HTTP ${languages.status}`);
-	return toProject(await response.json(), { description, languages: await languages.json() });
+	return toProject(await response.json(), { url, description, languages: await languages.json() });
 };
 
 const fetchActivity = async (options) => {
@@ -178,9 +189,9 @@ export const collect = async (sources, previous, { loadFeed, loadProject, loadAc
 		Promise.all(
 			sources.projects.map((project) =>
 				attempt(
-					project.repo,
-					() => loadProject(project),
-					() => previous.projects.find(({ repo }) => repo === `https://github.com/${project.repo}`)
+					project.repo ?? project.name,
+					() => (project.repo ? loadProject(project) : toService(project)),
+					() => project.repo && previous.projects.find(({ repo }) => repo === `https://github.com/${project.repo}`)
 				)
 			)
 		),

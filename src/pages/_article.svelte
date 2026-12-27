@@ -3,6 +3,8 @@
   export let title;
   export let description;
   export let cover_image = "";
+  /** 画面の横幅を全部使う（一覧のページ用） */
+  export let wide = false;
   /** 記事の後に載せるもの。省略すると何も載せない */
   export let related: ComponentProps<Related>["type"] | "" = "";
 
@@ -17,7 +19,7 @@
 
 
 <main id="main">
-<article class="post-card content-box">
+<article class="post-card content-box" class:post-card--wide={wide}>
 
   <header class="post-card__header" class:post-card__header--no-image={!cover_image}>
     <div class="post-title">
@@ -34,7 +36,7 @@
   </div>
 </article>
 <!-- 記事の右下に、少し重ねて置いた名刺 -->
-<section class="article-namecard" aria-label="名刺">
+<section class="article-namecard" class:article-namecard--wide={wide} aria-label="名刺">
   <NameCard small />
 </section>
 {#if related}
@@ -178,6 +180,30 @@
     position: static;
     padding-top: calc(var(--space) / 3);
     background: none;
+  }
+}
+
+/* 横幅を全部使うページ（1024px 以下では、どのページも横幅いっぱいになる） */
+@media screen and (min-width: 1025px) {
+  .post-card--wide {
+    width: calc(100% - 5rem);
+    max-width: none;
+
+    /* 写真は、縦に大きくなりすぎないように切り抜く */
+    .post-card__header {
+      aspect-ratio: auto;
+    }
+    .post-card__image {
+      aspect-ratio: auto;
+      height: min(45vh, 22rem);
+    }
+  }
+  .article-namecard--wide {
+    max-width: calc(100% - 5rem);
+
+    :global(.namecard) {
+      transform: translateX(1rem) rotate(-5deg);
+    }
   }
 }
 

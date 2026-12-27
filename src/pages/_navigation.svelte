@@ -3,24 +3,28 @@
   export let links;
 
   let open = false;
+  let trigger;
 
   const toggle = () => (open = !open);
   const close = () => (open = false);
 
   function onKeydown(e) {
-    if (open && e.key === 'Escape') close();
+    if (!open || e.key !== 'Escape') return;
+    close();
+    // 閉じるとメニューの中は選べなくなるため、開いたボタンに戻す
+    trigger.focus();
   }
 </script>
 
 <svelte:window on:keydown={onKeydown} />
 
-<nav class="navbar" class:navbar--open={open}>
+<header class="navbar" class:navbar--open={open}>
   <div class="logo-container">
     <a class="logo" href="/" on:click={close}>
       <span class="logo__text">
         @Nagatani
       </span>
-      <span class="logo__description">
+      <span class="logo__description" aria-hidden="true">
         $ echo 'Hello, World!!'
       </span>
     </a>
@@ -29,36 +33,41 @@
   <!-- メニューを開いている間、外側のクリックで閉じるための透明な面 -->
   <div class="menu-backdrop" aria-hidden="true" on:click={close}></div>
 
-  <!--
-    右上に角だけのぞいている紺色の紙。メニューはこの紙に「書かれて」いて、
-    開くと紙ごと左下へ滑り込んでくる。
-  -->
-  <div class="menu-paper">
-    <div id="global-menu" class="menu-inner" inert={!open}>
-      <h4>もう少し詳しいこと</h4>
-      <ul>
-        {#each links as [path, name]}
-        <li>
-          <a href={path} class:active={$isActive(path)} on:click={close}>{name}</a>
-        </li>
-        {/each}
-      </ul>
-    </div>
-  </div>
-
+  <nav aria-label="メインメニュー">
+  <!-- 開いたあと、Tab キーでそのままメニューへ進めるよう、メニューより先に置く -->
   <button
     class="menu-trigger"
     type="button"
     aria-expanded={open}
     aria-controls="global-menu"
-    aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
+    aria-label="メニュー"
+    bind:this={trigger}
     on:click={toggle}
   >
     <span></span>
     <span></span>
     <span></span>
   </button>
-</nav>
+
+  <!--
+    右上に角だけのぞいている紺色の紙。メニューはこの紙に「書かれて」いて、
+    開くと紙ごと左下へ滑り込んでくる。
+  -->
+  <div class="menu-paper">
+    <div id="global-menu" class="menu-inner" inert={!open}>
+      <p class="menu-inner__title">もう少し詳しいこと</p>
+      <ul>
+        {#each links as [path, name]}
+        <li>
+          <a href={path} class:active={$isActive(path)} aria-current={$isActive(path) ? 'page' : undefined} on:click={close}>{name}</a>
+        </li>
+        {/each}
+      </ul>
+    </div>
+  </div>
+
+  </nav>
+</header>
 
 <style>
 .navbar {
@@ -234,7 +243,7 @@
   transition: visibility 0s .45s;
   font-family: 'BIZ UDPMincho', serif;
 
-  h4 {
+  .menu-inner__title {
     color: var(--light-070);
     font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
     font-size: 1rem;
@@ -265,6 +274,7 @@
 
     &::before {
       content: "→ ";
+      content: "→ " / "";
       color: var(--light-030);
     }
 
@@ -351,7 +361,7 @@
   .menu-inner {
     font-size: min(5vw, 24px);
 
-    h4 {
+    .menu-inner__title {
       font-size: .9em;
     }
     li {

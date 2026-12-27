@@ -59,6 +59,4 @@ description: "プライバシーポリシー"
 ナガタニ ヒデヒロ（Hidehiro Nagatani）  
 メール: [hey@nagatani.me](mailto:hey@nagatani.me)
 
-<br>
-
 制定日: 2026年10月26日

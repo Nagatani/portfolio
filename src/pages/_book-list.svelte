@@ -1,12 +1,15 @@
 <script lang="ts">
   import books from "../data/books.json";
   import { releaseLabel } from "../release";
+
+  // 書名の見出しの段階。置く場所の見出しに合わせる
+  export let heading: "h2" | "h3" = "h2";
 </script>
 
 <ul class="book-list">
   {#each books as { title, description, released, links } (title)}
   <li>
-    <p class="book-list__title">{title}</p>
+    <svelte:element this={heading} class="book-list__title">{title}</svelte:element>
     <p class="book-list__meta">
       {#if released}<time datetime={released}>{released}</time>{/if}
       {releaseLabel(released)}
@@ -37,6 +40,9 @@
   }
 }
 .book-list__title {
+  margin: 0;
+  font-size: 1em;
+  line-height: inherit;
   color: var(--title-color);
 }
 .book-list__meta {

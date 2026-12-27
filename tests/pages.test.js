@@ -62,7 +62,7 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		const html = await render('/');
 		assert.equal(textOf(html, 'title'), SITE_TITLE);
 		assert.equal(textOf(html, 'main')?.includes('猫のように生きたい'), true);
-		assert.match(html, /<nav class="navbar/);
+		assert.match(html, /<header class="navbar/);
 		assert.match(html, /<ul class="activity-list/);
 		assert.match(html, /<p class="activity-list__description/);
 		assert.doesNotMatch(html, /<main id="static-content"/);
@@ -78,8 +78,8 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 			const html = await render(url);
 			assert.equal(textOf(html, 'title'), `${title} - ${SITE_TITLE}`);
 			assert.equal(textOf(html, 'h1'), title);
-			assert.equal(textOf(html, 'h2'), description);
-			assert.match(html, /<nav class="navbar/);
+			assert.equal(textOf(html.slice(html.indexOf('post-title__description') - 10), 'p'), description);
+			assert.match(html, /<header class="navbar/);
 		});
 	}
 

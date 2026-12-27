@@ -104,9 +104,18 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 - 色・余白・幅などのデザイントークンは`src/style/variables.css`のCSSカスタムプロパティで管理しています。
 - グローバルスタイル（`src/style/index.css`）は`src/main.ts`でimportしています。
 - カードの見た目とマウスを乗せたときの動きは`src/style/card.css`にまとめ、ブログへのリンク・作品・記事のカードで共有しています。
-- カードの文字はコマンドに見立てています。記事は`cat`と`echo`、ブログは`curl -I`で確かめて`open`、作品は`file`で確かめて実行、という流れです。プロンプトなどの飾りには`aria-hidden`を付け、読み上げられないようにします。
+- カードの文字はコマンドに見立てています。記事は`cat`と`echo`、ブログは`curl -I`で確かめて`open`、作品は`file`で確かめて実行、という流れです。プロンプトなどの飾りには`aria-hidden`を付け、読み上げられないようにします。CSSの`content`で足す飾りは、`content: "→ " / ""`のように、読み上げる文字を空にします。
 - コンポーネント固有のスタイルは各`.svelte`ファイル内の`<style>`に、標準のCSSで書きます。入れ子は使えますが、Sassの`&__name`のような書き方と`//`のコメントは使えません。
 - フォントは`index.html`でGoogle Fonts（Azeret Mono / BIZ UDGothic / BIZ UDPMincho）を読み込んでいます。
+
+## 見出しと読み上げ
+
+- 見出しは文字の大きさではなく、内容の段階で選びます。`h1`はページに1つだけで、記事の本文は`##`から始め、段階を飛ばしません。
+- 余白のために`<br>`を入れず、CSSで調整します。
+- 内容を伝える画像には`alt`に説明を書き、飾りの画像は`alt=""`にします。記事のカバーとカードの写真は飾りとして扱っています。
+- 見た目の文字だけでは区別できないリンク（XとGitHubの`@Nagatani`など）には、`aria-label`で名前を付けます。
+
+`tests/accessibility.test.js`が、見出しの順序や名前のないリンクなどを確認します。
 
 ## LLMに読ませる概要
 
@@ -155,6 +164,8 @@ node scripts/generate-ogp.mjs public/images/tome.webp public/images/ogp.jpg
 | `npm run image -- <元画像> <出力先.webp> <最大幅px>` | 指定した幅で1枚出力（元画像より大きくはしません） |
 
 元画像（カメラやUnsplashのJPEGなど）はリポジトリに置かず、変換後のWebPだけをコミットします。
+
+Unsplashの写真は、クレジットの表示が不要なので載せていません。出典を後から確かめられるよう、ファイル名に撮影者名と写真のIDを残します（`<撮影者>-<ID>-unsplash`）。
 
 ### 画像ごとのサイズの目安
 

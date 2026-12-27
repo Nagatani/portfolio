@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { focusHeading } from "../router";
   import Navigation from "./_navigation.svelte";
   const links = [
     ['/writing', '書いたもの'],
@@ -11,5 +12,6 @@
   ]
 </script>
 
+<a class="skip-link" href="#main" on:click|preventDefault={() => focusHeading()}>本文へ移動</a>
 <Navigation links={ links } />
 <slot/>

@@ -1,15 +1,15 @@
 
 
-<div class="top-hero">
-  <div class="top-hero__brand">
+<section class="top-hero">
+  <h1 class="top-hero__brand">
     猫のように生きたい
-  </div>
-  <div class="scroll-down-container">
+  </h1>
+  <div class="scroll-down-container" aria-hidden="true">
     <div class="chevron"></div>
     <div class="chevron"></div>
     <div class="chevron"></div>
   </div>
-</div>
+</section>
 
 <style>
 
@@ -79,6 +79,8 @@
   flex: 1;
   text-align: center;
   color: var(--bg-color);
+  margin: 0;
+  line-height: 1.5;
   font-size: 2.8rem;
   writing-mode: vertical-rl;
   letter-spacing: 0.05em;
@@ -103,6 +105,17 @@
   100% {
     opacity: 0;
     transform: translateY(55px) scale3d(0.5, 0.5, 0.5);
+  }
+}
+
+/* 動きを減らす設定では、矢印を1つだけ止めて表示する */
+@media (prefers-reduced-motion: reduce) {
+  .top-hero .scroll-down-container .chevron {
+    animation: none;
+  }
+  .top-hero .scroll-down-container .chevron:first-child {
+    opacity: 1;
+    transform: translateY(30px);
   }
 }
 

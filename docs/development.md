@@ -45,12 +45,11 @@ npm test
 | `tests/release.test.js` | 書籍の表示が、発売日の前後で切り替わること |
 | `tests/llms-text.test.js` | LLM向けの概要が正しく出力され、連絡先や料金を含まないこと |
 | `tests/navigation.test.js` | リンク・戻る・進む・再読み込みでのページの切り替えと、スクロール位置 |
+| `tests/accessibility.test.js` | 見出しの順序、リンクや画像の名前、キーボードでの操作（本文へ移動、メニューの開閉、ページ移動後の位置） |
 | `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
 
 記事を追加すると、自動的にテストの対象になります。
-Chromeが見つからない場合、`pages.test.js`と`navigation.test.js`はスキップされます（CIでは失敗になります）。標準以外の場所にある場合は、環境変数`CHROME_PATH`で指定してください。
-
-メニューの開閉は、テストの対象外です。
+Chromeが見つからない場合、`pages.test.js`・`navigation.test.js`・`accessibility.test.js`はスキップされます（CIでは失敗になります）。標準以外の場所にある場合は、環境変数`CHROME_PATH`で指定してください。
 
 ## 本番と同じ状態で確認する
 

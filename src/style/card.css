@@ -1,5 +1,5 @@
 /* トップページなどで使う、紙のカード。
-   カード自体を <a class="card"> にするか、中のリンクに card__link を付けると、カード全体を押せる */
+   中のリンクに card__link を付けると、カード全体を押せる */
 .card {
   position: relative;
   display: flex;
@@ -19,6 +19,15 @@
     transform: translateY(-5px);
     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.5);
     opacity: .8;
+  }
+
+  /* キーボードで選んだときは、リンクの文字ではなくカード全体を囲む */
+  &:has(.card__link:focus-visible) {
+    outline: 2px solid var(--link-color);
+    outline-offset: 4px;
+  }
+  .card__link:focus-visible {
+    outline: none;
   }
 
   /* カードごと薄くなるので、中のリンクは重ねて薄くしない */
@@ -52,8 +61,8 @@
   flex-direction: column;
   gap: .5rem;
 
+  h2,
   h3,
-  h4,
   p {
     font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
     font-size: 0.75rem;

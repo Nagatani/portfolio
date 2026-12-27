@@ -41,9 +41,15 @@
     }
   }
 }
-@media screen and (max-width: 650px) {
+/* 縦書きは画面が低いほど列が増えて横幅を取るため、収まらない大きさでは横書きにする。
+   文章を増やしたときは、横スクロールが出ないか確かめて条件を見直す */
+@media screen and (max-width: 720px),
+  screen and (max-width: 900px) and (max-height: 874px),
+  screen and (max-width: 1250px) and (max-height: 749px),
+  screen and (max-height: 599px) {
   .lead {
     height: auto;
+    max-width: var(--content-width);
     writing-mode: horizontal-tb;
     padding: calc(var(--space) * 2) calc(var(--space) / 2);
     h3 {

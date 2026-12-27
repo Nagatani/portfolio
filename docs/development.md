@@ -51,6 +51,7 @@ npm test
 | `tests/content.test.js` | サイト内のリンク先と画像があること、記事に`title`と`description`があること |
 | `tests/fetch-portal.test.js` | ブログと作品の情報を正しく変換できること、取得に失敗しても前回の内容が残ること（通信はしない） |
 | `tests/release.test.js` | 書籍の表示が、発売日の前後で切り替わること |
+| `tests/llms-text.test.js` | LLM向けの概要が正しく出力され、連絡先や料金を含まないこと |
 | `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
 
 記事を追加すると、自動的にテストの対象になります。

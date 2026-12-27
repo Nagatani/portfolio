@@ -105,6 +105,18 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 - コンポーネント固有のスタイルは各`.svelte`ファイル内の`<style lang="scss">`に書きます。
 - フォントは`index.html`でGoogle Fonts（Azeret Mono / BIZ UDGothic / BIZ UDPMincho）を読み込んでいます。
 
+## LLMに読ませる概要
+
+LLMの多くはJavaScriptを実行しないため、サイトの画面を読めません。代わりに短い概要を用意し、次の2か所に同じ内容を出力しています。
+
+- `/llms.txt`（Markdown）
+- `index.html`の本文（HTML）。どのURLでも同じ`index.html`が返るため、JavaScriptなしではどのページでもこの概要が見えます。通常の画面では、表示する前に取り除きます
+
+文章は`src/data/llms.json`で編集します。書籍・作品・ブログの一覧は、サイトと同じデータからビルド時に作ります（`scripts/llms-text.mjs`）。
+詳しい内容は人がサイトで見る方針なので、リンク先はサイト内のページだけにしています。メールアドレス、料金、依頼時の項目、SNSのアカウントは載せません（テストでも確認しています）。
+
+ブラウザーを操作するAIなど、JavaScriptを実行する相手には、通常の画面が見えます。
+
 ## SNSで共有したときの表示（OGP）
 
 `index.html`にサイト共通のOGP（タイトル、説明文、画像）を設定しています。

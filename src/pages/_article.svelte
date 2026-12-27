@@ -130,7 +130,10 @@
 
 .post-card__image {
   display: block;
-  min-width: 100%;
+  width: 100%;
+  /* 読み込む前から高さを確保し、本文やスクロール位置がずれないようにする */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 /* カバー画像のないページ（プライバシーポリシーなど）はタイトルだけを表示する */

@@ -7,17 +7,35 @@
   overflow: hidden;
   margin: 0;
   text-decoration: none;
-  box-shadow: 0 .1rem 1rem rgba(0, 0, 0, 0.1);
-  border-radius: 1em;
-  background: linear-gradient(to bottom, #FFFFFF, #ECE9E6);
-  transition: opacity .2s;
+  /* 紙の色。上から、紙の繊維のざらつき、左上からの光、地の色 */
+  background:
+    url("/images/paper-grain.svg"),
+    linear-gradient(155deg, rgba(255, 255, 255, .55), transparent 45%, rgba(120, 92, 50, .07));
+  background-color: #f7f1e4;
+  /* 切った紙の角と、紙の厚み、机に落ちる影 */
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(120, 95, 55, .13),
+    0 1px 2px rgba(70, 55, 35, .28),
+    0 4px 10px rgba(70, 55, 35, .14);
+  transition:
+    opacity .2s,
+    rotate .5s linear,
+    translate .5s linear,
+    transform .5s linear,
+    box-shadow .5s linear;
 
   &:hover {
     transition:
+      rotate .5s linear,
+      translate .5s linear,
       transform 0.5s linear,
       box-shadow 0.5s linear;
     transform: translateY(-5px);
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.5);
+    box-shadow:
+      inset 0 0 0 1px rgba(120, 95, 55, .13),
+      0 1px 2px rgba(70, 55, 35, .1),
+      0 .5rem 1rem rgba(0, 0, 0, 0.5);
     opacity: .8;
   }
 
@@ -51,6 +69,32 @@
   .card__sub-link {
     position: relative;
     z-index: 1;
+  }
+}
+
+/* 手で並べたように、1枚ずつ少しだけ傾ける。手に取る（マウスを乗せる、キーボードで選ぶ）とまっすぐになる。
+   random() に対応していないブラウザでは、決まった角度を順に使う */
+.card:not(:hover, :has(.card__link:focus-visible)) {
+  rotate: -.7deg;
+
+  &:nth-child(3n + 2) { rotate: .9deg; }
+  &:nth-child(3n) { rotate: -.4deg; }
+  &:nth-child(4n) { rotate: 1.2deg; }
+}
+@supports (rotate: random(-1deg, 1deg)) {
+  .card {
+    /* 紙の色も、1枚ずつわずかに変える */
+    background-color: oklch(random(95.5%, 97.5%) random(.012, .022) random(80, 92));
+  }
+  .card:not(:hover, :has(.card__link:focus-visible)):nth-child(n) {
+    rotate: random(-1.5deg, 1.5deg);
+    translate: random(-3px, 3px) random(-4px, 4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:hover {
+    transition: none;
   }
 }
 

@@ -29,9 +29,17 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap" rel="stylesheet">
+	<!-- JavaScript を実行しない環境や LLM に向けた概要。通常の画面では一瞬も見えないよう、先に隠す -->
+	<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM向けの概要">
+	<script>document.documentElement.classList.add('js');</script>
+	<style>
+		.js #static-content { display: none; }
+		#static-content { max-width: 860px; margin: 0 auto; padding: 2rem 1rem; }
+	</style>
 	<script type='module' src='/src/main.ts'></script>
 </head>
 
 <body>
+	<!--static-content-->
 </body>
 </html>

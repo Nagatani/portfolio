@@ -28,7 +28,7 @@
 ├── svelte.config.js            # Svelte 設定（preprocess、mdsvex）
 ├── tsconfig.json
 ├── dist/client/                # ビルド出力先 ※gitignore
-├── scripts/                    # ブログ・作品情報の取得（fetch-portal.mjs）、画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
+├── scripts/                    # ブログ・作品情報の取得（fetch-portal.mjs）、LLM 向けの概要の生成（llms-text.mjs）、画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
 ├── tests/                      # node:test によるテスト（development.md を参照）
 ├── vendor/cheerio-shim/        # Routify 用の cheerio の最小代替（脆弱性のある依存を避けるため）
 ├── public/                     # 静的ファイル（ビルド時にそのまま dist/client へコピー）
@@ -37,7 +37,7 @@
 └── src/
     ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
     ├── App.svelte              # Routify の Router
-    ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）
+    ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）、LLM 向けの概要（llms.json）
     ├── release.ts              # 書籍の発売状況（執筆中・発売予定・発売）の表示
     ├── pages/                  # ルーティング対象（下記参照）
     └── style/                  # グローバル SCSS（index.scss から各パーシャルを @use）

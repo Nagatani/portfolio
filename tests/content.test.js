@@ -18,8 +18,11 @@ const internalPaths = (file) => {
 	return [...matches].map(([, value]) => value.replace(/[?#].*$/, ''));
 };
 
+// ビルド時に作られるファイル（中身は llms-text.test.js で確認する）
+const generated = new Set(['/llms.txt']);
+
 const exists = (target) => {
-	if (urls.has(target)) return true;
+	if (urls.has(target) || generated.has(target)) return true;
 	// 画像などは public/ から、/src/main.ts のようなエントリはリポジトリ直下から配信される
 	return ['public', '.'].some((dir) =>
 		fs.statSync(path.join(REPO, dir, target), { throwIfNoEntry: false })?.isFile()

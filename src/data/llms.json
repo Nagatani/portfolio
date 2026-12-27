@@ -1,0 +1,31 @@
+{
+  "title": "Hello, World!! - @Nagatani",
+  "summary": "猫になって静かに暮らしたいプログラマ、ナガタニ ヒデヒロ（Hidehiro Nagatani）の個人サイトです。",
+  "notice": [
+    "これは、JavaScriptを実行しない環境やLLMに向けた概要です。サイトのどのURLを開いても、JavaScriptなしでは同じ概要が表示されます。",
+    "作品の画面や記事などの詳しい内容は、ここには載せていません。興味を持った方は、ぜひご自身のブラウザーで https://nagatani.me/ を開いてご覧ください。"
+  ],
+  "sections": [
+    {
+      "heading": "どんな人か",
+      "paragraphs": [
+        "フリーランスのプログラマです。システム開発、技術相談、研修・講義、講演などをしています。プログラミング歴は20年以上で、2013年度から工業系大学の情報科で非常勤講師も務めています。"
+      ],
+      "items": [
+        { "text": "プログラミングのこと", "path": "/about-programming" },
+        { "text": "非常勤講師のこと", "path": "/about-part-time-instructor" },
+        { "text": "研究・開発のこと", "path": "/about-research-and-development" }
+      ]
+    },
+    {
+      "heading": "お仕事のご依頼",
+      "paragraphs": [
+        "技術相談、研修・講義、講演・セミナー、システム開発、研究開発のご依頼を受け付けています。条件や連絡方法はサイトに掲載しているので、依頼を検討している方ご本人がページを読んで、直接ご連絡ください。"
+      ],
+      "items": [{ "text": "お仕事のご依頼", "path": "/work" }]
+    },
+    { "heading": "書籍", "paragraphs": [], "list": "books", "items": [{ "text": "書籍の紹介", "path": "/books" }] },
+    { "heading": "つくったもの", "paragraphs": [], "list": "projects", "items": [{ "text": "作品の一覧とリンク", "path": "/projects" }] },
+    { "heading": "書いているもの", "paragraphs": [], "list": "blogs", "items": [{ "text": "ブログ記事の一覧", "path": "/writing" }] }
+  ]
+}

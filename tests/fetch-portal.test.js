@@ -1,7 +1,7 @@
 // ブログのフィードと GitHub の情報を、正しく変換・統合できることを確認する（通信はしない）
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collect, parseFeed, toActivity, toProject } from '../scripts/fetch-portal.mjs';
+import { collect, parseFeed, toActivity, toLanguages, toProject } from '../scripts/fetch-portal.mjs';
 
 test('RSS を読み取り、日付を日本時間にする', () => {
 	const xml = `<rss><channel><title>Blog</title><link>https://example.com/</link>
@@ -30,14 +30,30 @@ test('記事がないフィードや、https 以外のリンクはエラーに�
 });
 
 test('作品は公開 URL を優先し、なければ GitHub にリンクする', () => {
-	const repository = { name: 'app', html_url: 'https://github.com/me/app', homepage: '', language: null, description: '説明' };
+	const repository = { name: 'app', html_url: 'https://github.com/me/app', homepage: '', description: '説明' };
 	assert.deepEqual(toProject(repository), {
-		name: 'app', url: 'https://github.com/me/app', repo: 'https://github.com/me/app', language: '', description: '説明'
+		name: 'app', url: 'https://github.com/me/app', repo: 'https://github.com/me/app', languages: [], description: '説明'
 	});
 	const customized = toProject({ ...repository, homepage: 'https://app.example.com/' }, { description: '上書き' });
 	assert.equal(customized.url, 'https://app.example.com/');
 	assert.equal(customized.description, '上書き');
 	assert.equal(toProject({ ...repository, private: true }), null);
+});
+
+test('言語の割合を多い順にし、5 番目以降と 1% 未満を「その他」にまとめる', () => {
+	assert.deepEqual(toLanguages({ CSS: 100, TypeScript: 500, HTML: 95, Rust: 300, Shell: 5 }), [
+		{ name: 'TypeScript', percent: 50 },
+		{ name: 'Rust', percent: 30 },
+		{ name: 'CSS', percent: 10 },
+		{ name: 'HTML', percent: 9.5 },
+		{ name: 'その他', percent: 0.5 }
+	]);
+	assert.deepEqual(toLanguages({ Rust: 995, HTML: 5 }), [
+		{ name: 'Rust', percent: 99.5 },
+		{ name: 'その他', percent: 0.5 }
+	]);
+	assert.deepEqual(toLanguages({ Rust: 10 }), [{ name: 'Rust', percent: 100 }]);
+	assert.deepEqual(toLanguages({}), []);
 });
 
 test('最近の活動は、対象外のものを除いて更新の新しい順に並べる', () => {

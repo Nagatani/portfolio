@@ -1,5 +1,6 @@
 <script lang="ts">
   import portal from "../data/portal.json";
+  import LanguageBar from "./_language-bar.svelte";
 
   // 表示する件数。省略するとすべて表示する
   export let limit = Infinity;
@@ -8,12 +9,12 @@
 </script>
 
 <ul class="project-list">
-  {#each projects as { name, url, repo, language, description } (repo)}
+  {#each projects as { name, url, repo, languages, description } (repo)}
   <li>
     <a class="project-list__name" href={url}>{name}</a>
     <p class="project-list__description">{description}</p>
+    <div class="project-list__languages"><LanguageBar {languages} /></div>
     <p class="project-list__meta">
-      <span>{language}</span>
       <a href={repo} aria-label={`${name}のソースコード（GitHub）`}>GitHub</a>
     </p>
   </li>
@@ -43,7 +44,7 @@
     margin: 0;
   }
   // 説明の長さが違っても、カードの下端に揃える
-  li > p:last-child {
+  &__languages {
     margin-top: auto;
   }
   &__name,
@@ -59,7 +60,7 @@
   }
   &__meta {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     font-size: 0.75rem;
     color: var(--dark-054);
   }

@@ -105,7 +105,12 @@ export const toActivity = (repositories, { limit, exclude }) =>
 		.filter(({ name, fork, archived, private: hidden }) => !fork && !archived && !hidden && !exclude.includes(name))
 		.sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
 		.slice(0, limit)
-		.map(({ name, html_url, pushed_at }) => ({ name, url: html_url, date: toDate(pushed_at) }));
+		.map(({ name, html_url, description, pushed_at }) => ({
+			name,
+			url: html_url,
+			description: description ?? '',
+			date: toDate(pushed_at)
+		}));
 
 const request = async (url, headers = {}, attempts = 3) => {
 	for (let attempt = 1; ; attempt++) {

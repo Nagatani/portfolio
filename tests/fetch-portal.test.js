@@ -63,7 +63,7 @@ test('最近の活動は、対象外のものを除いて更新の新しい順�
 	const activity = toActivity(
 		[
 			repository('older', '10'),
-			repository('newest', '20'),
+			repository('newest', '20', { description: '説明' }),
 			repository('excluded', '21'),
 			repository('fork', '22', { fork: true }),
 			repository('archived', '23', { archived: true }),
@@ -73,8 +73,8 @@ test('最近の活動は、対象外のものを除いて更新の新しい順�
 		{ limit: 2, exclude: ['excluded'] }
 	);
 	assert.deepEqual(activity, [
-		{ name: 'newest', url: 'https://github.com/me/newest', date: '2026-12-20' },
-		{ name: 'older', url: 'https://github.com/me/older', date: '2026-12-10' }
+		{ name: 'newest', url: 'https://github.com/me/newest', description: '説明', date: '2026-12-20' },
+		{ name: 'older', url: 'https://github.com/me/older', description: '', date: '2026-12-10' }
 	]);
 });
 

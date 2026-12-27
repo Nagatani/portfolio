@@ -437,41 +437,49 @@
     {
       "name": "wasm-exam-app",
       "url": "https://github.com/Nagatani/wasm-exam-app",
+      "description": "ブラウザで受験・採点するプログラミング試験／演習システム。C / Java / JavaScript / TypeScript / Python をブラウザ内（WebAssembly）で実行し、本採点は隔離した judge コンテナで行う自己ホスト型",
       "date": "2026-12-27"
     },
     {
       "name": "Demitasse",
       "url": "https://github.com/Nagatani/Demitasse",
+      "description": "Lightweight WebAssembly-based Java 25 subset compiler and stack-machine VM for browsers",
       "date": "2026-12-27"
     },
     {
       "name": "techbook-elixir-primer",
       "url": "https://github.com/Nagatani/techbook-elixir-primer",
+      "description": "",
       "date": "2026-12-27"
     },
     {
       "name": "techbook-java-primer",
       "url": "https://github.com/Nagatani/techbook-java-primer",
+      "description": "『大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java』書籍サポートリポジトリ",
       "date": "2026-12-26"
     },
     {
       "name": "techbook-java-primer-support",
       "url": "https://github.com/Nagatani/techbook-java-primer-support",
+      "description": "",
       "date": "2026-12-26"
     },
     {
       "name": "image-editor",
       "url": "https://github.com/Nagatani/image-editor",
+      "description": "Browser-based image editor built with React and Rust/WebAssembly",
       "date": "2026-12-26"
     },
     {
       "name": "beampop",
       "url": "https://github.com/Nagatani/beampop",
+      "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ（LAN 内で完結・クラウド不要） / Transparent live-reaction overlay for lectures, built with Tauri v2 + Elixir",
       "date": "2026-12-26"
     },
     {
       "name": "Letforge",
       "url": "https://github.com/Nagatani/Letforge",
+      "description": "UI・アイコン・効果音が連動するデザインシステム環境。必要な分だけコピーできる CLI と統合ハブ付き",
       "date": "2026-12-26"
     }
   ]

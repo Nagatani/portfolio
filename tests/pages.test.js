@@ -90,6 +90,7 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		assert.equal(textOf(html, 'main')?.includes('猫のように生きたい'), true);
 		assert.match(html, /<nav class="navbar/);
 		assert.match(html, /<ul class="activity-list/);
+		assert.match(html, /<p class="activity-list__description/);
 		assert.doesNotMatch(html, /<main id="static-content"/);
 		for (const { site, description } of sources.feeds) {
 			assert.ok(html.includes(`href="${site}"`), `${site} へのリンクがありません`);

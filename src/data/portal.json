@@ -163,7 +163,7 @@
       "languages": [
         {
           "name": "Rust",
-          "percent": 96.6
+          "percent": 96.7
         },
         {
           "name": "JavaScript",
@@ -171,7 +171,7 @@
         },
         {
           "name": "その他",
-          "percent": 0.8
+          "percent": 0.7
         }
       ],
       "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM"
@@ -307,6 +307,34 @@
         }
       ],
       "description": "Elixir / Phoenix で構築されたボードゲーム基盤"
+    },
+    {
+      "name": "Kotonal",
+      "url": "https://kotonal.app/",
+      "repo": null,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "percent": 91.7
+        },
+        {
+          "name": "Lean",
+          "percent": 3.7
+        },
+        {
+          "name": "JavaScript",
+          "percent": 3
+        },
+        {
+          "name": "CSS",
+          "percent": 1.4
+        },
+        {
+          "name": "その他",
+          "percent": 0.2
+        }
+      ],
+      "description": "10種類の占いを生年月日から一度に調べ、結果を同じ5つの軸にそろえて、共通する傾向を見つけられるWebサービス"
     },
     {
       "name": "Trellislet",

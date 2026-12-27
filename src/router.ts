@@ -1,7 +1,7 @@
 // src/pages/ のファイル名をそのまま URL にする、小さなルーター
 import { tick } from 'svelte';
 import type { Component } from 'svelte';
-import { derived, writable } from 'svelte/store';
+import { derived, get, writable } from 'svelte/store';
 import NotFound from './pages/[...404].svelte';
 
 type Page = { path: string; component: Component };
@@ -52,6 +52,13 @@ const savePositions = () => {
 
 let latest = 0;
 
+/** ページが変わったことが読み上げソフトに伝わり、Tab キーでも本文から進めるように、見出しを選ぶ */
+export const focusHeading = (options?: FocusOptions) => {
+	const heading = document.querySelector('h1');
+	heading?.setAttribute('tabindex', '-1');
+	heading?.focus(options);
+};
+
 /** 今の URL のページを読み込んで表示する。読み込みが終わるまでは前のページを残す */
 const show = async (scrollTop: number) => {
 	const turn = ++latest;
@@ -60,9 +67,11 @@ const show = async (scrollTop: number) => {
 	const component = load ? (await load()).default : NotFound;
 	// 読み込み中に別のページへ移動していたら、何もしない
 	if (turn !== latest) return;
+	const moved = get(current) !== null;
 	current.set({ path, component });
 	await tick();
 	scrollTo({ top: scrollTop, behavior: 'instant' });
+	if (moved) focusHeading({ preventScroll: true });
 };
 
 const onClick = (event: MouseEvent) => {

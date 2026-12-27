@@ -12,23 +12,27 @@
 </script>
 
 
-<div class="post-card content-box">
+<main id="main">
+<article class="post-card content-box">
 
-  <div class="post-card__header" class:post-card__header--no-image={!cover_image}>
+  <header class="post-card__header" class:post-card__header--no-image={!cover_image}>
     <div class="post-title">
-      <h1 class="post-title__text">{ title }</h1>
-      <h2>{ description }</h2>
+      <h1 class="post-title__text" lang="en">{ title }</h1>
+      <p class="post-title__description">{ description }</p>
     </div>
     {#if cover_image}
-    <img alt="Cover_image" class="post-card__image" src="{ cover_image }" fetchpriority="high" />
+    <img alt="" class="post-card__image" src="{ cover_image }" fetchpriority="high" />
     {/if}
-  </div>
+  </header>
 
   <div class="post-card__content">
     <slot />
   </div>
-</div>
-<NameCard />
+</article>
+</main>
+<aside aria-label="名刺">
+  <NameCard />
+</aside>
 <Footer />
 
 <style>
@@ -67,24 +71,31 @@
   background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.75) 10%);
 }
 .post-title h1,
-.post-title h2 {
+.post-title__description {
   margin: 0;
   font-size: 1rem;
+  line-height: 1.15;
+  color: var(--title-color);
 }
+/* content の / の後ろは読み上げる文字。飾りなので空にする（対応していないブラウザでは上の行を使う） */
 .post-title h1::before {
   content: "# cat '";
+  content: "# cat '" / "";
   color: #555;
 }
 .post-title h1::after {
   content: ".md'";
+  content: ".md'" / "";
   color: #555;
 }
-.post-title h2::before {
+.post-title__description::before {
   content: "$ echo '";
+  content: "$ echo '" / "";
   color: #555;
 }
-.post-title h2::after {
+.post-title__description::after {
   content: "'";
+  content: "'" / "";
   color: #555;
 }
 

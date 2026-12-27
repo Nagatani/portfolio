@@ -11,12 +11,11 @@
 
 </script>
 
-<main>
+<main id="main">
   <Hero />
   <Lead />
   <Paper />
   <Portal />
   <Posts />
-  
 </main>
 <Footer />

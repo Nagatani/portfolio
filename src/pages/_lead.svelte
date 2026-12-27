@@ -1,10 +1,10 @@
-<div class="lead">
-  <h3>いっそのこと、<br>猫になれたらいいのに……</h3>
+<section class="lead">
+  <h2>いっそのこと、<br>猫になれたらいいのに……</h2>
   <p>「嗚呼、猫のように生きたい……」と常日頃から言っているものの、そんな理想が叶うわけもなく、なんだかんだで馬車馬のように働いています。</p>
   <p>フリーランスでプログラマ、システムエンジニア、フロントエンドエンジニア、講師など情報システムに関わるさまざまなお仕事や研究開発をさせてもらってます。</p>
   <p>お仕事のご依頼は、すべて受けさせていただくわけではありませんが、「おもしろそう」と感じたお仕事は積極的に受けさせていただいております。「おもしろそう」なお仕事、または働かずしてもらえるお給金があれば、ぜひ<a href="/work">ご連絡</a>をください。お待ちいたしております。</p>
   <p class="caption-name">ナガタニ　ヒデヒロ</p>
-</div>
+</section>
 
 <style>
 .lead {
@@ -20,7 +20,8 @@
   color: var(--title-color);
   letter-spacing: 0.05em;
 
-  h3 {
+  h2 {
+    font-size: 1.424em;
     text-align: unset;
     line-height: 1.5;
     margin: 0;
@@ -52,7 +53,7 @@
     max-width: var(--content-width);
     writing-mode: horizontal-tb;
     padding: calc(var(--space) * 2) calc(var(--space) / 2);
-    h3 {
+    h2 {
       padding: 0;
       padding-bottom: calc(var(--space) / 4);
     }

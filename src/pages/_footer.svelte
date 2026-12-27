@@ -1,13 +1,13 @@
 <div class="footer-container">
-  <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
     <path d="M1200 0L0 0 892.25 114.72 1200 0z" class="shape-fill"></path>
   </svg>
   <footer class="footer">
-    <nav class="footer__links">
+    <nav class="footer__links" aria-label="フッターメニュー">
       <a href="/work">お仕事のご依頼</a>
       <a href="/privacy-policy">プライバシーポリシー</a>
     </nav>
-    <span class="footer__copyright">© 2011–{ new Date().getFullYear() } @Nagatani</span>
+    <small class="footer__copyright">© 2011–{ new Date().getFullYear() } @Nagatani</small>
   </footer>
 </div>
 
@@ -38,7 +38,7 @@
   text-align: center;
   font-size: .8em;
 
-  > span {
+  > small {
     margin: 0 .35em;
   }
 }

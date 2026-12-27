@@ -2,15 +2,15 @@
   import NameCard from "./_namecard.svelte";
 </script>
 
-<div class="name-card">
-  <h4>
-    名刺、置いておきます。
-    <small>ご連絡は、メールかSNSよりどうぞ。</small>
-  </h4>
+<section class="name-card">
+  <hgroup>
+    <h2>名刺、置いておきます。</h2>
+    <p>ご連絡は、メールかSNSよりどうぞ。</p>
+  </hgroup>
   <div class="namecard">
     <NameCard />
   </div>
-</div>
+</section>
 
 <style>
 .name-card {
@@ -33,18 +33,23 @@
   max-width: 100%;
   overflow: hidden;
 
-  h4 {
+  hgroup {
     position: absolute;
     width: 100%;
-    top: 2rem; left: 0;
+    top: 4.75rem; left: 0;
     color: var(--bg-color);
-    font-size: 1.25rem;
     text-align: center;
     line-height: 1.6;
-    small {
-      display: block;
-      font-size: 0.75rem;
-    }
+  }
+  h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: inherit;
+  }
+  p {
+    margin: 0;
+    font-size: 0.75rem;
   }
 
   .namecard {

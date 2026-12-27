@@ -8,7 +8,7 @@
 </script>
 
 <div class="page">
-  <main class="not-found">
+  <main id="main" class="not-found">
     <h1><span>404</span> ページが見つかりません</h1>
     <EmptyBoxCat />
     <p>箱の中まで探しましたが、何もありませんでした。<br>URLが間違っているか、ページがなくなった可能性があります。</p>

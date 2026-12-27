@@ -5,3 +5,28 @@
 .space-bottom {
 	margin-bottom: var(--space);
 }
+
+/* キーボードで操作する人が、メニューを飛ばして本文へ進むためのリンク。選んだときだけ表示する */
+.skip-link:not(:focus) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.skip-link:focus {
+	position: fixed;
+	top: .5rem;
+	left: .5rem;
+	z-index: 10000;
+	padding: .75em 1.5em;
+	border-radius: var(--radius);
+	background: var(--bg-color);
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23);
+}
+
+/* ページを移動したときに、読み上げの開始位置として選ぶ見出し。操作する部品ではないので囲まない */
+h1[tabindex="-1"]:focus {
+	outline: none;
+}

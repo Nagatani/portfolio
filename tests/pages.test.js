@@ -102,18 +102,17 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		});
 	}
 
-	for (const [url, title, list, items] of [
-		['/writing', 'Writing', 'writing-list', portal.posts],
-		['/projects', 'Projects', 'project-list', portal.projects],
-		['/books', 'Books', 'book-list', books]
+	for (const [url, title, itemClass, items] of [
+		['/writing', 'Writing', 'writing-list__meta', portal.posts],
+		['/projects', 'Projects', 'project-list__name', portal.projects],
+		['/books', 'Books', 'book-list__title', books]
 	]) {
 		test(url, async () => {
 			const html = await render(url);
 			assert.equal(textOf(html, 'title'), `${title} - ${SITE_TITLE}`);
 			assert.equal(textOf(html, 'h1'), title);
-			const [content] = html.match(new RegExp(`<ul class="${list}[\\s\\S]*?</ul>`)) ?? [''];
 			assert.ok(items.length > 0);
-			assert.equal(content.match(/<li\b/g)?.length, items.length);
+			assert.equal(html.match(new RegExp(`class="${itemClass}\\b`, 'g'))?.length, items.length);
 		});
 	}
 

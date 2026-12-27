@@ -70,14 +70,31 @@ export const parseFeed = (xml, source) => {
 	return posts;
 };
 
+const round = (value) => Math.round(value * 10) / 10;
+
+/**
+ * 言語ごとのバイト数を、割合（%）の多い順に変換する。
+ * 5 番目以降と 1% 未満の言語は「その他」にまとめる
+ */
+export const toLanguages = (bytes) => {
+	const total = Object.values(bytes).reduce((sum, size) => sum + size, 0);
+	if (total === 0) return [];
+	const languages = Object.entries(bytes)
+		.map(([name, size]) => ({ name, percent: round((size / total) * 100) }))
+		.sort((a, b) => b.percent - a.percent)
+		.filter(({ percent }, index) => index < 4 && percent >= 1);
+	const rest = round(100 - languages.reduce((sum, { percent }) => sum + percent, 0));
+	return rest > 0 ? [...languages, { name: 'その他', percent: rest }] : languages;
+};
+
 /** GitHub API の応答を作品の情報に変換する。公開されていないものは null */
-export const toProject = (repository, { description } = {}) => {
+export const toProject = (repository, { description, languages = {} } = {}) => {
 	if (!repository || repository.private) return null;
 	return {
 		name: repository.name,
 		url: isHttps(repository.homepage) ? repository.homepage : repository.html_url,
 		repo: repository.html_url,
-		language: repository.language ?? '',
+		languages: toLanguages(languages),
 		description: description ?? repository.description ?? ''
 	};
 };
@@ -120,7 +137,10 @@ const requestGitHub = (pathname) => {
 const fetchProject = async ({ repo, description }) => {
 	const response = await requestGitHub(`/repos/${repo}`);
 	// 削除または非公開にしたものは、前回の内容を残さず一覧から外す
-	return response.ok ? toProject(await response.json(), { description }) : null;
+	if (!response.ok) return null;
+	const languages = await requestGitHub(`/repos/${repo}/languages`);
+	if (!languages.ok) throw new Error(`HTTP ${languages.status}`);
+	return toProject(await response.json(), { description, languages: await languages.json() });
 };
 
 const fetchActivity = async (options) => {

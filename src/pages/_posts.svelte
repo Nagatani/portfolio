@@ -27,6 +27,9 @@
 
 <style lang="scss">
 .posts {
+  // セクションの間隔。_portal.svelte と揃える
+  margin-top: 7rem;
+
   & > h4 {
     text-align: center;
   }
@@ -37,7 +40,7 @@
     width: 1200px;
     max-width: 90%;
     margin: 0 auto;
-    margin-block: 2rem;
+    margin-block: 2rem 5rem;
     gap: 2rem;
 
     img {

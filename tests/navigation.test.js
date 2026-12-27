@@ -113,4 +113,12 @@ describe('ページの移動', { skip }, () => {
 		}
 		assert.equal(await browser.evaluate('location.pathname'), '/books');
 	});
+
+	test('フッターのねこは、最後までスクロールするまで隠れている', async () => {
+		const offset = () => browser.evaluate(`getComputedStyle(document.querySelector('.footer .cat')).translate`);
+		await browser.evaluate('scrollTo(0, 0)');
+		await waitFor(async () => (await offset()) === '0px 105%', '隠れている');
+		await browser.evaluate('scrollTo(0, document.documentElement.scrollHeight)');
+		await waitFor(async () => ['none', '0px', '0px 0%'].includes(await offset()), '顔を出す');
+	});
 });

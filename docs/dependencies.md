@@ -5,8 +5,8 @@
 | パッケージ | バージョン | 備考 |
 | --- | --- | --- |
 | `svelte` | 5系 | 既存コンポーネントはSvelte 4の書き方（`export let`、`$:`、`<slot>`）のまま動作しています |
-| `vite` | 7系 | 最新は8系。更新予定 |
-| `@sveltejs/vite-plugin-svelte` | 6系 | Vite 7に対応する系列 |
+| `vite` | 8系 | |
+| `@sveltejs/vite-plugin-svelte` | 7系 | Vite 8に対応する系列 |
 | `mdsvex` | 0.12系 | Markdownページ用 |
 | `sass` | 1系 | |
 | `typescript` | 6系 | 最新は7系ですが、`svelte-check`が未対応 |

@@ -14,7 +14,7 @@ GitHub Actionsも同じファイルを参照します。
 npm ci
 ```
 
-> **補足**: npm 11以降では、esbuildなど一部パッケージのinstall scriptが既定で保留され、警告が表示されます。
+> **補足**: npm 11以降では、一部のパッケージ（`fsevents`など）のinstall scriptが既定で保留され、警告が表示されます。
 > ビルドや開発サーバーの動作には影響ありません。許可する場合は`npm install-scripts approve <パッケージ名>`を実行します。
 
 ## npm scripts

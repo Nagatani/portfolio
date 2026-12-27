@@ -8,7 +8,7 @@
 | ルーティング | `src/router.ts`（自作。`src/pages/`のファイル名をそのままURLにする） |
 | Markdownページ | [mdsvex](https://github.com/pngwn/MDsveX)（`.md`をSvelteコンポーネントとして扱う） |
 | スタイル | SCSS（`sass`、Viteが直接コンパイル） |
-| ビルド・開発サーバー | [Vite 7](https://vite.dev/) |
+| ビルド・開発サーバー | [Vite 8](https://vite.dev/) |
 | ホスティング | Firebase Hosting |
 | CI/CD | GitHub Actions |
 

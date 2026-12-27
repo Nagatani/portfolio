@@ -21,13 +21,13 @@
     { "repo": "Nagatani/beampop", "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ" },
     { "repo": "Nagatani/Letforge" },
     { "repo": "Nagatani/image-editor", "description": "ReactとRust/WebAssemblyで作った、ブラウザで動く画像編集ツール" },
-    { "repo": "Nagatani/Caissa" },
     {
       "name": "Kotonal",
       "url": "https://kotonal.app/",
       "description": "10種類の占いを生年月日から一度に調べ、結果を同じ5つの軸にそろえて、共通する傾向を見つけられるWebサービス",
       "languages": { "TypeScript": 2003351, "Lean": 81671, "JavaScript": 65477, "CSS": 30662, "Shell": 1692, "Python": 815 }
     },
+    { "repo": "Nagatani/Caissa" },
     { "repo": "Nagatani/Trellislet" },
     { "repo": "Nagatani/Glyphlet" },
     { "repo": "Nagatani/Plucklet" },

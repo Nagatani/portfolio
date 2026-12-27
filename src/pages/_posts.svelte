@@ -46,64 +46,11 @@
 
   img {
     width: 100%;
+    /* img の height 属性より、下の縦横比を優先する */
+    height: auto;
     aspect-ratio: 16 / 9;
     display: block;
     object-fit: cover;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    text-decoration: none;
-    box-shadow: 0 .1rem 1rem rgba(0, 0, 0, 0.1);
-    border-radius: 1em;
-    background: #ECE9E6;
-    background: linear-gradient(to bottom, #FFFFFF, #ECE9E6);
-
-    &:hover {
-      transition: 
-        transform 0.5s linear,
-        box-shadow 0.5s linear;
-      transform: translateY(-5px);
-      box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.5);
-    }
-  }
-
-  .card__body {
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-  }
-
-  .card__body h3,
-  .card__body h4,
-  .card__body p {
-    font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-    font-size: 0.75rem;
-    margin: 0;
-    padding: 0;
-    color: var(--dark-054);
-  }
-  .card__body p {
-    font-family: 'BIZ UDPMincho', serif;
-  }
-  .card__body h3::before {
-    content: "# cat '";
-    color: var(--dark-026);
-  }
-  .card__body h3::after {
-    content: ".md'";
-    color: var(--dark-026);
-  }
-  .card__body h4::before {
-    content: "$ echo '";
-    color: var(--dark-026);
-  }
-  .card__body h4::after {
-    content: "'";
-    color: var(--dark-026);
   }
 }
 </style>

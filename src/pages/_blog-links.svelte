@@ -4,9 +4,12 @@
 
 <ul class="blog-links">
   {#each feeds as { name, site, label, description } (site)}
-  <li>
-    <p class="blog-links__name"><a href={site}>{name}</a> <span>{label}</span></p>
-    <p class="blog-links__description">{description}</p>
+  <li class="card">
+    <div class="card__body">
+      <h3><a class="card__link" href={site}>{name}</a></h3>
+      <h4>{label}</h4>
+      <p>{description}</p>
+    </div>
   </li>
   {/each}
 </ul>
@@ -16,30 +19,8 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 1rem 1.5rem;
-  margin: 0 0 1.5rem;
+  gap: 2rem;
+  margin: 0 0 2rem;
   padding: 0;
-
-  li {
-    margin: 0;
-    padding: .75rem 1rem;
-    border-left: 4px solid #2c3e50;
-    background: var(--bg-content-color);
-  }
-  p {
-    margin: 0;
-  }
-}
-.blog-links__name {
-  font-family: 'Azeret Mono', 'BIZ UDGothic', monospace;
-
-  span {
-    margin-left: .5em;
-    font-size: 0.75rem;
-    color: var(--dark-054);
-  }
-}
-.blog-links__description {
-  font-size: 0.8rem;
 }
 </style>

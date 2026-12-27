@@ -1,5 +1,6 @@
 ---
 title: Work Requests
+cover_image: /images/article/alejandro-escamilla-BbQLHCpVUqA-unsplash.webp
 description: "お仕事のご依頼について"
 related: posts
 ---

@@ -59,6 +59,10 @@
   border-radius: var(--radius) var(--radius) 0 0;
   aspect-ratio: 16 / 9;
 }
+/* 写真は本文に対して副次的な情報なので、あえてぼかす */
+.post-card__header img {
+  filter: blur(2px) brightness(1.04);
+}
 .post-card__header:empty {
   display: none;
 }
@@ -72,8 +76,8 @@
   padding: calc(var(--space) / 3);
   padding-top: 40px;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.85);
-  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.85) 10%);
+  background-color: rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.75) 10%);
 }
 .post-title h1,
 .post-title__description {

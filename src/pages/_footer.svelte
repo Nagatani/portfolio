@@ -1,42 +1,38 @@
+<script lang="ts">
+  import CatFace from "./_cat-face.svelte";
+
+  // 紙のふちに掛けた前足。上は紙の後ろに続いているので、線で閉じない
+  const paws = "M22 0 V13 A16 13 0 0 0 54 13 V0 M106 0 V13 A16 13 0 0 0 138 13 V0";
+</script>
+
 <!--
   ヘッダーを上下に反転したように、白と紺の紙を重ねたフッター。
-  スクロールすると、奥の紺が左から、白が右から、手前の紺が下から重なり、最後にねこが顔を出す。
+  スクロールすると、奥の紺が左から、白が右から、手前の紺が下から重なり、
+  最後にサビねこが手前の紙から、キジトラが白い紙から顔を出す。
   動きは CSS のスクロール連動アニメーションだけで付けている。
 -->
 <footer class="footer">
   <div class="paper paper--back" aria-hidden="true"></div>
+  <svg class="cat cat--kiji" viewBox="0 0 160 134" aria-hidden="true"><CatFace kind="kiji" id="footer-kiji" /></svg>
   <div class="paper paper--white" aria-hidden="true"></div>
 
-  <svg class="cat" viewBox="0 0 160 130" aria-hidden="true">
-    <defs>
-      <clipPath id="footer-cat-face"><ellipse cx="80" cy="84" rx="60" ry="48" /></clipPath>
-    </defs>
-    <path class="fur" d="M26 66 L24 10 Q26 4 32 8 L70 40 Z" />
-    <path class="patch" d="M134 66 L136 10 Q134 4 128 8 L90 40 Z" />
-    <path class="ear-inside" d="M34 50 L33 24 L53 41 Z" />
-    <path class="ear-inside" d="M126 50 L127 24 L107 41 Z" />
-    <ellipse class="fur" cx="80" cy="84" rx="60" ry="48" />
-    <g clip-path="url(#footer-cat-face)">
-      <path class="patch" d="M84 32 C86 58 94 70 118 78 C130 84 134 100 150 102 L150 32 Z" />
-      <ellipse class="fur-light" cx="80" cy="115" rx="27" ry="19" />
-    </g>
-    <ellipse class="eye" cx="55" cy="81" rx="14" ry="15" />
-    <ellipse class="eye" cx="105" cy="81" rx="14" ry="15" />
-    <g class="pupils">
-      <ellipse class="pupil" cx="55" cy="81" rx="7" ry="10" />
-      <ellipse class="pupil" cx="105" cy="81" rx="7" ry="10" />
-      <circle class="glint" cx="58" cy="76" r="3" /><circle class="glint" cx="108" cy="76" r="3" />
-    </g>
-    <path class="nose" d="M74 102 L86 102 L80 109 Z" />
-    <path class="whiskers" d="M40 104 L4 98 M40 110 L4 114 M120 104 L156 98 M120 110 L156 114" />
+  <svg class="paws paws--kiji" viewBox="0 0 160 30" aria-hidden="true">
+    <path class="ink kiji-fur" d={paws} />
+    <path class="ink ink--fuzz" d={paws} />
+    <path class="ink ink--hair" d={paws} />
+    <path class="toes" d="M33 15 V23 M43 15 V23 M117 15 V23 M127 15 V23" />
   </svg>
+  <svg class="cat cat--sabi" viewBox="0 0 160 134" aria-hidden="true"><CatFace kind="sabi" id="footer-sabi" /></svg>
 
   <div class="paper paper--front" aria-hidden="true"></div>
 
   <!-- 手前の紙のふちに掛けた前足 -->
-  <svg class="paws" viewBox="0 0 160 30" aria-hidden="true">
-    <path class="fur-light" d="M22 0 H54 V14 A16 14 0 0 1 22 14 Z M106 0 H138 V14 A16 14 0 0 1 106 14 Z" />
-    <path class="toes" d="M33 16 V25 M43 16 V25 M117 16 V25 M127 16 V25" />
+  <svg class="paws paws--sabi" viewBox="0 0 160 30" aria-hidden="true">
+    <path class="ink sabi-fur" d={paws} />
+    <path class="orange" d="M106 0 H138 V13 A16 13 0 0 1 106 13 Z" />
+    <path class="ink ink--fuzz" d={paws} />
+    <path class="ink ink--hair" d={paws} />
+    <path class="toes" d="M33 15 V23 M43 15 V23 M117 15 V23 M127 15 V23" />
   </svg>
 
   <div class="footer__content">
@@ -55,11 +51,10 @@
   /* 手前の紙の傾きと、右端までに上がる高さ（幅に対する割合 = 傾きの正接） */
   --front-angle: -3deg;
   --front-rise: .0524;
-  /* ねこの幅と、ねこの中心の位置（左端から、幅に対する割合） */
+  /* 白い紙も同じ */
+  --white-angle: -8.5deg;
+  --white-rise: .1495;
   --cat: clamp(84px, 11vw, 150px);
-  --cat-x: .76;
-  /* ねこのいる場所での、手前の紙のふちの高さ */
-  --edge: calc(var(--front) + 100vw * var(--front-rise) * var(--cat-x));
 
   position: relative;
   height: calc(var(--front) + 3rem + 17vw);
@@ -89,7 +84,7 @@
 .paper--white {
   height: calc(var(--front) + 30vw);
   background: #fff;
-  transform: skewY(-8.5deg);
+  transform: skewY(var(--white-angle));
   transform-origin: bottom left;
 }
 .paper--front {
@@ -99,13 +94,26 @@
   transform-origin: bottom left;
 }
 
-/* ---- 紙の後ろから顔を出すねこ（配色は 404 ページのねこと同じ） ---- */
+/* ---- 紙の後ろから顔を出すねこ ---- */
+.cat--sabi,
+.paws--sabi {
+  /* ねこの中心の位置（左端から、幅に対する割合）と、そこでの紙のふちの高さ */
+  --x: .76;
+  --edge: calc(var(--front) + 100vw * var(--front-rise) * var(--x));
+  --angle: var(--front-angle);
+}
+.cat--kiji,
+.paws--kiji {
+  --x: .27;
+  --edge: calc(var(--front) + 100vw * var(--white-rise) * var(--x));
+  --angle: var(--white-angle);
+}
 .cat,
 .paws {
   position: absolute;
-  left: calc(100% * var(--cat-x) - var(--cat) / 2);
+  left: calc(100% * var(--x) - var(--cat) / 2);
   width: var(--cat);
-  rotate: var(--front-angle);
+  rotate: var(--angle);
 }
 .cat {
   /* あごが紙のふちに隠れる高さ */
@@ -116,17 +124,17 @@
   bottom: calc(var(--edge) - var(--cat) * .15);
   transform-origin: top;
 }
-.fur { fill: #4a3f3b; }
-.fur-light { fill: #f3e7d8; }
-.patch { fill: #c97b3d; }
-.ear-inside, .nose { fill: #e29a94; }
-.eye { fill: #e8cf5a; }
-.pupil { fill: #1d1a19; }
-.glint { fill: #fff; }
-.whiskers { fill: none; stroke: #b9aca0; stroke-width: 1.5; stroke-linecap: round; }
-.toes { fill: none; stroke: #b9a48f; stroke-width: 2; stroke-linecap: round; }
-/* 目は、リンクのある左下を見ている */
-.pupils { transform: translate(-4px, 3px); }
+.paws { overflow: visible; }
+.sabi-fur { fill: #4b423d; }
+.kiji-fur { fill: #c8a77d; }
+.orange { fill: #f0a65e; }
+.ink { stroke: #1f1a18; stroke-width: 5; }
+.ink--fuzz { fill: none; stroke-width: 6.3; stroke-dasharray: 2.9 1.3 1.7 2.1 4.1 .9 2.3 1.6; }
+.ink--hair { fill: none; stroke-width: 7.8; stroke-dasharray: .9 3.7 1.3 5.2 .7 2.9 1.1 4.4; }
+.toes { fill: none; stroke: #1f1a18; stroke-width: 3; stroke-linecap: round; }
+/* サビねこはリンクのある左下を、キジトラはサビねこのほうを見ている */
+.cat--sabi :global(.pupils) { transform: translate(-4px, 3px); }
+.cat--kiji :global(.pupils) { transform: translate(5px, 1px); }
 
 /* ---- リンクと著作権表示 ---- */
 .footer__content {
@@ -170,7 +178,7 @@
     .paper,
     .cat,
     .paws,
-    .pupils,
+    .cat :global(.pupils),
     .footer__content {
       /* animation: linear both とまとめて書くと、ビルド時の圧縮で both が消えてしまう */
       animation-timing-function: linear;
@@ -192,15 +200,25 @@
     }
     .cat {
       animation-name: peek;
-      animation-range: entry 70% entry 94%;
+    }
+    .cat--sabi {
+      animation-range: entry 69% entry 89%;
+    }
+    .cat--kiji {
+      animation-range: entry 80% entry 98%;
     }
     .paws {
       animation-name: hang;
-      animation-range: entry 74% entry 84%;
     }
-    .pupils {
+    .paws--sabi {
+      animation-range: entry 72% entry 80%;
+    }
+    .paws--kiji {
+      animation-range: entry 83% entry 90%;
+    }
+    .cat--sabi :global(.pupils) {
       animation-name: look;
-      animation-range: entry 84% entry 100%;
+      animation-range: entry 82% entry 98%;
     }
   }
 }

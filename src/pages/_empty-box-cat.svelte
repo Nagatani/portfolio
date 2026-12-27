@@ -1,14 +1,41 @@
+<script lang="ts">
+  import CatFace from "./_cat-face.svelte";
+
+  const rump = "M200 110 C240 110 266 138 266 176 C266 212 240 236 200 236 C160 236 134 212 134 176 C134 138 160 110 200 110 Z";
+  const chest = "M158 150 Q142 176 146 214 L150 250 H250 L254 214 Q258 176 242 150 Z";
+  const kiji = "M-60 190 C-73 218 -82 246 -80 272 Q-78 289 -60 289 H-14 Q4 289 6 272 C8 246 -1 218 -14 190 Z";
+</script>
+
 <!--
   箱の中を探して、何もないのを確認するねこ（404 ページ用）。1 周 9 秒で繰り返す。
     のぞき込む → 頭から潜る → ごそごそ探す → 顔を出す → 「なにもない……」 → 首をかしげる
+  キジトラは箱の横で見守っていて、飛び出してきたところで驚く。
   アニメーションがないときの見た目は、顔を出して「なにもない……」と言っている場面にしている。
 -->
-<svg class="cat" viewBox="0 18 400 286" role="img" aria-label="段ボール箱の中を探して、何もないことを確認しているねこ">
+<svg class="cat" viewBox="-104 18 504 286" role="img" aria-label="段ボール箱の中を探して、何もないことを確認しているサビねこと、横で見守っているキジトラ">
   <defs>
     <clipPath id="cat-floor"><rect x="0" y="-40" width="400" height="325" /></clipPath>
-    <clipPath id="cat-face"><ellipse cx="200" cy="122" rx="60" ry="48" /></clipPath>
-    <clipPath id="cat-rump"><ellipse cx="200" cy="172" rx="64" ry="62" /></clipPath>
+    <clipPath id="cat-rump"><path d={rump} /></clipPath>
+    <clipPath id="cat-chest"><path d={chest} /></clipPath>
+    <clipPath id="kiji-body"><path d={kiji} /></clipPath>
   </defs>
+
+  <!-- 輪郭。実線の上に、不揃いな破線を重ねて毛羽立たせる -->
+  {#snippet ink(d: string)}
+  <path class="ink" {d} /><path class="ink ink--fuzz" {d} /><path class="ink ink--hair" {d} />
+  {/snippet}
+  <!-- 前足。x は中心、y は上端 -->
+  {#snippet paw(x: number, y: number, color: string)}
+  {@const d = `M${x - 15} ${y} a15 14 0 0 1 30 0 v9 a15 13 0 0 1 -30 0 Z`}
+  <path class={color} {d} />{@render ink(d)}
+  <path class="line" d="M{x - 5} {y + 13} v7 M{x + 5} {y + 13} v7" />
+  {/snippet}
+  {#snippet foot(x: number, color: string)}
+  {@const d = `M${x} 150 a18 22 0 0 1 0 44 a18 22 0 0 1 0 -44 Z`}
+  <path class={color} {d} />{@render ink(d)}
+  <ellipse class="pad" cx={x} cy="179" rx="8" ry="6.5" />
+  <circle class="pad" cx={x - 9} cy="166" r="3.2" /><circle class="pad" cx={x} cy="162" r="3.2" /><circle class="pad" cx={x + 9} cy="166" r="3.2" />
+  {/snippet}
 
   <ellipse class="floor" cx="200" cy="291" rx="125" ry="9" />
 
@@ -22,51 +49,35 @@
       <!-- 潜っているときの、おしりとしっぽ -->
       <g class="rump">
         <g class="rump-wiggle">
-          <path class="tail" d="M200 118 C196 84 236 82 228 50 C225 38 212 36 208 46" />
-          <ellipse class="fur" cx="200" cy="172" rx="64" ry="62" />
+          <g class="tail">
+            <path class="tail-ink" d="M200 122 C190 88 238 86 230 50" />
+            <path class="tail-ink tail-ink--fuzz" d="M200 122 C190 88 238 86 230 50" />
+            <path class="tail-base" d="M200 122 C190 88 238 86 230 50" />
+            <path class="tail-spots" d="M200 122 C190 88 238 86 230 50" />
+            <circle class="sabi" cx="230" cy="50" r="13" />
+          </g>
           <g clip-path="url(#cat-rump)">
-            <path class="patch" d="M212 105 C240 118 236 150 262 158 L280 100 Z" />
-            <path class="patch" d="M130 150 C156 150 164 176 152 200 L120 210 Z" />
+            <path class="sabi" d={rump} />
+            <path class="orange" d="M212 104 C246 112 240 146 268 158 L284 100 Z" />
+            <path class="cream" d="M124 150 C152 140 172 160 162 184 C156 202 138 206 120 200 Z" />
+            <path class="orange" d="M172 108 C190 116 192 138 176 146 C160 142 156 120 172 108 Z M206 168 C222 164 230 178 224 192 C212 200 200 186 206 168 Z" />
           </g>
-          <g class="foot foot-left">
-            <ellipse class="fur-light" cx="150" cy="172" rx="17" ry="21" />
-            <ellipse class="pad" cx="150" cy="178" rx="8" ry="7" />
-            <circle class="pad" cx="141" cy="165" r="3" /><circle class="pad" cx="150" cy="161" r="3" /><circle class="pad" cx="159" cy="165" r="3" />
-          </g>
-          <g class="foot foot-right">
-            <ellipse class="fur-light" cx="250" cy="172" rx="17" ry="21" />
-            <ellipse class="pad" cx="250" cy="178" rx="8" ry="7" />
-            <circle class="pad" cx="241" cy="165" r="3" /><circle class="pad" cx="250" cy="161" r="3" /><circle class="pad" cx="259" cy="165" r="3" />
-          </g>
+          {@render ink(rump)}
+          <g class="foot foot-left">{@render foot(152, "sabi")}</g>
+          <g class="foot foot-right">{@render foot(248, "orange")}</g>
         </g>
       </g>
 
       <!-- 顔 -->
       <g class="head">
-        <ellipse class="fur" cx="200" cy="200" rx="48" ry="56" />
+        <g clip-path="url(#cat-chest)">
+          <path class="sabi" d={chest} />
+          <path class="cream" d="M170 140 Q160 176 174 190 Q182 214 200 210 Q220 214 226 190 Q240 172 230 140 Z" />
+          <path class="orange" d="M186 160 Q176 184 192 194 Q204 184 200 160 Z" />
+        </g>
+        {@render ink(chest)}
         <g class="head-tilt">
-          <path class="fur" d="M146 104 L144 48 Q146 42 152 46 L190 78 Z" />
-          <path class="patch" d="M254 104 L256 48 Q254 42 248 46 L210 78 Z" />
-          <path class="ear-inside" d="M154 88 L153 62 L173 79 Z" />
-          <path class="ear-inside" d="M246 88 L247 62 L227 79 Z" />
-          <ellipse class="fur" cx="200" cy="122" rx="60" ry="48" />
-          <g clip-path="url(#cat-face)">
-            <path class="patch" d="M204 70 C206 96 214 108 238 116 C250 122 254 138 270 140 L270 70 Z" />
-            <path class="patch" d="M136 130 C156 132 160 150 172 172 L136 172 Z" />
-            <ellipse class="fur-light" cx="200" cy="153" rx="27" ry="19" />
-          </g>
-          <g class="eyes">
-            <ellipse class="eye" cx="175" cy="119" rx="14" ry="15" />
-            <ellipse class="eye" cx="225" cy="119" rx="14" ry="15" />
-            <g class="pupils">
-              <ellipse class="pupil" cx="175" cy="119" rx="7" ry="10" />
-              <ellipse class="pupil" cx="225" cy="119" rx="7" ry="10" />
-              <circle class="glint" cx="178" cy="114" r="3" /><circle class="glint" cx="228" cy="114" r="3" />
-            </g>
-          </g>
-          <path class="nose" d="M194 140 L206 140 L200 147 Z" />
-          <path class="line" d="M200 147 V152 M200 152 Q194 158 188 153 M200 152 Q206 158 212 153" />
-          <path class="line whiskers" d="M160 144 L122 138 M160 150 L122 154 M240 144 L278 138 M240 150 L278 154" />
+          <g transform="translate(120 38)"><CatFace kind="sabi" id="box-sabi" /></g>
         </g>
       </g>
     </g>
@@ -82,9 +93,29 @@
 
     <!-- 箱のふちにかけた前足 -->
     <g class="paws">
-      <path class="fur-light" d="M150 192 a14 13 0 0 1 28 0 v10 a14 11 0 0 1 -28 0 Z" />
-      <path class="fur-light" d="M222 192 a14 13 0 0 1 28 0 v10 a14 11 0 0 1 -28 0 Z" />
-      <path class="line" d="M160 203 v7 M168 203 v7 M232 203 v7 M240 203 v7" />
+      {@render paw(164, 192, "sabi")}
+      {@render paw(236, 192, "orange")}
+    </g>
+  </g>
+
+  <!-- 横で見守るキジトラ -->
+  <g class="kiji">
+    <ellipse class="floor" cx="-37" cy="291" rx="58" ry="7" />
+    <g class="kiji-tail">
+      <path class="tail-ink kiji-tail-ink" d="M-68 276 C-98 270 -92 236 -84 218" />
+      <path class="tail-ink kiji-tail-ink kiji-tail-ink--fuzz" d="M-68 276 C-98 270 -92 236 -84 218" />
+      <path class="kiji-tail-base" d="M-68 276 C-98 270 -92 236 -84 218" />
+      <path class="kiji-tail-stripe" d="M-68 276 C-98 270 -92 236 -84 218" />
+    </g>
+    <g clip-path="url(#kiji-body)">
+      <path class="kiji-fur" d={kiji} />
+      <path class="kiji-light" d="M-37 186 C-18 192 -20 230 -37 242 C-54 230 -56 192 -37 186 Z" />
+      <path class="kiji-stripe" d="M-84 224 Q-72 222 -64 229 M-88 244 Q-74 241 -66 248 M-88 264 Q-76 261 -68 267 M10 224 Q-2 222 -10 229 M14 244 Q0 241 -8 248 M14 264 Q2 261 -6 267" />
+    </g>
+    {@render ink(kiji)}
+    <path class="line" d="M-37 254 V287 M-59 252 Q-55 270 -58 287 M-15 252 Q-19 270 -16 287 M-51 281 v6 M-45 281 v6 M-29 281 v6 M-23 281 v6" />
+    <g class="kiji-head">
+      <g transform="translate(-103 99) scale(.82)"><CatFace kind="kiji" id="box-kiji" /></g>
     </g>
   </g>
 
@@ -111,32 +142,54 @@
   --loop: 9s;
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: 605px;
   margin: 0 auto;
   overflow: visible;
 }
 
 .floor { fill: rgba(0, 0, 0, 0.12);
 }
-.fur { fill: #4a3f3b;
+/* 線と体の色は、_cat-face.svelte の顔と揃える */
+.ink { fill: none; stroke: #1f1a18; stroke-width: 5; stroke-linejoin: round;
 }
-.fur-light { fill: #f3e7d8;
+.ink--fuzz { stroke-width: 6.3; stroke-dasharray: 2.9 1.3 1.7 2.1 4.1 .9 2.3 1.6;
 }
-.patch { fill: #c97b3d;
+.ink--hair { stroke-width: 7.8; stroke-dasharray: .9 3.7 1.3 5.2 .7 2.9 1.1 4.4;
 }
-.ear-inside, .nose, .pad { fill: #e29a94;
+.line { fill: none; stroke: #1f1a18; stroke-width: 3; stroke-linecap: round;
 }
-.eye { fill: #e8cf5a;
+.sabi { fill: #4b423d;
 }
-.pupil { fill: #1d1a19;
+.orange { fill: #f0a65e;
 }
-.glint { fill: #fff;
+.cream { fill: #f0d3a8;
 }
-.tail { fill: none; stroke: #4a3f3b; stroke-width: 18; stroke-linecap: round;
+.pad { fill: #f6b0a8;
 }
-.line { fill: none; stroke: #2b2523; stroke-width: 2; stroke-linecap: round;
+.kiji-fur { fill: #c8a77d;
 }
-.whiskers { stroke: #b9aca0; stroke-width: 1.5;
+.kiji-light { fill: #f7e8cf;
+}
+.kiji-stripe { fill: none; stroke: #6a503c; stroke-width: 8; stroke-linecap: round;
+}
+/* しっぽは、太さの違う線を重ねて描く（輪郭、地の色、模様の順）。長毛のサビねこは太い */
+.tail-ink, .tail-base, .tail-spots, .kiji-tail-base, .kiji-tail-stripe { fill: none; stroke-linecap: round;
+}
+.tail-ink { stroke: #1f1a18; stroke-width: 35;
+}
+.tail-ink--fuzz { stroke-width: 37.5; stroke-linecap: butt; stroke-dasharray: .9 3.7 1.3 5.2 .7 2.9 1.1 4.4;
+}
+.tail-base { stroke: #f0a65e; stroke-width: 26;
+}
+.tail-spots { stroke: #4b423d; stroke-width: 26; stroke-linecap: butt; stroke-dasharray: 12 14 14 16 60;
+}
+.kiji-tail-ink { stroke-width: 20;
+}
+.kiji-tail-ink--fuzz { stroke-width: 22.5; stroke-linecap: butt; stroke-dasharray: .9 3.7 1.3 5.2 .7 2.9 1.1 4.4;
+}
+.kiji-tail-base { stroke: #c8a77d; stroke-width: 11;
+}
+.kiji-tail-stripe { stroke: #6a503c; stroke-width: 11; stroke-linecap: butt; stroke-dasharray: 0 14 7 9 7 9 7 9 30;
 }
 
 .box-inside { fill: #7d5a35;
@@ -146,6 +199,9 @@
 .box-lid { fill: #dcb380;
 }
 .box-flap { fill: #dcb380;
+}
+/* 箱も、ねこと同じ太い線で囲む */
+.box-inside, .box-front, .box-lid, .box-flap { stroke: #1f1a18; stroke-width: 4.5; stroke-linejoin: round;
 }
 .fish {
   fill: none;
@@ -167,7 +223,7 @@
 .rustle { font-size: 26px; font-weight: 700; opacity: 0;
 }
 .bubble {
-  path { fill: #fff; stroke: #2c3e50; stroke-width: 2; stroke-linejoin: round;
+  path { fill: #fff; stroke: #1f1a18; stroke-width: 3.5; stroke-linejoin: round;
   }
   text { font-size: 16px;
   }
@@ -188,7 +244,15 @@
 }
 .head-tilt { transform-origin: 200px 165px;
 }
-.eyes { transform-origin: 200px 119px;
+/* 顔の部品の中の座標 */
+.cat :global(.eyes) { transform-origin: 80px 84px;
+}
+.kiji-head { transform-origin: -37px 200px;
+}
+.kiji-tail { transform-origin: -66px 280px;
+}
+/* 止まっているときは、サビねこのほうを見ている */
+.kiji-head :global(.pupils) { transform: translate(6px, -3px);
 }
 .dust, .dust circle { transform-box: fill-box; transform-origin: center;
 }
@@ -202,9 +266,9 @@
   }
   .head-tilt { animation: tilt var(--loop) ease-in-out infinite;
   }
-  .pupils { animation: look var(--loop) ease-in-out infinite;
+  .head-tilt :global(.pupils) { animation: look var(--loop) ease-in-out infinite;
   }
-  .eyes { animation: blink var(--loop) linear infinite;
+  .head-tilt :global(.eyes) { animation: blink var(--loop) linear infinite;
   }
   .paws { animation: paws var(--loop) linear infinite;
   }
@@ -217,6 +281,14 @@
   .foot-left { animation: kick .3s ease-in-out infinite alternate;
   }
   .foot-right { animation: kick .3s ease-in-out -.3s infinite alternate;
+  }
+  .kiji-head { animation: watch var(--loop) ease-in-out infinite;
+  }
+  .kiji-head :global(.pupils) { animation: follow var(--loop) ease-in-out infinite;
+  }
+  .kiji-head :global(.eyes) { animation: surprise var(--loop) linear infinite;
+  }
+  .kiji-tail { animation: sway 1.5s ease-in-out infinite alternate;
   }
   .question { animation: question var(--loop) ease-out infinite;
   }
@@ -264,15 +336,43 @@
 }
 @keyframes blink {
   0%, 64% { transform: scaleY(1); }
-  65% { transform: scaleY(.08); }
+  65% { transform: scaleY(.2); }
   66%, 68% { transform: scaleY(1); }
-  69% { transform: scaleY(.08); }
+  69% { transform: scaleY(.2); }
   70%, 100% { transform: scaleY(1); }
 }
 @keyframes tilt {
   0%, 74% { transform: rotate(0); }
   78%, 90% { transform: rotate(-12deg); }
   95%, 100% { transform: rotate(0); }
+}
+/* キジトラ: 箱をのぞこうと首を伸ばし、飛び出してきたら跳ねて、最後は一緒に首をかしげる */
+@keyframes watch {
+  0%, 24% { transform: none; }
+  30%, 50% { transform: translate(9px, -5px) rotate(9deg); }
+  55% { transform: translate(8px, -3px) rotate(8deg); }
+  57.5% { transform: translate(-7px, -17px) rotate(-7deg); }
+  62%, 74% { transform: none; }
+  79%, 90% { transform: rotate(11deg); }
+  95%, 100% { transform: none; }
+}
+@keyframes follow {
+  0%, 18% { transform: translate(6px, -4px); }
+  22%, 54% { transform: translate(6px, 3px); }
+  57%, 100% { transform: translate(6px, -3px); }
+}
+@keyframes surprise {
+  0%, 12% { transform: none; }
+  13% { transform: scaleY(.2); }
+  14%, 55% { transform: none; }
+  57%, 62% { transform: scale(1.12, 1.5); }
+  66%, 84% { transform: none; }
+  85% { transform: scaleY(.2); }
+  86%, 100% { transform: none; }
+}
+@keyframes sway {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
 }
 @keyframes wiggle {
   from { transform: rotate(-6deg); }

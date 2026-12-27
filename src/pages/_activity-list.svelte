@@ -1,7 +1,7 @@
 <script lang="ts">
   import portal from "../data/portal.json";
 
-  // 「つくったもの」にも載せている作品は、そちらと同じ説明にする
+  // 「最近つくって公開しているもの」にも載せている作品は、そちらと同じ説明にする
   const descriptions = new Map(portal.projects.map(({ repo, description }) => [repo, description]));
   const activity = portal.activity.map((item) => ({
     ...item,

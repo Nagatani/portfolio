@@ -72,7 +72,7 @@
 | `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image`を使用） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |
-| `_portal.svelte` | トップページの「最近書いたもの」「書籍」「つくったもの」「最近さわっているもの」 |
+| `_portal.svelte` | トップページの「最近書いたもの」「書籍」「最近つくって公開しているもの」「最近さわっているもの」 |
 | `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍・最近の活動の一覧。トップと各一覧ページで使用 |
 | `_blog-links.svelte` | トップページの、各ブログへのリンクと説明 |
 | `_language-bar.svelte` | 作品で使っている言語の割合（言語ごとの色もここで定義） |

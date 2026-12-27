@@ -1,26 +1,14 @@
+<script module lang="ts">
+  import portal from "../data/portal.json";
+  import { OTHER, languageColors } from "../language-colors";
+
+  // トップページと /projects で同じ色になるように、載せている作品全体から一度だけ決める
+  const colors = languageColors(portal.projects);
+  const colorOf = (name: string) => colors.get(name) ?? OTHER;
+</script>
+
 <script lang="ts">
   export let languages: { name: string; percent: number }[];
-
-  // 言語ごとに固定の色。色覚の違いがあっても、同じ作品の中で隣り合う色を見分けやすい組み合わせにしている。
-  // ここにない言語と「その他」は灰色で表示する
-  const colors: Record<string, string> = {
-    TypeScript: "#257de0",
-    Rust: "#00b894",
-    JavaScript: "#f2a600",
-    HTML: "#ec4647",
-    CSS: "#008a17",
-    Elixir: "#6a4ce2",
-    Python: "#783c6b",
-    Java: "#7a1aa4",
-    Kotlin: "#a09520",
-    Lean: "#d52ba1",
-    PowerShell: "#b47af4",
-    "C++": "#864f08",
-    C: "#1b549b",
-    Shell: "#986097",
-    Ruby: "#a2041c"
-  };
-  const colorOf = (name: string) => colors[name] ?? "#8a8a8a";
 </script>
 
 {#if languages.length > 0}

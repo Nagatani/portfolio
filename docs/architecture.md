@@ -38,6 +38,7 @@
     ├── App.svelte              # 共通レイアウトの中に、表示中のページを描画
     ├── router.ts               # ルーター（URL とページの対応、ページ間の移動、スクロール位置の復元）
     ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）、LLM 向けの概要（llms.json）
+    ├── language-colors.ts      # 作品で使っている言語の色（登録済みの色と、未登録の言語への割り当て）
     ├── release.ts              # 書籍の発売状況（執筆中・発売予定・発売）の表示
     ├── pages/                  # ルーティング対象（下記参照）
     └── style/                  # グローバル CSS（index.css から各ファイルを @import）
@@ -77,7 +78,7 @@
 | `_portal.svelte` | トップページの「最近書いたもの」「書籍」「最近つくって公開しているもの」「最近さわっているもの」 |
 | `_writing-list.svelte` / `_project-list.svelte` / `_book-list.svelte` / `_activity-list.svelte` | ブログ記事・作品・書籍・最近の活動の一覧。トップと各一覧ページで使用 |
 | `_blog-links.svelte` | トップページの、各ブログへのリンクと説明 |
-| `_language-bar.svelte` | 作品で使っている言語の割合（言語ごとの色もここで定義） |
+| `_language-bar.svelte` | 作品で使っている言語の割合（言語ごとの色は`src/language-colors.ts`で定義） |
 | `_posts.svelte` | 記事カード一覧。トップと、記事の関連コンテンツで使用 |
 | `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページで使用（記事では`small`で小さくする） |
 | `_footer.svelte` | フッター（お仕事のご依頼・プライバシーポリシーへのリンク）。スクロールに合わせて白と紺の紙が重なり、最後にねこが2匹、顔を出す。動きはCSSのスクロール連動アニメーション（`animation-timeline`）だけで付けていて、未対応のブラウザでは重なり終わった状態で表示する |

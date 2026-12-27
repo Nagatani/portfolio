@@ -376,9 +376,16 @@
   }
 }
 
+/* 白い紙がロゴの文字にかかる幅では、白い紙を紺の紙の後ろに回す */
+@media screen and (max-width: 800px) {
+  .navbar::after {
+    z-index: -4;
+  }
+}
+
 @media screen and (max-width: 650px) {
   .navbar {
-    --paper-peek: 150px;
+    --paper-peek: 128px;
     /* スマホでは画面全体を覆う */
     --paper-open: calc(100vw + 100vh);
     /* 紙が画面全体を覆うので、メニューは画面の中央に置く。
@@ -392,17 +399,32 @@
     .logo {
       padding: 0;
     }
+    /* 幅の狭い画面では、メニューのボタンに重ならないように文字を小さくする */
+    .logo__text {
+      font-size: min(1.6rem, 8.6vw);
+    }
+    .logo__description {
+      font-size: min(.8rem, 4.3vw);
+    }
     &::before {
       height: 120px;
-    }
-    &::after {
-      z-index: -4;
     }
   }
 
   .menu-trigger {
+    /* ロゴと窮屈にならないよう、画面の角に寄せる */
+    top: 20px;
+    right: 20px;
+    margin: 0;
     width: 32px;
     height: 28px;
+
+    /* 見た目より広く、指で押しやすい大きさ（52 x 48px）で反応させる */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
 
     span:nth-of-type(2) {
       top: 12px;

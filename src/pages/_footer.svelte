@@ -7,7 +7,7 @@
 
 <!--
   ヘッダーを上下に反転したように、白と紺の紙を重ねたフッター。
-  スクロールすると、奥の紺が左から、白が右から、手前の紺が下から重なり、
+  スクロールすると、奥の紺は左側が、白は右側が持ち上がるように傾き、手前の紺が下から重なり、
   最後にサビねこが手前の紙から、キジトラが白い紙から顔を出す。
   動きは CSS のスクロール連動アニメーションだけで付けている。
 -->
@@ -58,7 +58,7 @@
 
   position: relative;
   height: calc(var(--front) + 3rem + 17vw);
-  /* 紙は画面の外から入ってくるので、はみ出した部分を隠す */
+  /* 傾けた紙の、はみ出した部分を隠す */
   overflow: hidden;
   overflow: clip;
   color: var(--bg-color);
@@ -186,17 +186,20 @@
       animation-timeline: --footer;
     }
     .paper--back {
-      animation-name: from-left;
-      animation-range: entry 0% entry 55%;
+      animation-name: rise;
+      animation-range: entry 0% entry 52%;
     }
     .paper--white {
-      animation-name: from-right;
-      animation-range: entry 10% entry 65%;
+      animation-name: rise;
+      animation-range: entry 12% entry 62%;
     }
-    .paper--front,
+    .paper--front {
+      animation-name: rise;
+      animation-range: entry 34% entry 68%;
+    }
     .footer__content {
       animation-name: from-bottom;
-      animation-range: entry 20% entry 68%;
+      animation-range: entry 34% entry 68%;
     }
     .cat {
       animation-name: peek;
@@ -222,14 +225,15 @@
     }
   }
 }
-@keyframes from-left {
-  from { translate: -100% 0; }
-}
-@keyframes from-right {
-  from { translate: 100% 0; }
+/* 紙は上下の移動と傾きだけで動かす。横に動かすと、途中で紙の端が見えて不自然になる */
+@keyframes rise {
+  from {
+    translate: 0 calc(var(--front) * .6);
+    transform: skewY(0deg);
+  }
 }
 @keyframes from-bottom {
-  from { translate: 0 100%; }
+  from { translate: 0 var(--front); }
 }
 /* 耳だけ出して様子を見てから、顔を出す */
 @keyframes peek {

@@ -114,6 +114,21 @@ describe('ページの移動', { skip }, () => {
 		assert.equal(await browser.evaluate('location.pathname'), '/books');
 	});
 
+	test('フッターの紙は、スクロールの途中でも画面の幅いっぱいにある', async () => {
+		for (let step = 1; step <= 10; step++) {
+			await browser.evaluate(`(() => {
+				const footer = document.querySelector('.footer');
+				scrollTo(0, footer.offsetTop - innerHeight + (footer.offsetHeight * ${step}) / 10);
+			})()`);
+			// スクロールに連動する動きは、次の描画で反映される
+			await new Promise((resolve) => setTimeout(resolve, 50));
+			const gaps = await browser.evaluate(`JSON.stringify([...document.querySelectorAll('.footer .paper')]
+				.map((paper) => paper.getBoundingClientRect())
+				.filter(({ left, right }) => left > 0.5 || right < document.documentElement.clientWidth - 0.5))`);
+			assert.equal(gaps, '[]', `フッターが ${step * 10}% 見えたとき`);
+		}
+	});
+
 	test('フッターのねこは、最後までスクロールするまで隠れている', async () => {
 		const offset = () => browser.evaluate(`getComputedStyle(document.querySelector('.footer .cat--sabi')).translate`);
 		await browser.evaluate('scrollTo(0, 0)');

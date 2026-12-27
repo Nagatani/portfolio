@@ -44,7 +44,7 @@ npm test
 | `tests/fetch-portal.test.js` | ブログと作品の情報を正しく変換できること、取得に失敗しても前回の内容が残ること（通信はしない） |
 | `tests/release.test.js` | 書籍の表示が、発売日の前後で切り替わること |
 | `tests/llms-text.test.js` | LLM向けの概要が正しく出力され、連絡先や料金を含まないこと |
-| `tests/navigation.test.js` | リンク・戻る・進む・再読み込みでのページの切り替えと、スクロール位置 |
+| `tests/navigation.test.js` | リンク・戻る・進む・再読み込みでのページの切り替えと、スクロール位置、フッターの動き |
 | `tests/accessibility.test.js` | 見出しの順序、リンクや画像の名前、キーボードでの操作（本文へ移動、メニューの開閉、ページ移動後の位置） |
 | `tests/pages.test.js` | ビルド結果をChromeで開き、各ページの見出しとタイトルが表示されること |
 

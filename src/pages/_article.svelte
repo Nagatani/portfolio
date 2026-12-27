@@ -59,9 +59,6 @@
   border-radius: var(--radius) var(--radius) 0 0;
   aspect-ratio: 16 / 9;
 }
-.post-card__header img {
-  filter: blur(2px) brightness(1.04);
-}
 .post-card__header:empty {
   display: none;
 }
@@ -75,8 +72,8 @@
   padding: calc(var(--space) / 3);
   padding-top: 40px;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.75);
-  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.75) 10%);
+  background-color: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.85) 10%);
 }
 .post-title h1,
 .post-title__description {
@@ -128,6 +125,7 @@
 }
 
 .post-card__image {
+  display: block;
   min-width: 100%;
 }
 
@@ -148,12 +146,9 @@
     margin: 0;
   }
 
+  /* 写真と見出しが、固定ヘッダーの下に隠れないようにする */
   .post-card__header {
-    aspect-ratio: 4 / 3;
-  }
-
-  /* 画像がないと、見出しが固定ヘッダーの下に隠れるため */
-  .post-card__header.post-card__header--no-image {
+    aspect-ratio: auto;
     padding-top: 7rem;
   }
 
@@ -163,6 +158,19 @@
     :global(.namecard) {
       transform: rotate(-5deg);
     }
+  }
+}
+
+/* スマホでは写真が小さく、見出しを重ねるとほとんど隠れるため、写真の下に置く */
+@media screen and (max-width: 600px) {
+  .post-card__header {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .post-title {
+    position: static;
+    padding-top: calc(var(--space) / 3);
+    background: none;
   }
 }
 

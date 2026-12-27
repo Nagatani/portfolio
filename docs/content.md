@@ -168,6 +168,8 @@ node scripts/generate-ogp.mjs public/images/tome.webp public/images/ogp.jpg
 
 Unsplashの写真は、クレジットの表示が不要なので載せていません。出典を後から確かめられるよう、ファイル名に撮影者名と写真のIDを残します（`<撮影者>-<ID>-unsplash`）。
 
+`uchinoko.webp`は、自分で撮ったうちのねこの写真です。明るさと色を整え、カード用は顔が切れないよう、上端に合わせて16:9に切り抜いています（`npm run image`で作り直すと、この調整は失われます）。
+
 ### 画像ごとのサイズの目安
 
 | 用途 | 幅 | 例 |

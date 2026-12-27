@@ -7,7 +7,7 @@
       <a href="/work">お仕事のご依頼</a>
       <a href="/privacy-policy">プライバシーポリシー</a>
     </nav>
-    <span class="footer__copyright">Copyright © 2011-{ new Date().getFullYear() } @Nagatani All Rights Reserved. </span>
+    <span class="footer__copyright">© 2011–{ new Date().getFullYear() } @Nagatani</span>
   </footer>
 </div>
 

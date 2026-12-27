@@ -115,7 +115,7 @@ describe('ページの移動', { skip }, () => {
 	});
 
 	test('フッターのねこは、最後までスクロールするまで隠れている', async () => {
-		const offset = () => browser.evaluate(`getComputedStyle(document.querySelector('.footer .cat')).translate`);
+		const offset = () => browser.evaluate(`getComputedStyle(document.querySelector('.footer .cat--sabi')).translate`);
 		await browser.evaluate('scrollTo(0, 0)');
 		await waitFor(async () => (await offset()) === '0px 105%', '隠れている');
 		await browser.evaluate('scrollTo(0, document.documentElement.scrollHeight)');

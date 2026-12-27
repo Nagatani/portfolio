@@ -38,7 +38,7 @@
     ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
     ├── App.svelte              # Routify の Router
     ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）
-    ├── timeline.ts             # ブログ・作品・書籍を 1 本の年表にまとめる処理
+    ├── release.ts              # 書籍の発売状況（執筆中・発売予定・発売）の表示
     ├── pages/                  # ルーティング対象（下記参照）
     └── style/                  # グローバル SCSS（index.scss から各パーシャルを @use）
 ```
@@ -67,7 +67,6 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `writing.svelte` | `/writing`（ブログに書いたものの一覧） |
 | `projects.svelte` | `/projects`（つくったものの一覧） |
 | `books.svelte` | `/books`（書籍の一覧） |
-| `timeline.svelte` | `/timeline`（最近の活動と、種類で絞り込める年表） |
 | `work.md` | `/work`（お仕事のご依頼。メールボタンで依頼項目入りのメールを作成） |
 | `privacy-policy.md` | `/privacy-policy`（プライバシーポリシー） |
 | `_module.svelte` | 全ページ共通レイアウト（ナビゲーションのリンク一覧を定義） |

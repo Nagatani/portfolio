@@ -30,9 +30,9 @@ test('記事がないフィードや、https 以外のリンクはエラーに�
 });
 
 test('作品は公開 URL を優先し、なければ GitHub にリンクする', () => {
-	const repository = { name: 'app', html_url: 'https://github.com/me/app', homepage: '', language: null, description: '説明', created_at: '2026-12-24T16:00:00Z' };
+	const repository = { name: 'app', html_url: 'https://github.com/me/app', homepage: '', language: null, description: '説明' };
 	assert.deepEqual(toProject(repository), {
-		name: 'app', url: 'https://github.com/me/app', repo: 'https://github.com/me/app', language: '', description: '説明', created: '2026-12-25'
+		name: 'app', url: 'https://github.com/me/app', repo: 'https://github.com/me/app', language: '', description: '説明'
 	});
 	const customized = toProject({ ...repository, homepage: 'https://app.example.com/' }, { description: '上書き' });
 	assert.equal(customized.url, 'https://app.example.com/');

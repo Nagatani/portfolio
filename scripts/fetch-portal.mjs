@@ -78,8 +78,7 @@ export const toProject = (repository, { description } = {}) => {
 		url: isHttps(repository.homepage) ? repository.homepage : repository.html_url,
 		repo: repository.html_url,
 		language: repository.language ?? '',
-		description: description ?? repository.description ?? '',
-		created: toDate(repository.created_at)
+		description: description ?? repository.description ?? ''
 	};
 };
 

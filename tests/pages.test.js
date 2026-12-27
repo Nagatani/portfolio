@@ -88,6 +88,7 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		assert.equal(textOf(html, 'title'), SITE_TITLE);
 		assert.equal(textOf(html, 'main')?.includes('猫のように生きたい'), true);
 		assert.match(html, /<nav class="navbar/);
+		assert.match(html, /<ul class="activity-list/);
 	});
 
 	for (const { file, url } of articles) {
@@ -104,8 +105,7 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 	for (const [url, title, list, items] of [
 		['/writing', 'Writing', 'writing-list', portal.posts],
 		['/projects', 'Projects', 'project-list', portal.projects],
-		['/books', 'Books', 'book-list', books],
-		['/timeline', 'Timeline', 'activity-list', portal.activity]
+		['/books', 'Books', 'book-list', books]
 	]) {
 		test(url, async () => {
 			const html = await render(url);
@@ -114,7 +114,6 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 			const [content] = html.match(new RegExp(`<ul class="${list}[\\s\\S]*?</ul>`)) ?? [''];
 			assert.ok(items.length > 0);
 			assert.equal(content.match(/<li\b/g)?.length, items.length);
-			if (url === '/timeline') assert.match(html, /<ul class="timeline\b/);
 		});
 	}
 

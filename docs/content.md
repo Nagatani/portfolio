@@ -53,7 +53,7 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 
 ## 書いたもの・つくったもの・最近の活動
 
-`/writing`、`/projects`、`/timeline`とトップページの一覧は、`src/data/portal.json`を表示しています。
+`/writing`、`/projects`とトップページの一覧は、`src/data/portal.json`を表示しています。
 このファイルは`npm run fetch`で生成するため、直接編集しません。公開サイトの内容は毎日の定期実行で更新されます（[deployment.md](deployment.md#ブログと作品の自動更新)を参照）。
 
 表示する対象は`src/data/portal-sources.json`で指定します。
@@ -77,12 +77,8 @@ mdsvexにより、Markdown内で`<script>`を書いてSvelteコンポーネン�
 
 | 項目 | 内容 |
 | --- | --- |
-| `released` | 発売日（`YYYY-MM-DD`）。前日までは「発売予定」、当日からは「発売」と表示する。空にすると「執筆中」と表示し、年表には載せない |
-| `links` | リンクの一覧。先頭のリンクを年表でも使う |
-
-## 年表
-
-`/timeline`の年表は、ブログの公開日、作品のリポジトリの作成日、書籍の発売日から自動で作ります（`src/timeline.ts`）。
+| `released` | 発売日（`YYYY-MM-DD`）。前日までは「発売予定」、当日からは「発売」と表示する。空にすると「執筆中」と表示する |
+| `links` | リンクの一覧 |
 
 ## トップページを編集する
 

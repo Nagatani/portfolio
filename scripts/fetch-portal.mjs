@@ -78,9 +78,18 @@ export const toProject = (repository, { description } = {}) => {
 		url: isHttps(repository.homepage) ? repository.homepage : repository.html_url,
 		repo: repository.html_url,
 		language: repository.language ?? '',
-		description: description ?? repository.description ?? ''
+		description: description ?? repository.description ?? '',
+		created: toDate(repository.created_at)
 	};
 };
+
+/** GitHub API のリポジトリ一覧から、最近更新したものを新しい順に取り出す */
+export const toActivity = (repositories, { limit, exclude }) =>
+	repositories
+		.filter(({ name, fork, archived, private: hidden }) => !fork && !archived && !hidden && !exclude.includes(name))
+		.sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
+		.slice(0, limit)
+		.map(({ name, html_url, pushed_at }) => ({ name, url: html_url, date: toDate(pushed_at) }));
 
 const request = async (url, headers = {}, attempts = 3) => {
 	for (let attempt = 1; ; attempt++) {
@@ -101,18 +110,28 @@ const fetchFeed = async ({ name, url }) => {
 	return parseFeed(await response.text(), name);
 };
 
-const fetchProject = async ({ repo, description }) => {
+const requestGitHub = (pathname) => {
 	const token = process.env.GITHUB_TOKEN;
-	const response = await request(`https://api.github.com/repos/${repo}`, {
+	return request(`https://api.github.com${pathname}`, {
 		Accept: 'application/vnd.github+json',
 		...(token && { Authorization: `Bearer ${token}` })
 	});
+};
+
+const fetchProject = async ({ repo, description }) => {
+	const response = await requestGitHub(`/repos/${repo}`);
 	// 削除または非公開にしたものは、前回の内容を残さず一覧から外す
 	return response.ok ? toProject(await response.json(), { description }) : null;
 };
 
+const fetchActivity = async (options) => {
+	const response = await requestGitHub(`/users/${options.user}/repos?type=owner&sort=pushed&per_page=100`);
+	if (!response.ok) throw new Error(`HTTP ${response.status}`);
+	return toActivity(await response.json(), options);
+};
+
 /** 取得結果をまとめる。失敗した分は previous から補う */
-export const collect = async (sources, previous, { loadFeed, loadProject }) => {
+export const collect = async (sources, previous, { loadFeed, loadProject, loadActivity }) => {
 	const failures = [];
 	const attempt = async (label, load, fallback) => {
 		try {
@@ -122,7 +141,7 @@ export const collect = async (sources, previous, { loadFeed, loadProject }) => {
 			return fallback();
 		}
 	};
-	const [posts, projects] = await Promise.all([
+	const [posts, projects, activity] = await Promise.all([
 		Promise.all(
 			sources.feeds.map((feed) =>
 				attempt(
@@ -140,12 +159,14 @@ export const collect = async (sources, previous, { loadFeed, loadProject }) => {
 					() => previous.projects.find(({ repo }) => repo === `https://github.com/${project.repo}`)
 				)
 			)
-		)
+		),
+		attempt('最近の活動', () => loadActivity(sources.activity), () => previous.activity)
 	]);
 	return {
 		data: {
 			posts: posts.flat().sort((a, b) => b.date.localeCompare(a.date)),
-			projects: projects.filter(Boolean)
+			projects: projects.filter(Boolean),
+			activity
 		},
 		failures
 	};
@@ -155,10 +176,11 @@ const readJson = async (file) => JSON.parse(await fs.readFile(file, 'utf8'));
 
 if (import.meta.main) {
 	const strict = process.argv.includes('--strict');
-	const previous = await readJson(OUTPUT).catch(() => ({ posts: [], projects: [] }));
+	const previous = await readJson(OUTPUT).catch(() => ({ posts: [], projects: [], activity: [] }));
 	const { data, failures } = await collect(await readJson(SOURCES), previous, {
 		loadFeed: fetchFeed,
-		loadProject: fetchProject
+		loadProject: fetchProject,
+		loadActivity: fetchActivity
 	});
 	for (const failure of failures) {
 		console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : ''}取得に失敗しました: ${failure}`);
@@ -167,6 +189,6 @@ if (import.meta.main) {
 		process.exitCode = 1;
 	} else {
 		await fs.writeFile(OUTPUT, `${JSON.stringify(data, null, 2)}\n`);
-		console.log(`記事 ${data.posts.length} 件、作品 ${data.projects.length} 件を書き出しました`);
+		console.log(`記事 ${data.posts.length} 件、作品 ${data.projects.length} 件、最近の活動 ${data.activity.length} 件を書き出しました`);
 	}
 }

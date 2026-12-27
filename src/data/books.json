@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "book",
+    "title": "大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java",
+    "description": "C言語などで手続き型のプログラミングを学んだ人が、Javaでオブジェクト指向に進むための教科書です。クラスの設計からGUI、並行処理、テスト、データベースまでを、上巻と下巻の2冊で学びます。",
+    "released": "2027-01-04",
+    "links": [
+      { "label": "サポートサイト", "url": "https://nagatani.github.io/techbook-java-primer/" },
+      { "label": "学習サポート", "url": "https://nagatani.github.io/techbook-java-primer/study.html" },
+      { "label": "サンプルコード（GitHub）", "url": "https://github.com/Nagatani/techbook-java-primer" }
+    ]
+  },
+  {
+    "kind": "material",
+    "title": "PythonのサンプルWebアプリ",
+    "description": "FlaskとPeeweeで作った、講義用のサンプルWebアプリです。",
+    "released": "",
+    "links": [
+      { "label": "動作サンプル", "url": "https://python-flask-peewee-sample.vercel.app" },
+      { "label": "ソースコード（GitHub）", "url": "https://github.com/Nagatani/python-flask-peewee-sample" }
+    ]
+  }
+]

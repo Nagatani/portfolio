@@ -161,84 +161,138 @@
       "url": "https://nagatani.github.io/Demitasse/",
       "repo": "https://github.com/Nagatani/Demitasse",
       "language": "Rust",
-      "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM"
+      "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM",
+      "created": "2026-12-21"
     },
     {
       "name": "lectern",
       "url": "https://github.com/Nagatani/lectern/releases/latest",
       "repo": "https://github.com/Nagatani/lectern",
       "language": "TypeScript",
-      "description": "Markdown で講義資料を書き、ライブプレビューしながら HTML / PDF（A4 文書・16:9 スライド）に書き出せるデスクトップアプリ。KaTeX 数式・Mermaid 図・カスタム CSS テーマ対応（Rust + Tauri v2 / macOS・Windows）"
+      "description": "Markdown で講義資料を書き、ライブプレビューしながら HTML / PDF（A4 文書・16:9 スライド）に書き出せるデスクトップアプリ。KaTeX 数式・Mermaid 図・カスタム CSS テーマ対応（Rust + Tauri v2 / macOS・Windows）",
+      "created": "2026-11-18"
     },
     {
       "name": "beampop",
       "url": "https://github.com/Nagatani/beampop/releases/latest",
       "repo": "https://github.com/Nagatani/beampop",
       "language": "JavaScript",
-      "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ"
+      "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ",
+      "created": "2026-12-04"
     },
     {
       "name": "Letforge",
       "url": "https://nagatani.github.io/Letforge/",
       "repo": "https://github.com/Nagatani/Letforge",
       "language": "TypeScript",
-      "description": "UI・アイコン・効果音が連動するデザインシステム環境。必要な分だけコピーできる CLI と統合ハブ付き"
+      "description": "UI・アイコン・効果音が連動するデザインシステム環境。必要な分だけコピーできる CLI と統合ハブ付き",
+      "created": "2026-12-25"
     },
     {
       "name": "image-editor",
       "url": "https://nagatani.github.io/image-editor/",
       "repo": "https://github.com/Nagatani/image-editor",
       "language": "TypeScript",
-      "description": "ReactとRust/WebAssemblyで作った、ブラウザで動く画像編集ツール"
+      "description": "ReactとRust/WebAssemblyで作った、ブラウザで動く画像編集ツール",
+      "created": "2025-06-27"
     },
     {
       "name": "Caissa",
       "url": "https://caissa.fly.dev/",
       "repo": "https://github.com/Nagatani/Caissa",
       "language": "Elixir",
-      "description": "Elixir / Phoenix で構築されたボードゲーム基盤"
+      "description": "Elixir / Phoenix で構築されたボードゲーム基盤",
+      "created": "2026-12-11"
     },
     {
       "name": "Trellislet",
       "url": "https://nagatani.github.io/Trellislet/",
       "repo": "https://github.com/Nagatani/Trellislet",
       "language": "TypeScript",
-      "description": "外部 UI ライブラリに依存しない、コピペで使える UI コンポーネント集（React / @layer CSS / Web Components）"
+      "description": "外部 UI ライブラリに依存しない、コピペで使える UI コンポーネント集（React / @layer CSS / Web Components）",
+      "created": "2026-12-24"
     },
     {
       "name": "Glyphlet",
       "url": "https://nagatani.github.io/Glyphlet/",
       "repo": "https://github.com/Nagatani/Glyphlet",
       "language": "TypeScript",
-      "description": "統一ルールで描いた SVG アイコン 108 種とイラスト 10 種。検索・カスタマイズ・コピーができるカタログアプリ付き"
+      "description": "統一ルールで描いた SVG アイコン 108 種とイラスト 10 種。検索・カスタマイズ・コピーができるカタログアプリ付き",
+      "created": "2026-12-24"
     },
     {
       "name": "Plucklet",
       "url": "https://nagatani.github.io/Plucklet/",
       "repo": "https://github.com/Nagatani/Plucklet",
       "language": "TypeScript",
-      "description": "Web Audio API だけで UI 効果音を合成する、ゼロ依存の TypeScript モジュールとプレイグラウンド"
+      "description": "Web Audio API だけで UI 効果音を合成する、ゼロ依存の TypeScript モジュールとプレイグラウンド",
+      "created": "2026-12-24"
     },
     {
       "name": "bare",
       "url": "https://nagatani.github.io/bare/",
       "repo": "https://github.com/Nagatani/bare",
       "language": "Rust",
-      "description": "依存ゼロ、Rustだけで書いた最小限の静的サイトジェネレーター"
+      "description": "依存ゼロ、Rustだけで書いた最小限の静的サイトジェネレーター",
+      "created": "2026-10-31"
     },
     {
       "name": "Mailpress",
       "url": "https://mailpress.nagatani.app/",
       "repo": "https://github.com/Nagatani/Mailpress",
       "language": "TypeScript",
-      "description": "museのメールアドレスからエッセイ書かせたかったので作った"
+      "description": "museのメールアドレスからエッセイ書かせたかったので作った",
+      "created": "2026-12-09"
     },
     {
       "name": "ogp-peek",
       "url": "https://ogp-peek.vercel.app/",
       "repo": "https://github.com/Nagatani/ogp-peek",
       "language": "JavaScript",
-      "description": "OGPをチェックするツール"
+      "description": "OGPをチェックするツール",
+      "created": "2025-12-17"
+    }
+  ],
+  "activity": [
+    {
+      "name": "wasm-exam-app",
+      "url": "https://github.com/Nagatani/wasm-exam-app",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "Demitasse",
+      "url": "https://github.com/Nagatani/Demitasse",
+      "date": "2026-12-27"
+    },
+    {
+      "name": "techbook-java-primer",
+      "url": "https://github.com/Nagatani/techbook-java-primer",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "techbook-java-primer-support",
+      "url": "https://github.com/Nagatani/techbook-java-primer-support",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "image-editor",
+      "url": "https://github.com/Nagatani/image-editor",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "beampop",
+      "url": "https://github.com/Nagatani/beampop",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "Letforge",
+      "url": "https://github.com/Nagatani/Letforge",
+      "date": "2026-12-26"
+    },
+    {
+      "name": "Trellislet",
+      "url": "https://github.com/Nagatani/Trellislet",
+      "date": "2026-12-26"
     }
   ]
 }

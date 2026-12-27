@@ -12,6 +12,7 @@ import { REPO, articles, frontMatter, read } from './helpers/site.js';
 const SITE_TITLE = read(path.join(REPO, 'src/site.ts')).match(/SITE_TITLE = "(.+)"/)[1];
 
 const portal = JSON.parse(read(path.join(REPO, 'src/data/portal.json')));
+const books = JSON.parse(read(path.join(REPO, 'src/data/books.json')));
 
 const chrome = [
 	process.env.CHROME_PATH,
@@ -102,7 +103,9 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 
 	for (const [url, title, list, items] of [
 		['/writing', 'Writing', 'writing-list', portal.posts],
-		['/projects', 'Projects', 'project-list', portal.projects]
+		['/projects', 'Projects', 'project-list', portal.projects],
+		['/books', 'Books', 'book-list', books],
+		['/timeline', 'Timeline', 'activity-list', portal.activity]
 	]) {
 		test(url, async () => {
 			const html = await render(url);
@@ -111,6 +114,7 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 			const [content] = html.match(new RegExp(`<ul class="${list}[\\s\\S]*?</ul>`)) ?? [''];
 			assert.ok(items.length > 0);
 			assert.equal(content.match(/<li\b/g)?.length, items.length);
+			if (url === '/timeline') assert.match(html, /<ul class="timeline\b/);
 		});
 	}
 

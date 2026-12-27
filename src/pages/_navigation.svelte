@@ -1,5 +1,5 @@
 <script>
-  import {url, isActive} from '@roxi/routify';
+  import { isActive } from "../router";
   export let links;
 
   let open = false;
@@ -39,7 +39,7 @@
       <ul>
         {#each links as [path, name]}
         <li>
-          <a href={$url(path)} class:active={$isActive(path)} on:click={close}>{name}</a>
+          <a href={path} class:active={$isActive(path)} on:click={close}>{name}</a>
         </li>
         {/each}
       </ul>

@@ -5,7 +5,7 @@
 | 用途 | 使用技術 |
 | --- | --- |
 | UIフレームワーク | [Svelte 5](https://svelte.dev/)（TypeScript） |
-| ルーティング | [Routify 3](https://routify.dev/)（ファイルベースルーティング） |
+| ルーティング | `src/router.ts`（自作。`src/pages/`のファイル名をそのままURLにする） |
 | Markdownページ | [mdsvex](https://github.com/pngwn/MDsveX)（`.md`をSvelteコンポーネントとして扱う） |
 | スタイル | SCSS（`sass`、Viteが直接コンパイル） |
 | ビルド・開発サーバー | [Vite 7](https://vite.dev/) |
@@ -24,19 +24,19 @@
 ├── firebase.json               # Hosting 設定（dist/client を配信、全パスを index.html へリライト）
 ├── .firebaserc                 # Firebase プロジェクト指定
 ├── index.html                  # エントリ HTML（OGP・meta、Google Fonts、src/main.ts の読み込み）
-├── vite.config.js              # Vite 設定（Routify プラグインなど）
+├── vite.config.js              # Vite 設定
 ├── svelte.config.js            # Svelte 設定（preprocess、mdsvex）
 ├── tsconfig.json
 ├── dist/client/                # ビルド出力先 ※gitignore
 ├── scripts/                    # ブログ・作品情報の取得（fetch-portal.mjs）、LLM 向けの概要の生成（llms-text.mjs）、画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
 ├── tests/                      # node:test によるテスト（development.md を参照）
-├── vendor/cheerio-shim/        # Routify 用の cheerio の最小代替（脆弱性のある依存を避けるため）
 ├── public/                     # 静的ファイル（ビルド時にそのまま dist/client へコピー）
 │   ├── images/                 # 画像（記事カバー、背景、プロフィール等）
 │   └── manifest.json / robots.txt / favicon.png / 404.svg
 └── src/
     ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
-    ├── App.svelte              # Routify の Router
+    ├── App.svelte              # 共通レイアウトの中に、表示中のページを描画
+    ├── router.ts               # ルーター（URL とページの対応、ページ間の移動、スクロール位置の復元）
     ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）、書籍（books.json）、LLM 向けの概要（llms.json）
     ├── release.ts              # 書籍の発売状況（執筆中・発売予定・発売）の表示
     ├── pages/                  # ルーティング対象（下記参照）
@@ -47,16 +47,13 @@
 
 1. ブラウザが`index.html`を読み込み、`src/main.ts`が実行される。
 2. `main.ts`がグローバルSCSS（`src/style/index.scss`）を読み込み、`App.svelte`を`<body>`にマウントする。
-3. `App.svelte`の`<Router>`が、URLに対応する`src/pages/`内のコンポーネントを表示する。
+3. `App.svelte`が`src/router.ts`を開始し、URLに対応する`src/pages/`内のコンポーネントを表示する。
 4. 全ページ共通で`_module.svelte`（ナビゲーション）が外側に描画される。
 
 ## ルーティング（`src/pages/`）
 
-Routifyのファイルベースルーティングにより、ファイル名がそのままURLになります。
-**`_`で始まるファイルはルートにならず**、レイアウトや部品として使われます。
-
-> **注意**: Routify 3では、ファイル名に`_module`・`_layout`・`_reset`を含むファイルは`_`始まりでもルート扱いになります。
-> 部品のファイル名にこれらの語を含めないでください。
+ファイル名がそのままURLになります。ページを追加するときに、ルートを登録する必要はありません。
+**`_`で始まるファイルはページにならず**、レイアウトや部品として使われます。
 
 | ファイル | 役割 |
 | --- | --- |
@@ -84,10 +81,17 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 | `_footer.svelte` | フッター（お仕事のご依頼・プライバシーポリシーへのリンク） |
 | `_mail-button.svelte` | 件名・本文入りのメール作成画面を開くボタン（`work.md`で使用） |
 
-ルート定義はVite起動時・ビルド時に`.routify/`へ自動生成されます（gitignore済み）。
-`App.svelte`は生成された`.routify/routes.default.js`を読み込んでいます。
+`src/router.ts`は次の処理をします。
+
+- `import.meta.glob`でページの一覧を作り、開いたページのファイルだけを読み込む
+- サイト内のページへのリンク（通常の`<a href="/...">`）を、再読み込みなしで切り替える。修飾キー付きのクリック、`target`や`download`のあるリンク、`#`付きのリンク、ページ以外へのリンクはブラウザに任せる
+- 「戻る」「進む」「再読み込み」で、元のスクロール位置に戻す
+- デプロイでファイルが入れ替わり、ページを読み込めないときは、サイトごと読み込み直す
+
+表示中のページへのリンクかどうかは、`isActive`で判定できます（`_navigation.svelte`を参照）。
+パラメーター付きのURL（`/posts/[id]`など）には対応していません。
 
 ## SPAとしての配信
 
 `firebase.json`で全パスを`/index.html`にリライトしています。
-そのため`/about-programming`などに直接アクセスしても`index.html`が返り、クライアント側でRoutifyがページを切り替えます。
+そのため`/about-programming`などに直接アクセスしても`index.html`が返り、クライアント側で`src/router.ts`がページを切り替えます。

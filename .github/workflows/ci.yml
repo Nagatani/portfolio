@@ -46,7 +46,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # 型チェックはビルド時に生成される .routify/ を参照するため、ビルドの後に実行する
       - name: Build
         run: npm run build
 

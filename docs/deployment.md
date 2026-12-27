@@ -19,7 +19,7 @@ Firebase Hosting（プロジェクト: `nagatani-profile`）で`dist/client`を�
 3. `npm ci`
 4. `npm run fetch`（ブログ・作品の情報を取得）
 5. `npm run build`
-6. `npm run check`（`.routify/`を参照するため、ビルドの後に実行）
+6. `npm run check`
 7. `npm test`（失敗した場合はデプロイしない）
 8. シークレット`GCLOUD_SERVICE_KEY`を復号し、ランナーの一時ディレクトリにサービスアカウントキーとして保存（`master`のみ）
 9. `npx firebase-tools@15 deploy --only hosting`でデプロイ（`master`のみ）

@@ -2,11 +2,10 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { promisify } from 'node:util';
-import { preview } from 'vite';
+import { CHROME_FLAGS, chrome, makeProfileDir, removeDir, skip, startServer } from './helpers/browser.js';
 import { REPO, articles, frontMatter, read } from './helpers/site.js';
 
 const SITE_TITLE = read(path.join(REPO, 'src/site.ts')).match(/SITE_TITLE = "(.+)"/)[1];
@@ -14,16 +13,6 @@ const SITE_TITLE = read(path.join(REPO, 'src/site.ts')).match(/SITE_TITLE = "(.+
 const portal = JSON.parse(read(path.join(REPO, 'src/data/portal.json')));
 const sources = JSON.parse(read(path.join(REPO, 'src/data/portal-sources.json')));
 const books = JSON.parse(read(path.join(REPO, 'src/data/books.json')));
-
-const chrome = [
-	process.env.CHROME_PATH,
-	'/usr/bin/google-chrome',
-	'/usr/bin/chromium',
-	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-].find((file) => file && fs.existsSync(file));
-
-// CI では、Chrome が見つからないまま成功扱いにしない
-const skip = !chrome && !process.env.CI && 'Chrome が見つかりません（CHROME_PATH で指定できます）';
 
 const decode = (html) =>
 	html
@@ -41,27 +30,16 @@ const textOf = (html, tag) => {
 
 describe('ページの表示', { skip, concurrency: 3 }, () => {
 	let server;
-	let origin;
 	let profiles;
 
 	before(async () => {
-		assert.ok(chrome, 'Chrome が見つかりません');
-		assert.ok(
-			fs.existsSync(path.join(REPO, 'dist/client/index.html')),
-			'dist がありません。先に npm run build を実行してください'
-		);
-		profiles = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-chrome-'));
-		server = await preview({
-			root: REPO,
-			logLevel: 'error',
-			preview: { host: '127.0.0.1', port: 0, open: false }
-		});
-		origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+		profiles = makeProfileDir();
+		server = await startServer();
 	});
 
 	after(async () => {
 		await server?.close();
-		if (profiles) fs.rmSync(profiles, { recursive: true, force: true, maxRetries: 5 });
+		if (profiles) removeDir(profiles);
 	});
 
 	/** ページを開き、描画後の HTML を返す */
@@ -69,15 +47,11 @@ describe('ページの表示', { skip, concurrency: 3 }, () => {
 		const { stdout } = await promisify(execFile)(
 			chrome,
 			[
-				'--headless',
-				'--disable-gpu',
-				'--no-first-run',
+				...CHROME_FLAGS,
 				`--user-data-dir=${fs.mkdtempSync(path.join(profiles, 'p-'))}`,
-				// Google Fonts など外部の状態に結果が左右されないよう、外部への通信を止める
-				'--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
 				'--virtual-time-budget=5000',
 				'--dump-dom',
-				origin + url
+				server.origin + url
 			],
 			{ timeout: 30_000, killSignal: 'SIGKILL', maxBuffer: 10 * 1024 * 1024 }
 		);

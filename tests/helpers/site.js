@@ -26,10 +26,10 @@ export const frontMatter = (file) => {
 	);
 };
 
-/** URL を持つページの一覧。`_` で始まるファイルは部品なので除く */
+/** URL を持つページの一覧。`_` で始まる部品と、`[...404]` は除く */
 export const pages = listFiles(PAGES_DIR, ['.svelte', '.md'])
 	.map((file) => ({ file, name: path.relative(PAGES_DIR, file).replaceAll(path.sep, '/') }))
-	.filter(({ name }) => !name.split('/').some((part) => part.startsWith('_')))
+	.filter(({ name }) => !name.split('/').some((part) => /^[_[]/.test(part)))
 	.map(({ file, name }) => ({
 		file,
 		name,

@@ -1,0 +1,64 @@
+// ブログのフィードと GitHub の情報を、正しく変換・統合できることを確認する（通信はしない）
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { collect, parseFeed, toProject } from '../scripts/fetch-portal.mjs';
+
+test('RSS を読み取り、日付を日本時間にする', () => {
+	const xml = `<rss><channel><title>Blog</title><link>https://example.com/</link>
+		<item><title>A &amp; B&#x732B;</title><link>https://example.com/a/</link>
+		<description><![CDATA[1 < 2]]></description><pubDate>Wed, 31 Dec 2025 15:30:00 GMT</pubDate></item>
+		</channel></rss>`;
+	assert.deepEqual(parseFeed(xml, 'Blog'), [
+		{ title: 'A & B猫', url: 'https://example.com/a/', date: '2026-01-01', summary: '1 < 2', source: 'Blog' }
+	]);
+});
+
+test('Atom を読み取り、本文の中のタグは無視する', () => {
+	const xml = `<feed><title>Blog</title><link href="https://example.com/" rel="alternate"/>
+		<entry><content type="html"><title>本文</title><link href="https://example.com/bad"/></content>
+		<title>記事</title><link rel="edit" href="https://example.com/edit"/><link href="https://example.com/a"/>
+		<published>2026-12-19T00:00:00Z</published><updated>2026-12-20T00:00:00Z</updated></entry></feed>`;
+	assert.deepEqual(parseFeed(xml, 'Blog'), [
+		{ title: '記事', url: 'https://example.com/a', date: '2026-12-19', summary: '', source: 'Blog' }
+	]);
+});
+
+test('記事がないフィードや、https 以外のリンクはエラーにする', () => {
+	assert.throws(() => parseFeed('<html></html>', 'Blog'), /見つかりません/);
+	const xml = `<item><title>x</title><link>javascript:alert(1)</link><pubDate>Wed, 31 Dec 2025 00:00:00 GMT</pubDate></item>`;
+	assert.throws(() => parseFeed(xml, 'Blog'), /読み取れません/);
+});
+
+test('作品は公開 URL を優先し、なければ GitHub にリンクする', () => {
+	const repository = { name: 'app', html_url: 'https://github.com/me/app', homepage: '', language: null, description: '説明' };
+	assert.deepEqual(toProject(repository), {
+		name: 'app', url: 'https://github.com/me/app', repo: 'https://github.com/me/app', language: '', description: '説明'
+	});
+	const customized = toProject({ ...repository, homepage: 'https://app.example.com/' }, { description: '上書き' });
+	assert.equal(customized.url, 'https://app.example.com/');
+	assert.equal(customized.description, '上書き');
+	assert.equal(toProject({ ...repository, private: true }), null);
+});
+
+test('取得に失敗した分だけ前回の内容を残し、新しい順に並べる', async () => {
+	const sources = { feeds: [{ name: 'old' }, { name: 'new' }], projects: [{ repo: 'me/a' }, { repo: 'me/gone' }] };
+	const previous = {
+		posts: [{ source: 'old', date: '2026-01-01' }, { source: 'new', date: '2020-01-01' }],
+		projects: [{ repo: 'https://github.com/me/a' }, { repo: 'https://github.com/me/gone' }]
+	};
+	const { data, failures } = await collect(sources, previous, {
+		loadFeed: async ({ name }) => {
+			if (name === 'old') throw new Error('停止中');
+			return [{ source: 'new', date: '2026-02-01' }];
+		},
+		loadProject: async ({ repo }) => {
+			if (repo === 'me/gone') return null;
+			throw new Error('停止中');
+		}
+	});
+	assert.deepEqual(data, {
+		posts: [{ source: 'new', date: '2026-02-01' }, { source: 'old', date: '2026-01-01' }],
+		projects: [{ repo: 'https://github.com/me/a' }]
+	});
+	assert.deepEqual(failures, ['old: 停止中', 'me/a: 停止中']);
+});

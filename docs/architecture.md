@@ -28,7 +28,7 @@
 ├── svelte.config.js            # Svelte 設定（preprocess、mdsvex）
 ├── tsconfig.json
 ├── dist/client/                # ビルド出力先 ※gitignore
-├── scripts/                    # 画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
+├── scripts/                    # ブログ・作品情報の取得（fetch-portal.mjs）、画像変換（optimize-image.mjs）、OGP 画像生成（generate-ogp.mjs）
 ├── tests/                      # node:test によるテスト（development.md を参照）
 ├── vendor/cheerio-shim/        # Routify 用の cheerio の最小代替（脆弱性のある依存を避けるため）
 ├── public/                     # 静的ファイル（ビルド時にそのまま dist/client へコピー）
@@ -37,6 +37,7 @@
 └── src/
     ├── main.ts                 # エントリポイント（グローバル SCSS を読み込み、App を body にマウント）
     ├── App.svelte              # Routify の Router
+    ├── data/                   # ブログ・作品の取得対象（portal-sources.json）と取得結果（portal.json）
     ├── pages/                  # ルーティング対象（下記参照）
     └── style/                  # グローバル SCSS（index.scss から各パーシャルを @use）
 ```
@@ -58,16 +59,20 @@ Routifyのファイルベースルーティングにより、ファイル名が�
 
 | ファイル | 役割 |
 | --- | --- |
-| `index.svelte` | トップページ`/`（Hero → Lead → Paper → Posts → Footer） |
+| `index.svelte` | トップページ`/`（Hero → Lead → Paper → Portal → Posts → Footer） |
 | `about-programming.md` | `/about-programming`（プログラミングのこと） |
 | `about-part-time-instructor.md` | `/about-part-time-instructor`（非常勤講師のこと） |
 | `about-research-and-development.md` | `/about-research-and-development`（研究・開発のこと） |
+| `writing.svelte` | `/writing`（ブログに書いたものの一覧） |
+| `projects.svelte` | `/projects`（つくったものの一覧） |
 | `work.md` | `/work`（お仕事のご依頼。メールボタンで依頼項目入りのメールを作成） |
 | `privacy-policy.md` | `/privacy-policy`（プライバシーポリシー） |
 | `_module.svelte` | 全ページ共通レイアウト（ナビゲーションのリンク一覧を定義） |
 | `_article.svelte` | mdsvexの記事レイアウト（frontmatterの`title` / `description` / `cover_image`を使用） |
 | `_navigation.svelte` | 固定ヘッダーとハンバーガーメニュー。メニューは左へ45度傾いた紺色の紙に書かれていて、開くと紙ごと右上から左下へ滑り込む。リンクのクリック・Escキー・外側のクリックで閉じる。傾きや大きさは冒頭のCSS変数（`--paper-angle`など）で調整 |
 | `_hero.svelte` / `_lead.svelte` / `_paper.svelte` | トップページの各セクション |
+| `_portal.svelte` | トップページの「最近書いたもの」「つくったもの」 |
+| `_writing-list.svelte` / `_project-list.svelte` | ブログ記事・作品の一覧。トップと各一覧ページで使用 |
 | `_posts.svelte` | トップページの記事カード一覧 |
 | `_namecard.svelte` | 名刺（連絡先・SNSリンク）。トップと記事ページの下部で使用 |
 | `_footer.svelte` | フッター（お仕事のご依頼・プライバシーポリシーへのリンク） |

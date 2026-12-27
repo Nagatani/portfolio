@@ -116,6 +116,11 @@
   .post-card__header {
     aspect-ratio: 4 / 3;
   }
+
+  /* 画像がないと、見出しが固定ヘッダーの下に隠れるため */
+  .post-card__header.post-card__header--no-image {
+    padding-top: 7rem;
+  }
 }
 
 </style>

@@ -1,0 +1,20 @@
+{
+  "feeds": [
+    { "name": "techlog", "url": "https://nagatani.github.io/techlog/feed.xml" },
+    { "name": "Memorandum", "url": "https://nagatani.github.io/rss.xml" }
+  ],
+  "projects": [
+    { "repo": "Nagatani/Demitasse", "description": "Java 25のサブセットをブラウザ上でコンパイル・実行できる、WebAssembly製の軽量コンパイラとVM" },
+    { "repo": "Nagatani/lectern" },
+    { "repo": "Nagatani/beampop", "description": "講義中のスライド上に、学生のスマホから届くリアクション・コメントを透過オーバーレイ表示するデスクトップアプリ" },
+    { "repo": "Nagatani/Letforge" },
+    { "repo": "Nagatani/image-editor", "description": "ReactとRust/WebAssemblyで作った、ブラウザで動く画像編集ツール" },
+    { "repo": "Nagatani/Caissa" },
+    { "repo": "Nagatani/Trellislet" },
+    { "repo": "Nagatani/Glyphlet" },
+    { "repo": "Nagatani/Plucklet" },
+    { "repo": "Nagatani/bare", "description": "依存ゼロ、Rustだけで書いた最小限の静的サイトジェネレーター" },
+    { "repo": "Nagatani/Mailpress" },
+    { "repo": "Nagatani/ogp-peek" }
+  ]
+}
